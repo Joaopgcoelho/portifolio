@@ -1,0 +1,52 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import test from 'node:test';
+
+const publicRoot = path.resolve('public');
+const htmlFiles = fs.readdirSync(publicRoot, { recursive: true }).filter((file) => file.endsWith('.html'));
+
+function localTarget(sourceFile, reference) {
+  const clean = reference.split(/[?#]/)[0];
+  if (!clean || /^(?:https?:|mailto:|tel:|data:|javascript:)/.test(clean)) return null;
+  if (clean === '/') return path.join(publicRoot, 'index.html');
+  if (clean.startsWith('/')) return path.join(publicRoot, clean.slice(1));
+  return path.resolve(publicRoot, path.dirname(sourceFile), clean);
+}
+
+test('every internal link and asset resolves', () => {
+  const failures = [];
+  for (const file of htmlFiles) {
+    const html = fs.readFileSync(path.join(publicRoot, file), 'utf8');
+    const references = [...html.matchAll(/(?:href|src)=["']([^"']+)["']/g)].map((match) => match[1]);
+    const ids = new Set([...html.matchAll(/\sid=["']([^"']+)["']/g)].map((match) => match[1]));
+    for (const reference of references) {
+      if (reference.startsWith('#')) {
+        if (reference.length > 1 && !ids.has(reference.slice(1))) failures.push(`${file}: ${reference}`);
+        continue;
+      }
+      const target = localTarget(file, reference);
+      if (target && !fs.existsSync(target)) {
+        failures.push(`${file}: ${reference}`);
+        continue;
+      }
+      const hash = reference.includes('#') ? reference.split('#')[1] : '';
+      if (target && hash && target.endsWith('.html')) {
+        const targetHtml = fs.readFileSync(target, 'utf8');
+        const targetIds = new Set([...targetHtml.matchAll(/\sid=["']([^"']+)["']/g)].map((match) => match[1]));
+        if (!targetIds.has(hash)) failures.push(`${file}: ${reference}`);
+      }
+    }
+  }
+  assert.deepEqual(failures, []);
+});
+
+test('XML sitemap only publishes existing pages', () => {
+  const sitemap = fs.readFileSync(path.join(publicRoot, 'sitemap.xml'), 'utf8');
+  const urls = [...sitemap.matchAll(/<loc>https:\/\/portfolio-joao-paulo\.joaopg-coelho\.chatgpt\.site([^<]*)<\/loc>/g)].map((match) => match[1] || '/');
+  assert.ok(urls.length >= 18);
+  for (const url of urls) {
+    const target = url === '/' ? path.join(publicRoot, 'index.html') : path.join(publicRoot, url.replace(/^\//, ''));
+    assert.ok(fs.existsSync(target), `Missing sitemap target: ${url}`);
+  }
+});

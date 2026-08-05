@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://portfolio-joao-paulo.joaopg-coelho.chatgpt.site/sitemap.xml
