@@ -50,3 +50,42 @@ test('XML sitemap only publishes existing pages', () => {
     assert.ok(fs.existsSync(target), `Missing sitemap target: ${url}`);
   }
 });
+
+test('every route shares the same global experience shell', () => {
+  for (const file of htmlFiles) {
+    const html = fs.readFileSync(path.join(publicRoot, file), 'utf8');
+    assert.match(html, /<header class="header">/, `${file}: missing global header`);
+    assert.match(html, /class="mobile-nav"/, `${file}: missing mobile navigation`);
+    assert.match(html, /<main\b/, `${file}: missing main landmark`);
+    assert.match(html, /<footer class="site-footer container">/, `${file}: missing global footer`);
+    assert.match(html, /<link rel="stylesheet" href="\/styles\.css"/, `${file}: missing shared stylesheet`);
+    assert.match(html, /<script src="\/script\.js"><\/script>/, `${file}: missing shared interactions`);
+  }
+});
+
+test('all case studies participate in one continuous portfolio journey', () => {
+  const caseFiles = [
+    'lift-case.html',
+    'lumi.html',
+    'case.html',
+    'lab-virtual.html',
+    'lxd-creator.html',
+    'cubicare.html',
+  ];
+  const script = fs.readFileSync(path.join(publicRoot, 'script.js'), 'utf8');
+
+  for (const file of caseFiles) {
+    for (const localizedFile of [file, path.join('en', file)]) {
+      const html = fs.readFileSync(path.join(publicRoot, localizedFile), 'utf8');
+      assert.match(html, /class="[^"]*case-page/, `${localizedFile}: missing case page shell`);
+      assert.match(html, /class="[^"]*case-body container/, `${localizedFile}: missing shared reading body`);
+      assert.match(html, /class="back-link/, `${localizedFile}: missing return navigation`);
+    }
+
+    const slug = file.replace(/\.html$/, '');
+    assert.ok(script.includes(`slug: '${slug}'`), `${file}: missing from project sequence`);
+  }
+
+  assert.match(script, /case-pagination/);
+  assert.match(script, /aria-current', 'location'/);
+});
