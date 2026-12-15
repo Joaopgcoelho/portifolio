@@ -102,3 +102,22 @@ test('localized navigation, headings and case anchors are consistent', () => {
     if (file.endsWith('index.html')) assert.equal((html.match(/class="project-summary"/g) || []).length, 6);
   }
 });
+
+test('gallery images match the six case covers in both languages', () => {
+  for (const locale of ['', 'en/']) {
+    const readPage = file => fs.readFileSync(path.join(publicRoot, file), 'utf8');
+    const home = readPage(locale + 'index.html');
+    const entries = [...home.matchAll(/<a class="pick[^"]*"[^>]*href="\/([^"]+)">\s*<img src="([^"]+)"/g)];
+    assert.equal(entries.length, 6);
+    assert.equal(new Set(entries.map(match => match[2])).size, 6);
+    let noteCount = 0;
+    for (const [, file, cover] of entries) {
+      assert.equal(path.dirname(file), locale ? 'en' : '.');
+      const page = readPage(file);
+      assert.equal(page.match(/class="case-hero-image cover-media">\s*<img [^>]*src="([^"]+)"/)?.[1], cover, file);
+      noteCount += (page.match(/class="process-note"/g) || []).length;
+    }
+    assert.equal(noteCount, 6);
+    assert.doesNotMatch(home, /id="(?:notes|about)"/);
+  }
+});

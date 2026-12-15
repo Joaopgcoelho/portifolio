@@ -161,43 +161,31 @@ if (menuBtn && mobileNav) {
   });
 }
 
-// ---- Interactive project showcase ----
-document.querySelectorAll('[data-projects-showcase]').forEach((showcase) => {
-  const preview = showcase.querySelector('[data-project-preview]');
-  const selectors = [...showcase.querySelectorAll('.project-select')];
-  if (!preview || !selectors.length) return;
-
-  const previewTag = preview.querySelector('[data-preview-tag]');
-  const previewIndex = preview.querySelector('[data-preview-index]');
-  const previewTitle = preview.querySelector('[data-preview-title]');
-  const previewDescription = preview.querySelector('[data-preview-description]');
-  const previewArtLabel = preview.querySelector('[data-preview-art-label]');
-  const previewArtMeta = preview.querySelector('[data-preview-art-meta]');
-  const pageIsEnglish = document.documentElement.lang === 'en';
-
-  const activateProject = (selector) => {
-    selectors.forEach((item) => item.classList.toggle('is-active', item === selector));
-
-    [...preview.classList]
-      .filter((className) => className.startsWith('project-preview--'))
-      .forEach((className) => preview.classList.remove(className));
-
-    preview.classList.add(`project-preview--${selector.dataset.project}`);
-    preview.href = selector.href;
-    preview.setAttribute('aria-label', `${pageIsEnglish ? 'Open case study' : 'Abrir case'}: ${selector.dataset.title}`);
-    if (previewTag) previewTag.textContent = selector.dataset.tag;
-    if (previewIndex) previewIndex.textContent = selector.dataset.index;
-    if (previewTitle) previewTitle.textContent = selector.dataset.title;
-    if (previewDescription) previewDescription.textContent = selector.dataset.description;
-    if (previewArtLabel) previewArtLabel.textContent = selector.dataset.artLabel;
-    if (previewArtMeta) previewArtMeta.textContent = selector.dataset.artMeta;
-  };
-
-  selectors.forEach((selector) => {
-    selector.addEventListener('pointerenter', () => activateProject(selector));
-    selector.addEventListener('focus', () => activateProject(selector));
+// Every project remains a direct link on touch screens and without JavaScript.
+const feature = document.querySelector('[data-project-preview]');
+if (feature) {
+  const picks = [...document.querySelectorAll('.pick')];
+  function previewProject(pick) {
+    if (feature.href === pick.href) return;
+    picks.forEach(item => item.classList.toggle('chosen', item === pick));
+    feature.href = pick.href;
+    feature.querySelector('img').src = pick.querySelector('img').src;
+    feature.querySelector('h3').textContent = pick.dataset.title;
+    feature.querySelector('p').textContent = pick.querySelector('.project-summary').textContent;
+    feature.querySelector('span').textContent =
+      (pageIsEnglish ? 'View project ' : 'Ver projeto ') + pick.querySelector('b').textContent;
+  }
+  picks.forEach(pick => {
+    pick.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'touch' && document.activeElement !== feature) previewProject(pick);
+    });
+    pick.addEventListener('focus', () => previewProject(pick));
   });
-});
+  feature.addEventListener('blur', () => {
+    const hovered = picks.find(item => item.matches(':hover'));
+    if (hovered) previewProject(hovered);
+  });
+}
 
 // ---- Multi-brand token simulator ----
 const brandThemes = {
@@ -442,6 +430,9 @@ if (casePage && currentCaseIndex >= 0) {
   });
 }
 
+if (feature && ['#about', '#notes'].includes(location.hash)) {
+  location.replace(location.hash === '#about' ? (pageIsEnglish ? '/portifolio/en/about.html' : '/portifolio/about.html') : '#expertise');
+}
 const language = document.querySelector('.lang-toggle');
 function syncLanguage() {
   if (!language) return;
@@ -461,9 +452,10 @@ if (document.querySelector('.hero')) {
   const sections = [...document.querySelectorAll('main > section[id]')];
   function updateActive() {
     const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 3;
-    const active = bottom ? 'contact' : sections.findLast(el => el.getBoundingClientRect().top <= Math.max(130,innerHeight * .3))?.id;
+    const section = sections.findLast(el => el.getBoundingClientRect().top <= Math.max(130,innerHeight * .3))?.id;
+    const active = bottom ? 'contact' : section === 'impact' ? 'expertise' : section;
     links.forEach(link => {
-      const selected = active === 'about' ? pagePath(link.pathname).endsWith('/about') :
+      const selected =
         pagePath(link.pathname) === currentPath && link.hash === (active ? '#' + active : '');
       link.classList.toggle('nav-active', selected);
       if (selected) link.setAttribute('aria-current', active ? 'location' : 'page');
