@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Systems | JP Gonçalves</title>
+  <meta name="description" content="How I led design system adoption across YDUQS brands." />
+  <meta name="theme-color" content="#0A0D12" />
+  <link rel="canonical" href="https://joaopgcoelho.github.io/portifolio/en/design-system.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://joaopgcoelho.github.io/portifolio/design-system.html" />
+  <link rel="alternate" hreflang="en" href="https://joaopgcoelho.github.io/portifolio/en/design-system.html" />
+  <link rel="stylesheet" href="/portifolio/styles.css" />
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark')}catch{}</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <header class="header">
+    <div class="container nav-wrap">
+      <a href="/portifolio/en/index.html" class="logo"><img src="/portifolio/logo.svg" alt="" class="logo-img" width="28" height="28" /><span class="logo-text">JP Gonçalves</span></a>
+      <nav><a href="/portifolio/en/index.html">Home</a><a href="/portifolio/en/index.html#projects">Work</a><a href="/portifolio/en/index.html#expertise">Expertise</a><a href="/portifolio/en/about.html">About</a><a href="/portifolio/en/index.html#services">Services</a><a href="/portifolio/en/index.html#contact">Contact</a></nav>
+      <div class="nav-actions">
+        <a href="/portifolio/design-system.html" class="lang-toggle" aria-label="Versão em português">PT</a>
+        <button class="theme-toggle" aria-label="Toggle theme" title="Toggle theme"><svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></button>
+        <button class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-nav" role="navigation" aria-label="Menu" aria-hidden="true" inert><a href="/portifolio/en/index.html">Home</a><a href="/portifolio/en/index.html#projects">Work</a><a href="/portifolio/en/index.html#expertise">Expertise</a><a href="/portifolio/en/about.html">About</a><a href="/portifolio/en/index.html#services">Services</a><a href="/portifolio/en/index.html#contact">Contact</a></div>
+  <main class="page-ds">
+
+    <section class="page-hero container">
+      <p class="eyebrow anim-fade" data-delay="1">DESIGN SYSTEMS & SYSTEM OPS</p>
+      <h1 class="anim-fade" data-delay="2">Lift DS — One design system for multiple education brands</h1>
+      <p class="sub anim-fade" data-delay="3">I led the adoption and evolution of the YDUQS design system across Ibmec, Estácio and the group’s other brands.</p>
+    </section>
+
+    <article class="page-body container">
+
+      <section class="page-section reveal">
+        <div class="case-section-label">Approach</div>
+        <h2>How I approach design systems</h2>
+        <p>Teams at YDUQS serve thousands of students across several brands. They need a shared way to describe how interfaces look and behave.</p>
+        <p>I start by mapping the teams, their most common patterns and the inconsistencies they encounter. I then build in small steps, prioritizing the patterns teams can adopt first.</p>
+      </section>
+
+      <section class="page-section reveal">
+        <div class="case-section-label">Challenges</div>
+        <h2>What I found at YDUQS</h2>
+        <ul class="case-list">
+          <li>Duplicate components with inconsistent variations across brands</li>
+          <li>Outdated or undocumented design tokens</li>
+          <li>Differences between Figma designs and production components</li>
+          <li>Unclear ownership of shared libraries</li>
+          <li>A need to maintain quality across Ibmec, Estácio and other brands</li>
+        </ul>
+      </section>
+
+      <section class="page-section reveal">
+        <div class="case-section-label">Solutions</div>
+        <h2>Tokens, components and governance</h2>
+
+        <div class="ds-grid">
+          <div class="ds-card">
+            <div class="ds-card-icon">◎</div>
+            <h4>Design tokens</h4>
+            <p>Shared variables for color, spacing, typography and elevation connect Figma and code across brands.</p>
+          </div>
+          <div class="ds-card">
+            <div class="ds-card-icon">⬡</div>
+            <h4>Reusable components</h4>
+            <p>The Figma library covers interaction states, documented variants and WCAG accessibility considerations.</p>
+          </div>
+          <div class="ds-card">
+            <div class="ds-card-icon">⚙</div>
+            <h4>Governance and System Ops</h4>
+            <p>Contribution, review and versioning processes help designers maintain the system. Mentoring supports adoption.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section reveal">
+        <div class="case-section-label">Evolution</div>
+        <h2>From Lift 1.0 to Lift 2.0</h2>
+        <div class="before-after">
+          <div class="ba-card">
+            <div class="ba-label">Lift 1.0</div>
+            <div class="ba-placeholder ba-before">
+              <span>Separate UI kits for each brand, no shared tokens and informal governance</span>
+            </div>
+          </div>
+          <div class="ba-card">
+            <div class="ba-label">Lift 2.0</div>
+            <div class="ba-placeholder ba-after">
+              <span>A shared system with brand themes, reusable components and clear governance</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section reveal">
+        <div class="case-section-label">Impact</div>
+        <h2>Outcomes</h2>
+        <div class="case-metrics-inline">
+          <div class="metric-card">
+            <span class="metric-value">90%</span>
+            <span class="metric-label">CSAT on SAVA with Lift 2.0</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value">Multi-brand</span>
+            <span class="metric-label">Rolled out across YDUQS brands</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value">Adoption</span>
+            <span class="metric-label">Product teams using the same design system</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="page-section reveal">
+        <div class="case-section-label">Training</div>
+        <h2>Design systems education</h2>
+        <ul class="case-list">
+          <li>Figma Pro — Scalable Design Systems (cfPRO®, 2024)</li>
+          <li>Product Design (Alura, 2023)</li>
+          <li>Design System training (Meiuca)</li>
+          <li>Variables, accessibility, WCAG and 15 other certified skills</li>
+        </ul>
+      </section>
+
+    <a class="btn-outline" href="/portifolio/en/lift-case.html">Read the Lift 2.0 case study</a></article>
+
+  </main>
+  <footer class="site-footer container"><p>© 2026 João Paulo Gonçalves. Built with intention, systems and coffee.</p></footer>
+  <script src="/portifolio/script.js"></script>
+</body>
+</html>

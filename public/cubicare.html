@@ -9,7 +9,7 @@
   <link rel="alternate" hreflang="pt-BR" href="https://portfolio-joao-paulo.joaopg-coelho.chatgpt.site/cubicare.html" />
   <link rel="alternate" hreflang="en" href="https://portfolio-joao-paulo.joaopg-coelho.chatgpt.site/en/cubicare.html" />
   <link rel="stylesheet" href="/styles.css" />
-  <script>document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'))</script>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark')}catch{}</script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -19,7 +19,7 @@
   <header class="header">
     <div class="container nav-wrap">
       <a href="/index.html" class="logo">
-        <img src="/logo.svg" alt="JP" class="logo-img" width="28" height="28" />
+        <img src="/logo.svg" alt="" class="logo-img" width="28" height="28" />
         <span class="logo-text">JP Gonçalves</span>
       </a>
       <nav>
@@ -41,20 +41,20 @@
     </div>
   </header>
 
-  <div class="mobile-nav">
-    <a href="/index.html">Início</a>
-    <a href="/index.html#projects">Projetos</a>
+  <div class="mobile-nav" role="navigation" aria-label="Menu" aria-hidden="true" inert>
+        <a href="/index.html">Início</a>
+        <a href="/index.html#projects">Projetos</a>
         <a href="/index.html#expertise">Especialidades</a>
         <a href="/about.html">Sobre</a>
         <a href="/index.html#services">Serviços</a>
         <a href="/index.html#contact">Contato</a>
-  </div>
+      </div>
 
   <main class="case-page">
 
     <!-- COVER -->
     <section class="case-cover container">
-      <a href="/index.html#projects" class="back-link anim-fade" data-delay="1">← Voltar aos projetos</a>
+      <a href="/index.html#projects" class="back-link anim-fade" data-delay="1">Voltar aos projetos</a>
     </section>
 
     <div class="case-hero-image anim-fade" data-delay="2">
@@ -102,7 +102,7 @@
     <article class="case-body container">
 
       <!-- CONTEXTO -->
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-1">
         <div class="case-section-label">Contexto</div>
         <h2>O desafio da alimentação infantil</h2>
         <p>Quando um bebê começa a introdução alimentar, os pais enfrentam uma rotina exaustiva: preparar refeições variadas todos os dias, garantir equilíbrio nutricional entre grupos alimentares, e manter controle do que está disponível no freezer.</p>
@@ -110,7 +110,7 @@
       </section>
 
       <!-- PROBLEMA -->
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-2">
         <div class="case-section-label">Problema</div>
         <h2>Rotina imprevisível e esforço constante</h2>
         <ul class="case-list">
@@ -123,14 +123,14 @@
       </section>
 
       <!-- INSIGHT -->
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-3">
         <div class="case-highlight">
           <p>"O problema não era cozinhar — era organizar. Os pais já sabiam preparar os alimentos. O que faltava era visibilidade e previsibilidade sobre o que estava disponível."</p>
         </div>
       </section>
 
       <!-- CONCEPÇÃO -->
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-4">
         <div class="case-section-label">Concepção</div>
         <h2>A ideia: cubos como unidade de valor</h2>
         <p>O insight central foi tratar cada cubo congelado como uma unidade atômica do sistema. Se você tem cubos suficientes de cada grupo nutricional, tem refeições completas. Se algum grupo acaba, o sistema avisa.</p>
@@ -144,7 +144,7 @@
       </section>
 
       <!-- SOLUÇÃO -->
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-5">
         <div class="case-section-label">Solução</div>
         <h2>App mobile-first para controle alimentar</h2>
         <p>Criei um app PWA com React + TypeScript focado em resolver o problema com o mínimo de fricção possível. As decisões de produto foram:</p>
@@ -173,7 +173,7 @@
       </section>
 
       <!-- FLUXO -->
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-6">
         <div class="case-section-label">Experiência</div>
         <h2>O fluxo principal</h2>
         <p>O produto foi estruturado em torno de um ciclo que se repete semanalmente:</p>
@@ -184,7 +184,7 @@
       </section>
 
       <!-- DECISÕES -->
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-7">
         <div class="case-section-label">Decisões</div>
         <h2>Escolhas de produto</h2>
         <div class="case-metrics-inline">
@@ -205,7 +205,7 @@
       </section>
 
       <!-- V1 -->
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-8">
         <div class="case-section-label">Primeira versão</div>
         <h2>MVP funcional</h2>
         <p>A primeira versão entregou as funcionalidades essenciais:</p>
@@ -220,7 +220,7 @@
       </section>
 
       <!-- APRENDIZADOS -->
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-9">
         <div class="case-section-label">Aprendizados</div>
         <h2>O que o uso real revelou</h2>
         <ul class="case-list">
@@ -234,7 +234,7 @@
       </section>
 
       <!-- EVOLUÇÃO -->
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-10">
         <div class="case-section-label">Evolução</div>
         <h2>Refinamento baseado em uso</h2>
         <p>Com base nos aprendizados, fiz uma evolução completa do produto mantendo a lógica de negócio intacta:</p>
@@ -250,7 +250,7 @@
       </section>
 
       <!-- ANTES VS DEPOIS -->
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-11">
         <div class="case-section-label">Transformação</div>
         <h2>Antes e depois</h2>
         <div class="case-metrics-inline">
@@ -269,7 +269,7 @@
       </section>
 
       <!-- DESIGN SYSTEM -->
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-12">
         <div class="case-section-label">Sistema</div>
         <h2>Design System enxuto</h2>
         <p>Reduzi de 49 componentes UI para 12. Padronizei cores, espaçamentos e border-radius. Criei componentes reutilizáveis (EmptyState, PageHeader, QuickSnack) que garantem consistência sem overhead.</p>
@@ -283,7 +283,7 @@
       </section>
 
       <!-- IMPACTO -->
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-13">
         <div class="case-section-label">Impacto</div>
         <h2>Resultado</h2>
         <div class="case-metrics-inline">
@@ -307,7 +307,7 @@
       </section>
 
       <!-- APRENDIZADOS FINAIS -->
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-14">
         <div class="case-section-label">Reflexões</div>
         <h2>O que aprendi</h2>
         <ul class="case-list">
@@ -322,56 +322,7 @@
     </article>
 
     <!-- CTA -->
-    <section class="case-next container reveal">
-      <div class="case-highlight" style="text-align: center; max-width: 500px; margin: 0 auto;">
-        <p>"Criando produtos que simplificam rotinas complexas."</p>
-      </div>
-      <div style="text-align: center; margin-top: 2rem;">
-        <a href="https://www.linkedin.com/in/jpgoncalvesc/" target="_blank" rel="noopener" class="btn-hero-primary">Entrar em contato <span>→</span></a>
-      </div>
-    </section>
-
-    <!-- OUTROS PROJETOS -->
-    <section class="home-projects container reveal" style="padding-top: 4rem;">
-      <div class="section-head">
-        <div class="section-id"><h2>OUTROS PROJETOS</h2></div>
-      </div>
-      <div class="home-project-list">
-        <a href="/lumi.html" class="home-project-card reveal">
-          <div class="home-project-num">01</div>
-          <div class="home-project-content">
-            <span class="home-project-tag">Lumi · Gamificação · Experiência do aluno</span>
-            <h3>Uma estrela-guia para transformar a jornada acadêmica em progresso visível</h3>
-            <span class="home-project-link">Ler case →</span>
-          </div>
-        </a>
-        <a href="/lxd-creator.html" class="home-project-card reveal">
-          <div class="home-project-num">02</div>
-          <div class="home-project-content">
-            <span class="home-project-tag">LXD Creator · Product Design · CMS</span>
-            <h3>De 3 ferramentas desconectadas para 1 fluxo — produtividade 2.5x maior</h3>
-            <span class="home-project-link">Ler case →</span>
-          </div>
-        </a>
-        <a href="/lift-case.html" class="home-project-card reveal">
-          <div class="home-project-num">03</div>
-          <div class="home-project-content">
-            <span class="home-project-tag">Lift 2.0 · Design System · Governance</span>
-            <h3>Design System multi-marca com 90% de adoção e zero duplicação</h3>
-            <span class="home-project-link">Ler case →</span>
-          </div>
-        </a>
-        <a href="/case.html" class="home-project-card reveal">
-          <div class="home-project-num">04</div>
-          <div class="home-project-content">
-            <span class="home-project-tag">SAVA · Product Design · EdTech</span>
-            <h3>Nova Home da Sala Virtual do Aluno — 90% CSAT</h3>
-            <span class="home-project-link">Ler case →</span>
-          </div>
-        </a>
-      </div>
-    </section>
-
+    <section class="case-next container reveal"><p class="case-next-label">Próximo projeto</p><a class="case-next-link" href="/lift-case.html">Lift 2.0</a></section>
   </main>
 
   <footer class="site-footer container">

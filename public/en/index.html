@@ -17,7 +17,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"João Paulo Gonçalves","jobTitle":"Design Specialist","url":"https://portfolio-joao-paulo.joaopg-coelho.chatgpt.site/en/index.html","sameAs":["https://www.linkedin.com/in/jpgoncalvesc/"],"knowsAbout":["Design Systems","Product Design","Design Operations","Design Tokens","Figma"]}</script>
   <link rel="stylesheet" href="/styles.css" />
-  <script>document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'))</script>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark')}catch{}</script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -29,7 +29,7 @@
   <header class="header">
     <div class="container nav-wrap">
       <a href="/en/index.html" class="logo">
-        <img src="/logo.svg" alt="JP" class="logo-img" width="28" height="28" />
+        <img src="/logo.svg" alt="" class="logo-img" width="28" height="28" />
         <span class="logo-text">JP Gonçalves</span>
       </a>
       <nav>
@@ -53,14 +53,14 @@
     </div>
   </header>
 
-  <div class="mobile-nav" id="mobile-navigation-en" aria-hidden="true">
-    <a href="/en/index.html">Home</a>
-    <a href="#projects">Work</a>
-    <a href="#expertise">Expertise</a>
-    <a href="/en/about.html">About</a>
-    <a href="#services">Services</a>
-    <a href="#contact">Contact</a>
-  </div>
+  <div class="mobile-nav" role="navigation" aria-label="Menu" aria-hidden="true" inert>
+        <a href="/en/index.html" class="nav-active" aria-current="page">Home</a>
+        <a href="#projects">Work</a>
+        <a href="#expertise">Expertise</a>
+        <a href="/en/about.html">About</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+      </div>
 
   <main id="main-content">
 
@@ -68,37 +68,37 @@
     <section class="hero">
       <div class="hero-content container">
         <div class="hero-col-left">
-          <p class="hero-eyebrow anim-fade" data-delay="1">DESIGN SPECIALIST · DESIGN SYSTEMS</p>
-          <h1 class="hero-headline anim-fade" data-delay="2">I turn complexity into products and systems that scale.</h1>
-          <p class="hero-sub anim-fade" data-delay="3">I lead Design Systems and digital experiences that connect eight brands, reduce rework and accelerate delivery across design and engineering.</p>
+          <p class="hero-eyebrow anim-fade" data-delay="1">JOÃO PAULO GONÇALVES · DESIGN SPECIALIST</p>
+          <h1 class="hero-headline anim-fade" data-delay="2">Design systems and digital products for education.</h1>
+          <p class="hero-sub anim-fade" data-delay="3">At YDUQS, I lead the evolution of Lift, the design system connecting designers and engineers across eight brands, including Estácio and Ibmec.</p>
           <div class="hero-actions anim-fade" data-delay="4">
-            <a href="#projects" class="btn-hero-primary">See projects <span>→</span></a>
+            <a href="#projects" class="btn-hero-primary">See projects</a>
             <a href="/en/about.html" class="btn-outline">Explore my journey</a>
           </div>
         </div>
       </div>
       <div class="hero-image-panel anim-fade" data-delay="2">
-        <img src="/photo-natural-v2.png" alt="João Paulo Gonçalves — Design Systems Specialist" class="hero-image" loading="eager" />
+        <img src="/photo-natural-v2.png" alt="João Paulo Gonçalves — Design Systems Specialist" class="hero-image" loading="eager" fetchpriority="high" width="1024" height="859" />
         <div class="hero-image-fade"></div>
       </div>
     </section>
 
     <!-- ====================== PROOF BAR ====================== -->
     <section class="home-proof container anim-fade" data-delay="5">
-      <div class="proof-item">
-        <span class="proof-value">+$400K</span>
-        <span class="proof-label">in operational savings</span>
-      </div>
+      <a class="proof-item" href="/en/lab-virtual.html">
+        <span class="proof-value">R$2M+</span>
+        <span class="proof-label">saved with Virtual Lab</span>
+      </a>
       <div class="proof-divider"></div>
-      <div class="proof-item">
+      <a class="proof-item" href="/en/lift-case.html">
         <span class="proof-value">8 brands</span>
-        <span class="proof-label">in one Design System</span>
-      </div>
+        <span class="proof-label">connected by Lift</span>
+      </a>
       <div class="proof-divider"></div>
-      <div class="proof-item">
+      <a class="proof-item" href="/en/case.html">
         <span class="proof-value">90% CSAT</span>
-        <span class="proof-label">on the first DS delivery</span>
-      </div>
+        <span class="proof-label">on the new SAVA home page</span>
+      </a>
     </section>
 
     <!-- ====================== PROJECTS ====================== -->
@@ -111,28 +111,28 @@
       <div class="projects-showcase" data-projects-showcase>
         <div class="project-selector" aria-label="Selected projects">
           <a href="/en/lift-case.html" class="project-select is-active" data-project="lift" data-index="01 / 06" data-tag="Lift 2.0 · Design System · Governance" data-title="A multi-brand Design System with 90% adoption" data-description="Infrastructure that unified eight brands, reduced duplication and created a faster, more governable design operation." data-art-label="Design System" data-art-meta="8 brands · 90% adoption">
-            <span class="project-select-num">01</span><span class="project-select-copy"><small>Design Systems · Scale</small><strong>Lift 2.0</strong></span><span class="project-select-arrow">↗</span>
+            <span class="project-select-num">01</span><span class="project-select-copy"><small>Design Systems · Scale</small><strong>Lift 2.0</strong><span class="project-summary">A multi-brand Design System with 90% adoption</span></span>
           </a>
           <a href="/en/lumi.html" class="project-select" data-project="lumi" data-index="02 / 06" data-tag="Lumi · Gamification · Student Experience" data-title="The academic journey turned into visible progress" data-description="Strategy, a modular character and a connected experience designed to guide, engage and recognize students from enrollment to graduation." data-art-label="Gamification" data-art-meta="Journey · Character · Motion">
-            <span class="project-select-num">02</span><span class="project-select-copy"><small>Gamification · EdTech</small><strong>Lumi <em>New</em></strong></span><span class="project-select-arrow">↗</span>
+            <span class="project-select-num">02</span><span class="project-select-copy"><small>Gamification · EdTech</small><strong>Lumi</strong><span class="project-summary">The academic journey turned into visible progress</span></span>
           </a>
           <a href="/en/case.html" class="project-select" data-project="sava" data-index="03 / 06" data-tag="SAVA · Product Design · Design System" data-title="Student Portal New Home — 90% CSAT" data-description="Redesign of the core digital academic experience and the first production delivery built with Lift 2.0." data-art-label="Student experience" data-art-meta="90% CSAT · Production">
-            <span class="project-select-num">03</span><span class="project-select-copy"><small>Product Design · EdTech</small><strong>SAVA</strong></span><span class="project-select-arrow">↗</span>
+            <span class="project-select-num">03</span><span class="project-select-copy"><small>Product Design · EdTech</small><strong>SAVA</strong><span class="project-summary">Student Portal New Home — 90% CSAT</span></span>
           </a>
-          <a href="/en/lab-virtual.html" class="project-select" data-project="lab" data-index="04 / 06" data-tag="Virtual Lab · EdTech · Mobile First" data-title="Remote hands-on learning with over $400K in savings" data-description="A mobile-first experience that enabled practical simulations in distance learning and replaced a high-cost external operation." data-art-label="Virtual Lab" data-art-meta="-$400K · Mobile first">
-            <span class="project-select-num">04</span><span class="project-select-copy"><small>Mobile First · Impact</small><strong>Virtual Lab</strong></span><span class="project-select-arrow">↗</span>
+          <a href="/en/lab-virtual.html" class="project-select" data-project="lab" data-index="04 / 06" data-tag="Virtual Lab · EdTech · Mobile First" data-title="Remote hands-on learning with over R$2M in savings" data-description="A mobile-first experience that enabled practical simulations in distance learning and replaced a high-cost external operation." data-art-label="Virtual Lab" data-art-meta="-R$2M · Mobile first">
+            <span class="project-select-num">04</span><span class="project-select-copy"><small>Mobile First · Impact</small><strong>Virtual Lab</strong><span class="project-summary">Remote hands-on learning with over R$2M in savings</span></span>
           </a>
           <a href="/en/lxd-creator.html" class="project-select" data-project="lxd" data-index="05 / 06" data-tag="LXD Creator · Product Design · CMS" data-title="From three disconnected tools to one unified flow" data-description="An internal product that centralized educational content production and increased team productivity by 2.5x." data-art-label="LXD Creator" data-art-meta="1 flow · 2.5x productivity">
-            <span class="project-select-num">05</span><span class="project-select-copy"><small>Internal product · CMS</small><strong>LXD Creator</strong></span><span class="project-select-arrow">↗</span>
+            <span class="project-select-num">05</span><span class="project-select-copy"><small>Internal product · CMS</small><strong>LXD Creator</strong><span class="project-summary">From three disconnected tools to one unified flow</span></span>
           </a>
           <a href="/en/cubicare.html" class="project-select" data-project="cubicare" data-index="06 / 06" data-tag="CubiCare · Mobile First · Personal Project" data-title="From a complex concept to a simpler routine" data-description="A personal infant nutrition product created and refined around real needs and real usage." data-art-label="CubiCare" data-art-meta="Own product · Real usage">
-            <span class="project-select-num">06</span><span class="project-select-copy"><small>Own product · Mobile</small><strong>CubiCare</strong></span><span class="project-select-arrow">↗</span>
+            <span class="project-select-num">06</span><span class="project-select-copy"><small>Own product · Mobile</small><strong>CubiCare</strong><span class="project-summary">From a complex concept to a simpler routine</span></span>
           </a>
         </div>
 
         <a href="/en/lift-case.html" class="project-preview project-preview--lift" data-project-preview aria-label="Open Lift 2.0 case study">
           <div class="project-preview-top"><span data-preview-tag>Lift 2.0 · Design System · Governance</span><span data-preview-index>01 / 06</span></div>
-          <div class="project-preview-copy"><h3 data-preview-title>A multi-brand Design System with 90% adoption</h3><p data-preview-description>Infrastructure that unified eight brands, reduced duplication and created a faster, more governable design operation.</p><span>Explore case <b>↗</b></span></div>
+          <div class="project-preview-copy"><h3 data-preview-title>A multi-brand Design System with 90% adoption</h3><p data-preview-description>Infrastructure that unified eight brands, reduced duplication and created a faster, more governable design operation.</p><span>Explore case </span></div>
         </a>
       </div>
     </section>
@@ -142,33 +142,33 @@
       <div class="section-id"><h2>EXPERTISE</h2></div>
       <div class="approach-grid">
         <div class="approach-card">
-          <h4>Design Systems</h4>
+          <h3>Design Systems</h3>
           <p>Scalable architecture of tokens, components and patterns. Governance and documentation for distributed teams.</p>
         </div>
         <div class="approach-card">
-          <h4>Product & Experience Strategy</h4>
+          <h3>Product & Experience Strategy</h3>
           <p>Journey architecture, prioritization and decisions connecting real user needs to business impact.</p>
         </div>
         <div class="approach-card">
-          <h4>Design Operations</h4>
+          <h3>Design Operations</h3>
           <p>Libraries, documentation, handoff and processes that reduce friction between design and engineering.</p>
         </div>
         <div class="approach-card">
-          <h4>AI-assisted workflows</h4>
+          <h3>AI-assisted workflows</h3>
           <p>AI-enabled research, documentation, prototyping and design operations built for speed and quality.</p>
         </div>
       </div>
     </section>
 
     <!-- ====================== IMPACT ====================== -->
-    <section class="home-ds container reveal">
+    <section id="impact" class="home-ds container reveal">
       <div class="home-ds-content">
         <div class="section-id"><h2>IMPACT</h2></div>
         <h3>Measurable results in products and design operations</h3>
         <p>I turn tokens, components, governance and documentation into a more consistent design operation — reducing cost, speeding up decisions and scaling across brands.</p>
         <div class="home-ds-metrics">
           <div class="home-ds-metric">
-            <span class="home-ds-metric-value">+$400K</span>
+            <span class="home-ds-metric-value">R$2M+</span>
             <span class="home-ds-metric-label">in operational cost reduction</span>
           </div>
           <div class="home-ds-metric">
@@ -180,9 +180,7 @@
             <span class="home-ds-metric-label">CSAT on first DS delivery</span>
           </div>
         </div>
-        <p class="home-ds-detail">Multi-brand Design System in production. Zero duplication across teams. Clear governance. Living documentation.</p>
-      </div>
-      <div class="home-ds-visual">
+        <p class="home-ds-detail">Choose a brand or edit a color to see the tokens update the preview.</p><a class="inline-action" href="/en/design-system.html">How I structured Lift</a></div><div class="home-ds-visual">
         <div class="ds-mock-stack" data-token-simulator>
           <div class="ds-mock-controls">
             <div class="ds-mock-controls-copy">
@@ -199,30 +197,30 @@
           <div class="ds-mock-card ds-mock-card-top">
             <span class="ds-mock-badge">Design Tokens</span>
             <div class="ds-mock-tokens">
-              <label class="ds-mock-token-row" data-token="primary">
+              <div class="ds-mock-token-row" data-token="primary">
                 <span class="ds-mock-token-dot"><input type="color" value="#047857" aria-label="Change brand.primary" /></span>
                 <span class="ds-mock-token-name">brand.primary</span>
                 <input class="ds-mock-token-val" type="text" value="#047857" maxlength="7" spellcheck="false" aria-label="Hex value for brand.primary" />
-              </label>
-              <label class="ds-mock-token-row" data-token="secondary">
+              </div>
+              <div class="ds-mock-token-row" data-token="secondary">
                 <span class="ds-mock-token-dot"><input type="color" value="#3B82F6" aria-label="Change brand.secondary" /></span>
                 <span class="ds-mock-token-name">brand.secondary</span>
                 <input class="ds-mock-token-val" type="text" value="#3B82F6" maxlength="7" spellcheck="false" aria-label="Hex value for brand.secondary" />
-              </label>
-              <label class="ds-mock-token-row" data-token="warning">
+              </div>
+              <div class="ds-mock-token-row" data-token="warning">
                 <span class="ds-mock-token-dot"><input type="color" value="#F59E0B" aria-label="Change feedback.warning" /></span>
                 <span class="ds-mock-token-name">feedback.warning</span>
                 <input class="ds-mock-token-val" type="text" value="#F59E0B" maxlength="7" spellcheck="false" aria-label="Hex value for feedback.warning" />
-              </label>
-              <label class="ds-mock-token-row" data-token="error">
+              </div>
+              <div class="ds-mock-token-row" data-token="error">
                 <span class="ds-mock-token-dot"><input type="color" value="#EF4444" aria-label="Change feedback.error" /></span>
                 <span class="ds-mock-token-name">feedback.error</span>
                 <input class="ds-mock-token-val" type="text" value="#EF4444" maxlength="7" spellcheck="false" aria-label="Hex value for feedback.error" />
-              </label>
+              </div>
             </div>
           </div>
           <div class="ds-mock-card ds-mock-card-bottom">
-            <span class="ds-mock-badge"><span data-production-brand>Lift</span> · Production</span>
+            <span class="ds-mock-badge"><span data-production-brand>Lift</span> · Preview</span>
             <div class="ds-mock-ui">
               <div class="ds-mock-ui-bar"></div>
               <div class="ds-mock-ui-cards">
@@ -242,37 +240,37 @@
     <!-- ====================== PROCESS NOTES ====================== -->
     <section id="notes" class="home-notes container reveal">
       <div class="section-id"><h2>PROCESS NOTES</h2></div>
-      <p class="notes-intro">Structural reasoning, technical decisions and process fragments — without exposing confidential projects.</p>
+      <p class="notes-intro">Six decisions that guide my work with product teams.</p>
       <div class="notes-grid">
         <article class="note-card">
           <span class="note-tag">Tokens</span>
-          <h4>Structuring Design Tokens for multi-brand</h4>
-          <p>How to organize token layers (global → semantic → component) to support theming without duplication.</p>
+          <h3>Structuring Design Tokens for multi-brand</h3>
+          <p>In Lift, I separate the base palette from brand colors. Buttons reference an action color, so a theme change requires no new variant.</p>
         </article>
         <article class="note-card">
           <span class="note-tag">Components</span>
-          <h4>Scalable componentization strategies</h4>
-          <p>When to create variants vs. separate components. Criteria for component API decisions.</p>
+          <h3>Scalable componentization strategies</h3>
+          <p>I use variants for states of the same control. A different interaction calls for a separate component.</p>
         </article>
         <article class="note-card">
           <span class="note-tag">Figma</span>
-          <h4>Scalable Figma library organization</h4>
-          <p>Naming conventions, page structure and versioning strategies for large teams.</p>
+          <h3>Scalable Figma library organization</h3>
+          <p>I organize libraries by function and match property names to their counterparts in code.</p>
         </article>
         <article class="note-card">
           <span class="note-tag">AI + Design Ops</span>
-          <h4>AI-assisted workflows in Design Operations</h4>
-          <p>Documentation automation, spec generation and LLM integration in the design-to-dev flow.</p>
+          <h3>AI-assisted workflows in Design Operations</h3>
+          <p>I draft documentation with AI and verify each state and property against the library before publishing.</p>
         </article>
         <article class="note-card">
           <span class="note-tag">Integration</span>
-          <h4>Design-to-dev: reducing handoff with systems</h4>
-          <p>How tokens, living documentation and automation eliminate the need for manual handoff.</p>
+          <h3>Design-to-dev: reducing handoff with systems</h3>
+          <p>I compare Figma and Storybook components, including focus, error and disabled states.</p>
         </article>
         <article class="note-card">
           <span class="note-tag">Governance</span>
-          <h4>Design System governance without bureaucracy</h4>
-          <p>Contribution models, component review and adoption metrics that work in practice.</p>
+          <h3>Design System governance without bureaucracy</h3>
+          <p>Before accepting a contribution, I check where the pattern recurs and who will maintain it.</p>
         </article>
       </div>
     </section>
@@ -284,31 +282,31 @@
       <div class="services-grid">
         <div class="service-card">
           <div class="service-icon">◇</div>
-          <h4>Figma Organization</h4>
+          <h3>Figma Organization</h3>
           <p>File structuring, libraries and conventions for teams that need to scale without losing control.</p>
         </div>
         <div class="service-card">
           <div class="service-icon">△</div>
-          <h4>Structural Audit</h4>
+          <h3>Structural Audit</h3>
           <p>Diagnosis of inconsistencies, coverage gaps and consolidation opportunities in existing systems.</p>
         </div>
         <div class="service-card">
           <div class="service-icon">□</div>
-          <h4>Component Architecture</h4>
+          <h3>Component Architecture</h3>
           <p>Structure definition, variants, properties and hierarchy for scalable libraries.</p>
         </div>
         <div class="service-card">
           <div class="service-icon">≡</div>
-          <h4>Design Ops</h4>
+          <h3>Design Ops</h3>
           <p>Technical documentation, usage guidelines, contribution standards and processes for distributed teams.</p>
         </div>
         <div class="service-card">
           <div class="service-icon">⚡</div>
-          <h4>AI Workflows</h4>
+          <h3>AI Workflows</h3>
           <p>Integration of ChatGPT, Kiro and Figma AI to optimize documentation, specs and design operations.</p>
         </div>
       </div>
-    </section>
+    <a class="inline-action" href="#contact">Discuss a collaboration</a></section>
 
     <!-- ====================== ABOUT ====================== -->
     <section id="about" class="home-about container reveal">
@@ -340,17 +338,17 @@
             <span>Product Infrastructure</span>
             <span>AI Workflows</span>
           </div>
-          <a href="/en/about.html" class="btn-outline">View full resume <span>→</span></a>
+          <a href="/en/about.html" class="btn-outline">View full resume</a>
         </div>
       </div>
     </section>
 
     <!-- ====================== CTA ====================== -->
     <section id="contact" class="home-cta container reveal">
-      <h2>Ready to turn complexity<br>into scale?</h2>
+      <h2>Let’s talk about your project.</h2>
       <p class="home-cta-aside">Open to conversations about Design Systems, technical leadership, product infrastructure and strategic collaborations.</p>
       <div class="home-cta-actions">
-        <a href="https://www.linkedin.com/in/jpgoncalvesc/" target="_blank" rel="noopener noreferrer" class="btn-hero-primary" aria-label="Contact João Paulo on LinkedIn (opens in a new tab)">Connect on LinkedIn <span>↗</span></a>
+        <a href="https://www.linkedin.com/in/jpgoncalvesc/" target="_blank" rel="noopener noreferrer" class="btn-hero-primary" aria-label="Contact João Paulo on LinkedIn (opens in a new tab)">Connect on LinkedIn</a>
       </div>
       <span class="home-cta-location">📍 Rio de Janeiro, Brazil</span>
     </section>

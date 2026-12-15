@@ -6,7 +6,7 @@
   <title>Sobre | JP Gonçalves</title>
   <meta name="description" content="Trajetória, experiência e especialidades de João Paulo Gonçalves em Design Systems, Product Design e Design Operations." />
   <link rel="stylesheet" href="/styles.css" />
-  <script>document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'))</script>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark')}catch{}</script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -16,7 +16,7 @@
   <header class="header">
     <div class="container nav-wrap">
       <a href="/index.html" class="logo">
-        <img src="/logo.svg" alt="JP" class="logo-img" width="28" height="28" />
+        <img src="/logo.svg" alt="" class="logo-img" width="28" height="28" />
         <span class="logo-text">JP Gonçalves</span>
       </a>
       <nav>
@@ -38,20 +38,20 @@
     </div>
   </header>
 
-  <div class="mobile-nav">
-    <a href="/index.html">Início</a>
-    <a href="/index.html#projects">Projetos</a>
+  <div class="mobile-nav" role="navigation" aria-label="Menu" aria-hidden="true" inert>
+        <a href="/index.html">Início</a>
+        <a href="/index.html#projects">Projetos</a>
         <a href="/index.html#expertise">Especialidades</a>
-        <a href="/about.html">Sobre</a>
+        <a href="/about.html" class="nav-active">Sobre</a>
         <a href="/index.html#services">Serviços</a>
         <a href="/index.html#contact">Contato</a>
-  </div>
+      </div>
 
   <main class="page-about">
 
     <section class="page-hero container">
       <p class="eyebrow anim-fade" data-delay="1">SOBRE</p>
-      <h1 class="anim-fade" data-delay="2">Especialista em Design Systems e infraestrutura de design com +10 anos construindo produtos que escalam.</h1>
+      <h1 class="anim-fade" data-delay="2">Há mais de 10 anos, desenho produtos digitais e sistemas de design.</h1>
     </section>
 
     <article class="page-body container">
@@ -65,7 +65,7 @@
           <div>
             <h2>Quem sou</h2>
             <p>Sou João Paulo Gonçalves, Design Specialist na YDUQS. Atuo na interseção entre produto, sistemas e operações de design — construindo a infraestrutura que permite times entregarem com consistência, velocidade e qualidade em escala.</p>
-            <p>Lidero a evolução do Lift 2.0, Design System multi-marca que unifica IBMEC, Estácio e demais marcas do grupo. Meu trabalho vai além de interfaces: envolve arquitetura de componentes, governança, documentação, tokens e integração com engenharia.</p>
+            <p>Lidero a evolução do Lift 2.0, Design System multimarca que unifica IBMEC, Estácio e demais marcas do grupo. Meu trabalho vai além de interfaces: envolve arquitetura de componentes, governança, documentação, tokens e integração com engenharia.</p>
             <p>Tenho MBA em Gestão de Negócios pelo Ibmec e formação complementar em Design Systems, Product Design e UX Research. Minha abordagem combina pensamento sistêmico, decisões orientadas a dados e foco em impacto organizacional.</p>
           </div>
         </div>
@@ -115,7 +115,7 @@
           <span><em>✓</em> Design Responsivo</span>
           <span><em>✓</em> Estratégia de Design</span>
           <span><em>✓</em> Versionamento</span>
-          <span><em>✓</em> Multi-marca / Theming</span>
+          <span><em>✓</em> Multimarca / Theming</span>
         </div>
       </section>
 
@@ -143,14 +143,14 @@
             <div class="exp-period">mar 2024 — Atual</div>
             <div class="exp-info">
               <h4>Design Specialist — YDUQS</h4>
-              <p>Liderança na evolução do Lift 2.0 (Design System multi-marca). Arquitetura de tokens e componentes escaláveis. Governança e documentação. Otimização de workflows design-dev. Mentoria de designers. Design orientado a dados com pesquisa e KPIs.</p>
+              <p>Liderança na evolução do Lift 2.0 (Design System multimarca). Arquitetura de tokens e componentes escaláveis. Governança e documentação. Otimização de workflows design-dev. Mentoria de designers. Design orientado a dados com pesquisa e KPIs.</p>
             </div>
           </div>
           <div class="exp-item">
             <div class="exp-period">jul 2019 — mar 2024</div>
             <div class="exp-info">
               <h4>Senior Product Designer — EnsineMe (YDUQS)</h4>
-              <p>Criação end-to-end do Design System para IBMEC. Produtos EdTech que reduziram +R$2M em custos operacionais. Liderança e mentoria de time de design. Prototipagem de alta fidelidade e validação com usuários.</p>
+              <p>Criação end-to-end do Design System para IBMEC. Produtos EdTech que reduziram mais de R$ 2 milhões em custos operacionais. Liderança e mentoria de time de design. Prototipagem de alta fidelidade e validação com usuários.</p>
             </div>
           </div>
           <div class="exp-item">
@@ -212,7 +212,7 @@
         </div>
       </section>
 
-    </article>
+    <a class="btn-outline" href="/index.html#contact">Entrar em contato</a></article>
 
   </main>
 

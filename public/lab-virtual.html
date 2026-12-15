@@ -9,7 +9,7 @@
   <link rel="alternate" hreflang="pt-BR" href="https://portfolio-joao-paulo.joaopg-coelho.chatgpt.site/lab-virtual.html" />
   <link rel="alternate" hreflang="en" href="https://portfolio-joao-paulo.joaopg-coelho.chatgpt.site/en/lab-virtual.html" />
   <link rel="stylesheet" href="/styles.css" />
-  <script>document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'))</script>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark')}catch{}</script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -19,7 +19,7 @@
   <header class="header">
     <div class="container nav-wrap">
       <a href="/index.html" class="logo">
-        <img src="/logo.svg" alt="JP" class="logo-img" width="28" height="28" />
+        <img src="/logo.svg" alt="" class="logo-img" width="28" height="28" />
         <span class="logo-text">JP Gonçalves</span>
       </a>
       <nav>
@@ -41,32 +41,27 @@
     </div>
   </header>
 
-  <div class="mobile-nav">
-    <a href="/index.html">Início</a>
-    <a href="/index.html#projects">Projetos</a>
+  <div class="mobile-nav" role="navigation" aria-label="Menu" aria-hidden="true" inert>
+        <a href="/index.html">Início</a>
+        <a href="/index.html#projects">Projetos</a>
         <a href="/index.html#expertise">Especialidades</a>
         <a href="/about.html">Sobre</a>
         <a href="/index.html#services">Serviços</a>
         <a href="/index.html#contact">Contato</a>
-  </div>
+      </div>
 
   <main class="case-page lab-case">
 
     <!-- ====================== HERO ====================== -->
     <section class="case-cover container">
-      <a href="/index.html#projects" class="back-link anim-fade" data-delay="1">← Voltar aos projetos</a>
+      <a href="/index.html#projects" class="back-link anim-fade" data-delay="1">Voltar aos projetos</a>
       <h1 class="case-cover-title anim-fade" data-delay="2">Laboratório Virtual — Ensino prático em escala com redução de custos</h1>
-    </section>
-
-    <div class="case-hero-image anim-fade" data-delay="2">
-      <div class="case-hero-placeholder case-hero-lab">
-      </div>
-    </div>
-
+    <p class="case-intro">Criamos simulações para o ensino de enfermagem a distância e reduzimos em mais de R$ 2 milhões os custos operacionais.</p></section>
+    <div class="case-hero-image cover-media"><img class="case-img" src="/lab-virtual-mock.png" alt="Simulação no Laboratório Virtual" fetchpriority="high"></div>
     <section class="case-cover-metrics container">
       <div class="case-metrics anim-fade" data-delay="4">
         <div class="metric">
-          <span class="metric-value lab-metric-highlight">-R$2M+</span>
+          <span class="metric-value lab-metric-highlight">-R$ 2 mi+</span>
           <span class="metric-label">Custos operacionais</span>
         </div>
         <div class="metric">
@@ -103,21 +98,21 @@
     <article class="case-body container">
 
       <!-- VÍDEO HERO -->
-      <section class="case-section reveal" style="border-bottom:none;padding:var(--s32) 0 var(--s64)">
+      <section class="case-section reveal" style="border-bottom:none;padding:var(--s32) 0 var(--s64)" id="case-section-1">
         <div class="case-video case-video-hero">
           <div class="case-video-wrapper">
-            <iframe width="100%" height="100%" src="https://www.youtube.com/embed/pSTytQiSWE4?si=LqTmh8OaCZkG0s0u&rel=0&autoplay=1&mute=1&loop=1&playlist=pSTytQiSWE4" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <iframe width="100%" height="100%" src="https://www.youtube.com/embed/pSTytQiSWE4?si=LqTmh8OaCZkG0s0u&rel=0" loading="lazy" title="Demonstração do Laboratório Virtual" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
           </div>
           <p class="case-video-caption">Simulação prática — Central de Material Esterilizado (CME)</p>
         </div>
       </section>
 
       <!-- CONTEXTO -->
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-2">
         <div class="case-section-label">Contexto</div>
-        <h2>R$2M+/ano em um fornecedor que não atendia</h2>
+        <h2>R$ 2 mi+/ano em um fornecedor que não atendia</h2>
         <ul class="case-list">
-          <li>YDUQS pagava mais de R$2M/ano por simulações práticas terceirizadas</li>
+          <li>YDUQS pagava mais de R$ 2 mi/ano por simulações práticas terceirizadas</li>
           <li>Solução inflexível — sem controle sobre conteúdo ou experiência</li>
           <li>Acesso limitado a horários e dispositivos específicos</li>
           <li>Pandemia acelerou a necessidade de ensino prático 100% remoto</li>
@@ -125,7 +120,7 @@
       </section>
 
       <!-- INSIGHT -->
-      <section class="case-section reveal" style="border-bottom:none;padding:var(--s80) 0">
+      <section class="case-section reveal" style="border-bottom:none;padding:var(--s80) 0" id="case-section-3">
         <div style="text-align:center;max-width:560px;margin:0 auto">
           <div class="case-section-label" style="text-align:center">Insight</div>
           <p style="font-size:clamp(20px,2.2vw,26px);line-height:1.35;font-weight:460;color:var(--text);margin-top:var(--s16)">"O problema não era ensinar melhor —<br>era permitir prática sem depender do físico."</p>
@@ -133,7 +128,7 @@
       </section>
 
       <!-- DECISÕES -->
-      <section class="case-section lift-section-featured reveal">
+      <section class="case-section lift-section-featured reveal" id="case-section-4">
         <div class="case-section-label">Decisões</div>
         <h2>4 apostas que definiram o produto</h2>
         <div class="lift-challenge-grid">
@@ -157,7 +152,7 @@
       </section>
 
       <!-- EXECUÇÃO -->
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-5">
         <div class="case-section-label">Execução</div>
         <h2>3 meses, 3 fases</h2>
         <div class="lift-exec-grid">
@@ -177,7 +172,7 @@
       </section>
 
       <!-- ATUAÇÃO -->
-      <section class="case-section reveal" style="border-bottom:none;padding:var(--s48) 0">
+      <section class="case-section reveal" style="border-bottom:none;padding:var(--s48) 0" id="case-section-6">
         <div style="display:flex;align-items:center;gap:var(--s16);padding:var(--s20) var(--s24);background:var(--bg-raised);border:1px solid var(--border);border-radius:var(--r12)">
           <span style="font-size:11px;font-weight:560;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent)">Meu papel</span>
           <span style="width:1px;height:20px;background:var(--border)"></span>
@@ -186,10 +181,10 @@
       </section>
 
       <!-- IMPACTO -->
-      <section class="case-section reveal" style="text-align:center;padding:var(--s120) 0;border-bottom:none">
+      <section class="case-section reveal" style="text-align:center;padding:var(--s120) 0;border-bottom:none" id="case-section-7">
         <div class="case-section-label" style="text-align:center">Impacto</div>
         <div style="margin:var(--s32) 0 var(--s56)">
-          <span style="display:block;font-size:clamp(56px,7vw,80px);font-weight:720;letter-spacing:-0.045em;color:var(--accent);line-height:1">-R$2M+</span>
+          <span style="display:block;font-size:clamp(56px,7vw,80px);font-weight:720;letter-spacing:-0.045em;color:var(--accent);line-height:1">-R$ 2 mi+</span>
           <span style="display:block;font-size:17px;color:var(--text-2);margin-top:var(--s16);font-weight:440">economizados por ano</span>
           <span style="display:block;font-size:13px;color:var(--muted);margin-top:var(--s8);opacity:0.7">em apenas 3 meses de projeto</span>
         </div>
@@ -206,14 +201,14 @@
       </section>
 
       <!-- ANTES VS DEPOIS -->
-      <section class="case-section lift-section-featured reveal">
+      <section class="case-section lift-section-featured reveal" id="case-section-8">
         <div class="case-section-label">Transformação</div>
         <h2>Antes e depois</h2>
         <div class="lift-compare" style="margin-top:var(--s32)">
           <div class="lift-compare-col" style="padding:var(--s24) var(--s32);background:var(--bg-card);border-radius:var(--r12);border:1px solid var(--border)">
             <div class="lift-compare-label lift-compare-before">Antes</div>
             <ul class="lift-compare-list">
-              <li>R$2M+/ano em fornecedor externo</li>
+              <li>R$ 2 mi+/ano em fornecedor externo</li>
               <li>Acesso limitado por horário e dispositivo</li>
               <li>Sem controle sobre conteúdo</li>
               <li>Zero escalabilidade</li>
@@ -232,7 +227,7 @@
       </section>
 
       <!-- APRENDIZADOS -->
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-9">
         <div class="case-section-label">Aprendizados</div>
         <h2>O que esse projeto ensinou</h2>
         <ul class="case-list">
@@ -240,7 +235,7 @@
           <li><strong>Mobile first é inclusão</strong> — projetar para celular é projetar para acesso</li>
           <li><strong>Especialistas mudam tudo</strong> — enfermeiros transformaram UI em ferramenta real</li>
           <li><strong>MVP valida modelo</strong> — sucesso no CME abriu caminho para escalar</li>
-          <li><strong>Impacto financeiro abre portas</strong> — R$2M+ muda a conversa sobre UX</li>
+          <li><strong>Impacto financeiro abre portas</strong> — R$ 2 mi+ muda a conversa sobre UX</li>
         </ul>
       </section>
 
@@ -251,13 +246,13 @@
       <p style="color:var(--muted);font-size:16px;margin-bottom:var(--s12);font-weight:400">Projetar não é só resolver interface.</p>
       <p style="color:var(--text-2);font-size:16px;margin-bottom:var(--s32);font-weight:400">É transformar restrições em impacto real.</p>
       <h2 style="margin-bottom:var(--s40)">Esse projeto é prova disso.</h2>
-      <a href="/index.html#contact" class="btn-hero-primary">Entrar em contato <span>→</span></a>
+      <a href="/index.html#contact" class="btn-hero-primary">Entrar em contato</a>
     </section>
 
     <!-- ====================== NEXT ====================== -->
     <section class="case-next container reveal">
       <p class="case-next-label">Próximo projeto</p>
-      <a href="/lxd-creator.html" class="case-next-link">LXD Creator — Fluxo unificado de produção <span>→</span></a>
+      <a href="/lxd-creator.html" class="case-next-link">LXD Creator — Fluxo unificado de produção</a>
     </section>
 
   </main>

@@ -9,7 +9,7 @@
   <link rel="alternate" hreflang="pt-BR" href="https://portfolio-joao-paulo.joaopg-coelho.chatgpt.site/lumi.html" />
   <link rel="alternate" hreflang="en" href="https://portfolio-joao-paulo.joaopg-coelho.chatgpt.site/en/lumi.html" />
   <link rel="stylesheet" href="/styles.css" />
-  <script>document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'))</script>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark')}catch{}</script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -18,7 +18,7 @@
   <header class="header">
     <div class="container nav-wrap">
       <a href="/index.html" class="logo">
-        <img src="/logo.svg" alt="JP" class="logo-img" width="28" height="28" />
+        <img src="/logo.svg" alt="" class="logo-img" width="28" height="28" />
         <span class="logo-text">JP Gonçalves</span>
       </a>
       <nav>
@@ -40,18 +40,18 @@
     </div>
   </header>
 
-  <div class="mobile-nav">
-    <a href="/index.html">Início</a>
-    <a href="/index.html#projects">Projetos</a>
-    <a href="/index.html#expertise">Especialidades</a>
-    <a href="/about.html">Sobre</a>
-    <a href="/index.html#services">Serviços</a>
-    <a href="/index.html#contact">Contato</a>
-  </div>
+  <div class="mobile-nav" role="navigation" aria-label="Menu" aria-hidden="true" inert>
+        <a href="/index.html">Início</a>
+        <a href="/index.html#projects">Projetos</a>
+        <a href="/index.html#expertise">Especialidades</a>
+        <a href="/about.html">Sobre</a>
+        <a href="/index.html#services">Serviços</a>
+        <a href="/index.html#contact">Contato</a>
+      </div>
 
   <main class="case-page lumi-case">
     <section class="case-cover container">
-      <a href="/index.html#projects" class="back-link anim-fade" data-delay="1">← Voltar aos projetos</a>
+      <a href="/index.html#projects" class="back-link anim-fade" data-delay="1">Voltar aos projetos</a>
       <h1 class="case-cover-title anim-fade" data-delay="2">Lumi — transformando a jornada acadêmica em uma experiência de progresso</h1>
     </section>
 
@@ -92,14 +92,14 @@
     </section>
 
     <article class="case-body container">
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-1">
         <div class="case-section-label">Contexto</div>
         <h2>O aluno tinha tarefas, mas não enxergava uma jornada</h2>
         <p>A experiência acadêmica reunia atividades, prazos, conteúdos e serviços em diferentes pontos de contato. O desafio era criar continuidade: ajudar cada aluno a entender onde está, qual é o próximo passo e por que vale a pena seguir.</p>
         <p>Em vez de adicionar recompensas isoladas, estruturamos uma camada transversal de orientação e progresso capaz de acompanhar diferentes perfis, momentos e produtos do ecossistema.</p>
       </section>
 
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-2">
         <div class="case-section-label">Desafio</div>
         <h2>Engajar sem infantilizar a experiência</h2>
         <ul class="case-list">
@@ -110,11 +110,11 @@
         </ul>
       </section>
 
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-3">
         <div class="case-highlight"><p>“A gamificação funciona quando o aluno reconhece avanço na própria jornada — pontos e badges são evidências, não o objetivo.”</p></div>
       </section>
 
-      <section class="case-section lift-section-featured reveal">
+      <section class="case-section lift-section-featured reveal" id="case-section-4">
         <div class="case-section-label">Estratégia</div>
         <h2>Quatro decisões que deram forma ao sistema</h2>
         <div class="lift-challenge-grid">
@@ -125,7 +125,7 @@
         </div>
       </section>
 
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-5">
         <div class="case-section-label">Arquitetura da experiência</div>
         <h2>Uma jornada organizada em três ciclos</h2>
         <div class="lift-exec-grid">
@@ -138,7 +138,7 @@
         </div>
       </section>
 
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-6">
         <div class="case-section-label">Sistema do personagem</div>
         <h2>O Lumi precisava escalar como produto</h2>
         <p>A estrela-guia foi estruturada com construção modular de corpo, rosto, gestos, acessórios e roupas. Estados emocionais e poses respondem ao contexto da interface — boas-vindas, orientação, incentivo, alerta, celebração e inatividade.</p>
@@ -149,13 +149,13 @@
         </div>
       </section>
 
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-7">
         <div class="case-section-label">Meu papel</div>
         <h2>Da narrativa ao sistema de experiência</h2>
         <p>Conduzi a estruturação do conceito, arquitetura da jornada, fluxos, protótipos, linguagem visual, diretrizes do personagem e documentação para evolução. IA foi usada como ferramenta de exploração e aceleração, com curadoria de design em cada decisão.</p>
       </section>
 
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-8">
         <div class="case-section-label">Entregáveis</div>
         <h2>Uma base concreta para validar e escalar</h2>
         <ul class="case-list">
@@ -167,7 +167,7 @@
         </ul>
       </section>
 
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-9">
         <div class="case-section-label">Aprendizados</div>
         <h2>O personagem só funciona quando o sistema funciona</h2>
         <ul class="case-list">
@@ -182,12 +182,12 @@
     <section class="lift-cta container reveal" style="padding-top:var(--s160)">
       <p style="color:var(--muted);font-size:16px;margin-bottom:var(--s12)">Gamificação não é adicionar pontos.</p>
       <h2 style="margin-bottom:var(--s40)">É fazer o progresso ganhar significado.</h2>
-      <a href="/index.html#contact" class="btn-hero-primary">Conversar sobre o projeto <span>→</span></a>
+      <a href="/index.html#contact" class="btn-hero-primary">Conversar sobre o projeto</a>
     </section>
 
     <section class="case-next container reveal">
       <p class="case-next-label">Próximo projeto</p>
-      <a href="/case.html" class="case-next-link">Nova Home da SAVA — Sala Virtual do Aluno <span>→</span></a>
+      <a href="/case.html" class="case-next-link">Nova Home da SAVA — Sala Virtual do Aluno</a>
     </section>
   </main>
 

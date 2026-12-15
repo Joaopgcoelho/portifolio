@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Case — New SAVA Home | JP Gonçalves</title>
   <meta name="description" content="New SAVA Home case study: redesigning the student experience and shipping the first production experience with Lift 2.0." />
-  <link rel="canonical" href="https://portfolio-joao-paulo.joaopg-coelho.chatgpt.site/en/case.html" />
-  <link rel="alternate" hreflang="pt-BR" href="https://portfolio-joao-paulo.joaopg-coelho.chatgpt.site/case.html" />
-  <link rel="alternate" hreflang="en" href="https://portfolio-joao-paulo.joaopg-coelho.chatgpt.site/en/case.html" />
+  <link rel="canonical" href="https://joaopgcoelho.github.io/portifolio/en/case.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://joaopgcoelho.github.io/portifolio/case.html" />
+  <link rel="alternate" hreflang="en" href="https://joaopgcoelho.github.io/portifolio/en/case.html" />
   <link rel="stylesheet" href="/portifolio/styles.css" />
-  <script>document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'))</script>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark')}catch{}</script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -19,7 +19,7 @@
   <header class="header">
     <div class="container nav-wrap">
       <a href="/portifolio/en/index.html" class="logo">
-        <img src="/portifolio/logo.svg" alt="JP" class="logo-img" width="28" height="28" />
+        <img src="/portifolio/logo.svg" alt="" class="logo-img" width="28" height="28" />
         <span class="logo-text">JP Gonçalves</span>
       </a>
       <nav>
@@ -41,32 +41,24 @@
     </div>
   </header>
 
-  <div class="mobile-nav">
-    <a href="/portifolio/en/index.html">Home</a>
-    <a href="/portifolio/en/index.html#projects">Work</a>
+  <div class="mobile-nav" role="navigation" aria-label="Menu" aria-hidden="true" inert>
+        <a href="/portifolio/en/index.html">Home</a>
+        <a href="/portifolio/en/index.html#projects">Work</a>
         <a href="/portifolio/en/index.html#expertise">Expertise</a>
         <a href="/portifolio/en/about.html">About</a>
         <a href="/portifolio/en/index.html#services">Services</a>
         <a href="/portifolio/en/index.html#contact">Contact</a>
-  </div>
+      </div>
 
   <main class="case-page">
 
     <!-- COVER -->
     <section class="case-cover container">
-      <a href="/portifolio/en/index.html#projects" class="back-link anim-fade" data-delay="1">← Back to projects</a>
+      <a href="/portifolio/en/index.html#projects" class="back-link anim-fade" data-delay="1">Back to projects</a>
       <h1 class="case-cover-title anim-fade" data-delay="2">New SAVA Home — Student Virtual Classroom</h1>
-    </section>
 
-    <div class="case-hero-image anim-fade" data-delay="2">
-      <div class="case-hero-placeholder case-hero-sava" role="img" aria-label="New SAVA Home applied to Estácio's student portal">
-        <div class="case-hero-overlay">
-          <h2>A home designed to guide the academic journey</h2>
-          <p>Progress, exams and next steps brought together in one consistent multi-brand experience.</p>
-        </div>
-      </div>
-    </div>
-
+          <p class="case-intro">Progress, exams and next steps brought together in one consistent multi-brand experience.</p></section>
+    <div class="case-hero-image cover-media"><img class="case-img" src="/portifolio/1773259282877.jpeg" alt="Estácio student portal on desktop" fetchpriority="high"><img class="case-img" src="/portifolio/1773259282926.jpeg" alt="Student portal on mobile screens" fetchpriority="high"></div>
     <section class="case-cover-metrics container">
       <div class="case-metrics anim-fade" data-delay="4">
         <div class="metric">
@@ -102,14 +94,14 @@
     <!-- CASE BODY -->
     <article class="case-body container">
 
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-1">
         <div class="case-section-label">Context</div>
         <h2>The problem and the landscape</h2>
         <p>The Student Virtual Classroom (SAVA) is the primary digital touchpoint for YDUQS students. The previous home screen didn't reflect students' real needs: scattered information, confusing navigation, and no visibility into academic progress.</p>
         <p>The product team identified an opportunity to transform the interface into a self-management tool, giving students back their time and focus.</p>
       </section>
 
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-2">
         <div class="case-section-label">Diagnosis</div>
         <h2>What we found</h2>
         <ul class="case-list">
@@ -121,7 +113,7 @@
         </ul>
       </section>
 
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-3">
         <div class="case-section-label">Strategy</div>
         <h2>Decisions and reasoning</h2>
         <p>We chose an approach centered on real behavioral and usage data. We reorganized the information architecture based on navigation metrics and qualitative student feedback.</p>
@@ -130,7 +122,7 @@
         </div>
       </section>
 
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-4">
         <div class="case-section-label">Execution</div>
         <h2>Design and implementation</h2>
         <p>We worked in iterative cycles with continuous validation. Key deliverables included:</p>
@@ -141,33 +133,33 @@
         </ul>
         <div class="case-images">
           <figure class="case-figure">
-            <img src="/portifolio/1773259282877.jpeg" alt="Responsive SAVA portal showing courses and exams" class="case-img" loading="lazy" decoding="async" />
-            <figcaption>Responsive use: courses, exams and priorities retain their hierarchy in smaller contexts.</figcaption>
+            <img src="/portifolio/1773259282877.jpeg" alt="Estácio student portal on desktop" class="case-img" loading="lazy" decoding="async" />
+            <figcaption>The home page brings courses, exams and progress together.</figcaption>
           </figure>
           <figure class="case-figure">
-            <img src="/portifolio/1773259282817.jpeg" alt="Redesigned SAVA home showing courses, exams and student progress" class="case-img" loading="lazy" decoding="async" />
-            <figcaption>Ecosystem view: the same architecture supports distinct identities without duplicating the solution.</figcaption>
+            <img src="/portifolio/1773259282817.jpeg" alt="Overview of YDUQS portals" class="case-img" loading="lazy" decoding="async" />
+            <figcaption>The same components support each brand’s visual identity.</figcaption>
           </figure>
         </div>
       </section>
 
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-5">
         <div class="case-section-label">System</div>
         <h2>Lift 2.0 — Design System</h2>
         <p>The new home was made possible by the debut of Lift 2.0, YDUQS's design system, which brought the scalability and flexibility needed to replicate quality across all group brands.</p>
         <div class="case-images">
           <figure class="case-figure wide">
-            <img src="/portifolio/1773259282926.jpeg" alt="SAVA desktop experience across IDOMED, Ibmec, Wyden and Estácio brands" class="case-img" loading="lazy" decoding="async" />
-            <figcaption>Lift 2.0 on desktop: shared components with a dedicated theme for each brand.</figcaption>
+            <img src="/portifolio/1773259282926.jpeg" alt="Student portal on mobile screens" class="case-img" loading="lazy" decoding="async" />
+            <figcaption>On mobile, students can access key actions directly.</figcaption>
           </figure>
           <figure class="case-figure wide">
-            <img src="/portifolio/1773259284051.jpeg" alt="Mobile SAVA experiences across Ibmec, Wyden and IDOMED" class="case-img" loading="lazy" decoding="async" />
-            <figcaption>Mobile consistency with brand adaptation and no change to the interaction model.</figcaption>
+            <img src="/portifolio/1773259284051.jpeg" alt="Interface variations across brands" class="case-img" loading="lazy" decoding="async" />
+            <figcaption>Brand colors and typography change while navigation stays consistent.</figcaption>
           </figure>
         </div>
       </section>
 
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-6">
         <div class="case-section-label">Impact</div>
         <h2>Measurable results</h2>
         <div class="case-metrics-inline">
@@ -186,7 +178,7 @@
         </div>
       </section>
 
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-7">
         <div class="case-section-label">Key takeaways</div>
         <h2>Reflections</h2>
         <ul class="case-list">
@@ -201,7 +193,7 @@
 
     <section class="case-next container reveal">
       <p class="case-next-label">Next project</p>
-      <a href="/portifolio/en/lab-virtual.html" class="case-next-link">Virtual Lab — Scaling hands-on education <span>→</span></a>
+      <a href="/portifolio/en/lab-virtual.html" class="case-next-link">Virtual Lab — Scaling hands-on education</a>
     </section>
 
   </main>

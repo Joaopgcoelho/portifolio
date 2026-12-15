@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CubiCare — Building and evolving a product | JP Gonçalves</title>
   <meta name="description" content="CubiCare case study: a mobile-first product created and evolved to simplify infant meal planning and food organization." />
-  <link rel="canonical" href="https://portfolio-joao-paulo.joaopg-coelho.chatgpt.site/en/cubicare.html" />
-  <link rel="alternate" hreflang="pt-BR" href="https://portfolio-joao-paulo.joaopg-coelho.chatgpt.site/cubicare.html" />
-  <link rel="alternate" hreflang="en" href="https://portfolio-joao-paulo.joaopg-coelho.chatgpt.site/en/cubicare.html" />
+  <link rel="canonical" href="https://joaopgcoelho.github.io/portifolio/en/cubicare.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://joaopgcoelho.github.io/portifolio/cubicare.html" />
+  <link rel="alternate" hreflang="en" href="https://joaopgcoelho.github.io/portifolio/en/cubicare.html" />
   <link rel="stylesheet" href="/portifolio/styles.css" />
-  <script>document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'))</script>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark')}catch{}</script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -18,7 +18,7 @@
   <header class="header">
     <div class="container nav-wrap">
       <a href="/portifolio/en/index.html" class="logo">
-        <img src="/portifolio/logo.svg" alt="JP" class="logo-img" width="28" height="28" />
+        <img src="/portifolio/logo.svg" alt="" class="logo-img" width="28" height="28" />
         <span class="logo-text">JP Gonçalves</span>
       </a>
       <nav>
@@ -40,18 +40,18 @@
     </div>
   </header>
 
-  <div class="mobile-nav">
-    <a href="/portifolio/en/index.html">Home</a>
-    <a href="/portifolio/en/index.html#projects">Work</a>
-    <a href="/portifolio/en/index.html#expertise">Expertise</a>
-    <a href="/portifolio/en/about.html">About</a>
-    <a href="/portifolio/en/index.html#services">Services</a>
-    <a href="/portifolio/en/index.html#contact">Contact</a>
-  </div>
+  <div class="mobile-nav" role="navigation" aria-label="Menu" aria-hidden="true" inert>
+        <a href="/portifolio/en/index.html">Home</a>
+        <a href="/portifolio/en/index.html#projects">Work</a>
+        <a href="/portifolio/en/index.html#expertise">Expertise</a>
+        <a href="/portifolio/en/about.html">About</a>
+        <a href="/portifolio/en/index.html#services">Services</a>
+        <a href="/portifolio/en/index.html#contact">Contact</a>
+      </div>
 
   <main class="case-page">
     <section class="case-cover container">
-      <a href="/portifolio/en/index.html#projects" class="back-link anim-fade" data-delay="1">← Back to projects</a>
+      <a href="/portifolio/en/index.html#projects" class="back-link anim-fade" data-delay="1">Back to projects</a>
     </section>
 
     <div class="case-hero-image anim-fade" data-delay="2">
@@ -83,14 +83,14 @@
     </section>
 
     <article class="case-body container">
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-1">
         <div class="case-section-label">Context</div>
         <h2>The challenge of infant nutrition</h2>
         <p>When a baby starts eating solid foods, parents face an exhausting routine: preparing varied meals, balancing food groups and keeping track of what is available in the freezer.</p>
         <p>Batch cooking in frozen 25 ml portions solves part of the preparation problem, but inventory, meal combinations and replenishment still create a heavy cognitive burden.</p>
       </section>
 
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-2">
         <div class="case-section-label">Problem</div>
         <h2>An unpredictable routine with constant decisions</h2>
         <ul class="case-list">
@@ -102,11 +102,11 @@
         </ul>
       </section>
 
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-3">
         <div class="case-highlight"><p>“The problem was not cooking — it was organizing. Parents needed visibility and predictability over what was already available.”</p></div>
       </section>
 
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-4">
         <div class="case-section-label">Concept</div>
         <h2>Cubes as the unit of value</h2>
         <p>The product uses the same mental model parents already use in the kitchen: prepared food cubes. Instead of presenting raw inventory numbers, CubiCare translates the freezer into complete meals and clear next actions.</p>
@@ -115,7 +115,7 @@
         </div>
       </section>
 
-      <section class="case-section lift-section-featured reveal">
+      <section class="case-section lift-section-featured reveal" id="case-section-5">
         <div class="case-section-label">Product decisions</div>
         <h2>Designed for real kitchen use</h2>
         <div class="lift-challenge-grid">
@@ -126,7 +126,7 @@
         </div>
       </section>
 
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-6">
         <div class="case-section-label">Evolution</div>
         <h2>From dashboard to routine assistant</h2>
         <p>The first version was functional but too focused on data. Real use revealed that parents needed direction, not more information. The experience evolved around contextual recommendations, fast meal logging and a clearer production cycle.</p>
@@ -157,7 +157,7 @@
         </div>
       </section>
 
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-7">
         <div class="case-section-label">System</div>
         <h2>A leaner product and interface system</h2>
         <div class="case-metrics-inline">
@@ -167,7 +167,7 @@
         </div>
       </section>
 
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-8">
         <div class="case-section-label">Learnings</div>
         <h2>What building my own product taught me</h2>
         <ul class="case-list">
@@ -182,12 +182,12 @@
     <section class="lift-cta container reveal" style="padding-top:var(--s160)">
       <p style="color:var(--muted);font-size:16px;margin-bottom:var(--s12)">Products earn trust by reducing effort.</p>
       <h2 style="margin-bottom:var(--s40)">CubiCare turned complexity into a lighter routine.</h2>
-      <a href="/portifolio/en/index.html#contact" class="btn-hero-primary">Get in touch <span>→</span></a>
+      <a href="/portifolio/en/index.html#contact" class="btn-hero-primary">Get in touch</a>
     </section>
 
     <section class="case-next container reveal">
       <p class="case-next-label">Continue exploring</p>
-      <a href="/portifolio/en/lift-case.html" class="case-next-link">Lift 2.0 — Multi-brand Design System <span>→</span></a>
+      <a href="/portifolio/en/lift-case.html" class="case-next-link">Lift 2.0 — Multi-brand Design System</a>
     </section>
   </main>
 

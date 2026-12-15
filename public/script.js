@@ -5,6 +5,12 @@
 // ---- Theme Toggle ----
 const themeToggle = document.querySelector('.theme-toggle');
 const root = document.documentElement;
+const pageIsEnglish = document.documentElement.lang === 'en';
+
+document.querySelector('.header nav')?.setAttribute(
+  'aria-label',
+  pageIsEnglish ? 'Primary navigation' : 'Navegação principal'
+);
 
 // Ensure consistent keyboard access across legacy pages.
 const mainContent = document.querySelector('main');
@@ -22,11 +28,12 @@ if (mainContent) {
 document.querySelectorAll('nav a.nav-active').forEach((link) => link.setAttribute('aria-current', 'page'));
 
 // Keep global navigation and footer structure consistent on every legacy page.
-const currentPath = window.location.pathname === '/' ? '/index.html' : window.location.pathname;
+const pagePath = path => path.replace(/(?:index)?\.html$/, '').replace(/\/$/, '') || '/';
+const currentPath = pagePath(location.pathname);
 document.querySelectorAll('.header nav a, .mobile-nav a').forEach((link) => {
   const linkUrl = new URL(link.href, window.location.href);
   const linkPath = linkUrl.pathname === '/' ? '/index.html' : linkUrl.pathname;
-  const isCurrentPage = linkPath === currentPath && !linkUrl.hash;
+  const isCurrentPage = pagePath(linkPath) === currentPath && !linkUrl.hash;
   link.classList.toggle('nav-active', isCurrentPage);
   if (isCurrentPage) link.setAttribute('aria-current', 'page');
   else if (link.getAttribute('aria-current') === 'page') link.removeAttribute('aria-current');
@@ -40,26 +47,31 @@ document.querySelectorAll('a[target="_blank"]').forEach((link) => {
 });
 
 document.querySelectorAll('.site-footer').forEach((footer) => {
+  const footerCopy = footer.querySelector('p');
+  if (footerCopy) {
+    footerCopy.textContent = pageIsEnglish
+      ? '© 2026 João Paulo Gonçalves. Built with intention, systems and attention to detail.'
+      : '© 2026 João Paulo Gonçalves. Construído com intenção, sistema e atenção aos detalhes.';
+  }
   if (footer.querySelector('.footer-links')) return;
-  const pageIsEnglish = document.documentElement.lang === 'en';
   const links = document.createElement('nav');
   links.className = 'footer-links';
   links.setAttribute('aria-label', pageIsEnglish ? 'Footer navigation' : 'Navegação do rodapé');
   links.innerHTML = pageIsEnglish
-    ? '<a href="/en/index.html">Home</a><a href="/en/index.html#projects">Work</a><a href="/en/about.html">About</a><a href="/en/sitemap.html">Sitemap</a>'
-    : '<a href="/index.html">Início</a><a href="/index.html#projects">Projetos</a><a href="/about.html">Sobre</a><a href="/sitemap.html">Mapa do site</a>';
+    ? '<a href="/en/index.html">Home</a><a href="/en/index.html#projects">Work</a><a href="/en/about.html">About</a><a href="/en/index.html#contact">Contact</a><a href="/en/sitemap.html">Sitemap</a>'
+    : '<a href="/index.html">Início</a><a href="/index.html#projects">Projetos</a><a href="/about.html">Sobre</a><a href="/index.html#contact">Contato</a><a href="/sitemap.html">Mapa do site</a>';
   footer.appendChild(links);
 });
 
 function getStoredTheme() {
-  const stored = localStorage.getItem('theme');
+  let stored; try { stored = localStorage.getItem('theme'); } catch {}
   if (stored) return stored;
   return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
 }
 
 function applyTheme(theme) {
   root.setAttribute('data-theme', theme);
-  localStorage.setItem('theme', theme);
+  try { localStorage.setItem('theme', theme); } catch {}
   const isDark = theme === 'dark';
   if (themeToggle) {
     const pageIsEnglish = document.documentElement.lang === 'en';
@@ -121,9 +133,14 @@ if (menuBtn && mobileNav) {
       ? (open ? 'Close menu' : 'Open menu')
       : (open ? 'Fechar menu' : 'Abrir menu'));
     mobileNav.setAttribute('aria-hidden', String(!open));
+    mobileNav.inert = !open;
     document.body.classList.toggle('menu-open', open);
+    document.querySelectorAll('main, footer, .skip-link').forEach(el => el.inert = open);
+    if (open) mobileNav.querySelector('a')?.focus({preventScroll:true});
   };
 
+  setMenu(false);
+  window.addEventListener('pageshow', () => setMenu(false));
   menuBtn.addEventListener('click', () => setMenu(!mobileNav.classList.contains('open')));
 
   document.addEventListener('keydown', (event) => {
@@ -134,7 +151,7 @@ if (menuBtn && mobileNav) {
   });
 
   window.addEventListener('resize', () => {
-    if (window.innerWidth > 768 && mobileNav.classList.contains('open')) setMenu(false);
+    if (window.innerWidth > 960 && mobileNav.classList.contains('open')) setMenu(false);
   });
 
   mobileNav.querySelectorAll('a').forEach((link) => {
@@ -235,7 +252,7 @@ document.querySelectorAll('[data-token-simulator]').forEach((simulator) => {
     if (colorInput) colorInput.value = normalized;
     if (textInput) {
       textInput.value = normalized;
-      textInput.classList.remove('is-invalid');
+      textInput.classList.remove('is-invalid'); textInput.removeAttribute('aria-invalid');
     }
     simulator.style.setProperty(`--sim-${token}`, normalized);
   };
@@ -275,18 +292,25 @@ document.querySelectorAll('[data-token-simulator]').forEach((simulator) => {
       setCustomState();
     });
 
+    const hint = document.createElement('span');
+    hint.id = 'hint-' + token;
+    hint.className = 'hex-hint';
+    hint.textContent = pageIsEnglish ? 'Use six digits, e.g. #047857' : 'Use seis dígitos, como #047857';
+    row.after(hint);
+    textInput.setAttribute('aria-describedby', hint.id);
     textInput.addEventListener('focus', () => textInput.select());
     textInput.addEventListener('input', () => {
-      const value = textInput.value.trim().toUpperCase();
+      const value = '#' + textInput.value.trim().toUpperCase().replace(/^#/, '');
       const isValid = /^#[0-9A-F]{6}$/.test(value);
       textInput.classList.toggle('is-invalid', !isValid);
+      textInput.setAttribute('aria-invalid', String(!isValid));
       if (!isValid) return;
       colorInput.value = value;
       simulator.style.setProperty(`--sim-${token}`, value);
       setCustomState();
     });
     textInput.addEventListener('blur', () => {
-      if (textInput.classList.contains('is-invalid')) setToken(token, colorInput.value);
+      setToken(token, colorInput.value);
     });
     textInput.addEventListener('keydown', (event) => {
       if (event.key === 'Enter') textInput.blur();
@@ -298,10 +322,9 @@ document.querySelectorAll('[data-token-simulator]').forEach((simulator) => {
 
 // ---- Case reading navigation ----
 const caseArticle = document.querySelector('.case-body');
-const caseSections = caseArticle ? [...caseArticle.querySelectorAll('.case-section')] : [];
+const caseSections = caseArticle ? [...caseArticle.querySelectorAll('.case-section')].filter(el => el.querySelector('h2')) : [];
 
 if (caseArticle && caseSections.length >= 3) {
-  const pageIsEnglish = document.documentElement.lang === 'en';
   const nav = document.createElement('nav');
   nav.className = 'case-contents';
   nav.setAttribute('aria-label', pageIsEnglish ? 'Case study sections' : 'Seções do case');
@@ -314,11 +337,142 @@ if (caseArticle && caseSections.length >= 3) {
     if (!section.id) section.id = `case-section-${index + 1}`;
     const link = document.createElement('a');
     link.href = `#${section.id}`;
-    link.textContent = heading.textContent;
+    link.textContent = section.querySelector('.case-section-label')?.textContent.trim() || heading.textContent;
+    link.title = heading.textContent;
     linksWrap.appendChild(link);
   });
 
   caseArticle.insertAdjacentElement('beforebegin', nav);
+
+  const sectionLinks = [...linksWrap.querySelectorAll('a')];
+  const setCurrentSection = (section) => {
+    sectionLinks.forEach((link) => {
+      const isCurrent = link.getAttribute('href') === `#${section.id}`;
+      if (isCurrent) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  };
+
+  let last;
+  function updateContents() {
+    const current = caseSections.findLast(el => el.getBoundingClientRect().top <= 195) || caseSections[0];
+    if (current === last) return;
+    last = current;
+    setCurrentSection(current);
+    const link = linksWrap.querySelector('[aria-current]');
+    if (link) {
+      const rect = link.getBoundingClientRect();
+      const area = linksWrap.getBoundingClientRect();
+      if (rect.left < area.left || rect.right > area.right) {
+        linksWrap.scrollLeft += rect.left - area.left - (area.width - rect.width) / 2;
+      }
+    }
+  }
+  window.addEventListener('scroll', updateContents, {passive:true});
+  updateContents();
+}
+
+// ---- Unified portfolio journey ----
+const caseCatalog = [
+  { slug: 'lift-case', title: 'Lift 2.0', category: pageIsEnglish ? 'Design Systems · Governance' : 'Design Systems · Governança' },
+  { slug: 'lumi', title: 'Lumi', category: pageIsEnglish ? 'Strategy · Gamification' : 'Estratégia · Gamificação' },
+  { slug: 'case', title: pageIsEnglish ? 'New SAVA Home' : 'Nova Home da SAVA', category: 'Product Design · EdTech' },
+  { slug: 'lab-virtual', title: pageIsEnglish ? 'Virtual Lab' : 'Laboratório Virtual', category: pageIsEnglish ? 'Product Design · Impact' : 'Product Design · Impacto' },
+  { slug: 'lxd-creator', title: 'LXD Creator', category: pageIsEnglish ? 'Internal product · CMS' : 'Produto interno · CMS' },
+  { slug: 'cubicare', title: 'CubiCare', category: pageIsEnglish ? 'Own product · Mobile' : 'Produto próprio · Mobile' },
+];
+
+const casePage = document.querySelector('.case-page');
+const currentSlug = window.location.pathname.split('/').filter(Boolean).pop()?.replace(/\.html$/, '') ?? '';
+const currentCaseIndex = caseCatalog.findIndex((item) => item.slug === currentSlug);
+
+if (casePage && currentCaseIndex >= 0) {
+  const currentCase = caseCatalog[currentCaseIndex];
+  const previousCase = caseCatalog[(currentCaseIndex - 1 + caseCatalog.length) % caseCatalog.length];
+  const nextCase = caseCatalog[(currentCaseIndex + 1) % caseCatalog.length];
+  const languagePrefix = pageIsEnglish ? '/en' : '';
+  const cover = casePage.querySelector('.case-cover');
+  const backLink = cover?.querySelector('.back-link');
+
+  casePage.dataset.caseIndex = String(currentCaseIndex + 1).padStart(2, '0');
+  casePage.dataset.caseSlug = currentCase.slug;
+
+  if (cover && backLink && !cover.querySelector('.case-position')) {
+    const topLine = document.createElement('div');
+    topLine.className = 'case-topline';
+    const position = document.createElement('div');
+    position.className = 'case-position';
+    position.innerHTML = `<span>${String(currentCaseIndex + 1).padStart(2, '0')} / ${String(caseCatalog.length).padStart(2, '0')}</span><strong>${currentCase.category}</strong>`;
+    backLink.insertAdjacentElement('beforebegin', topLine);
+    topLine.append(backLink, position);
+  }
+
+  document.querySelectorAll('.case-next').forEach((section) => {
+    if (section.querySelector('.case-next-link')) section.classList.add('case-next--legacy');
+  });
+
+  const pagination = document.createElement('nav');
+  pagination.className = 'case-pagination container reveal';
+  pagination.setAttribute('aria-label', pageIsEnglish ? 'Portfolio project sequence' : 'Sequência de projetos do portfólio');
+  pagination.innerHTML = `
+    <a class="case-pagination-link case-pagination-link--previous" href="${languagePrefix}/${previousCase.slug}.html">
+      <span>${pageIsEnglish ? 'Previous project' : 'Projeto anterior'}</span>
+      <strong>${previousCase.title}</strong>
+    </a>
+    <a class="case-pagination-all" href="${languagePrefix}/index.html#projects">
+      <span>${String(currentCaseIndex + 1).padStart(2, '0')} / ${String(caseCatalog.length).padStart(2, '0')}</span>
+      ${pageIsEnglish ? 'All projects' : 'Todos os projetos'}
+    </a>
+    <a class="case-pagination-link case-pagination-link--next" href="${languagePrefix}/${nextCase.slug}.html">
+      <span>${pageIsEnglish ? 'Next project' : 'Próximo projeto'}</span>
+      <strong>${nextCase.title}</strong>
+    </a>`;
+  const contact = document.createElement('div');
+  contact.className = 'case-contact container';
+  contact.innerHTML = '<a class="btn-outline" href="https://www.linkedin.com/in/jpgoncalvesc/" target="_blank" rel="noopener noreferrer">' + (pageIsEnglish ? 'Connect on LinkedIn' : 'Conversar no LinkedIn') + '</a>';
+  casePage.append(contact, pagination);
+
+  document.querySelectorAll('.header nav a, .mobile-nav a').forEach((link) => {
+    link.classList.remove('nav-active');
+    link.removeAttribute('aria-current');
+  });
+  document.querySelectorAll('.header nav a[href*="#projects"], .mobile-nav a[href*="#projects"]').forEach((link) => {
+    link.classList.add('nav-active');
+    link.setAttribute('aria-current', 'location');
+  });
+}
+
+const language = document.querySelector('.lang-toggle');
+function syncLanguage() {
+  if (!language) return;
+  const section = location.hash.match(/^#case-section-(\d+)$/);
+  const targets = {
+    case: pageIsEnglish ? [1,2,3,4,5,6,8] : [1,2,3,4,5,6,6,7],
+    cubicare: pageIsEnglish ? [1,2,3,4,7,10,12,14] : [1,2,3,4,5,5,5,6,6,6,6,7,7,8]
+  };
+  const number = section && targets[currentSlug]?.[Number(section[1]) - 1];
+  language.hash = number ? 'case-section-' + number : document.getElementById(location.hash.slice(1)) ? location.hash : '';
+}
+syncLanguage();
+window.addEventListener('hashchange', syncLanguage);
+
+if (document.querySelector('.hero')) {
+  const links = [...document.querySelectorAll('.header nav a, .mobile-nav a')];
+  const sections = [...document.querySelectorAll('main > section[id]')];
+  function updateActive() {
+    const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 3;
+    const active = bottom ? 'contact' : sections.findLast(el => el.getBoundingClientRect().top <= Math.max(130,innerHeight * .3))?.id;
+    links.forEach(link => {
+      const selected = active === 'about' ? pagePath(link.pathname).endsWith('/about') :
+        pagePath(link.pathname) === currentPath && link.hash === (active ? '#' + active : '');
+      link.classList.toggle('nav-active', selected);
+      if (selected) link.setAttribute('aria-current', active ? 'location' : 'page');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  addEventListener('scroll', updateActive, {passive:true});
+  addEventListener('resize', updateActive);
+  updateActive();
 }
 
 // ---- Scroll Reveal ----
@@ -334,35 +488,40 @@ const revealObserver = !reduceMotion && 'IntersectionObserver' in window ? new I
       }
     });
   },
-  { threshold: 0.1, rootMargin: '0px 0px -48px 0px' }
+  { threshold: 0, rootMargin: '0px 0px -48px 0px' }
 ): null;
 
 revealElements.forEach((el) => revealObserver ? revealObserver.observe(el) : el.classList.add('visible'));
 
-// ---- Smooth scroll for anchor links ----
-document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-  anchor.addEventListener('click', (e) => {
-    const targetId = anchor.getAttribute('href');
-    if (targetId === '#') return;
 
-    const target = document.querySelector(targetId);
-    if (target) {
-      e.preventDefault();
-      const headerHeight = header ? header.offsetHeight : 0;
-      const targetPosition = target.getBoundingClientRect().top + window.scrollY - headerHeight - 24;
-
-      window.scrollTo({
-        top: targetPosition,
-        behavior: reduceMotion ? 'auto' : 'smooth',
-      });
-
-      if (menuBtn && mobileNav) {
-        menuBtn.classList.remove('active');
-        mobileNav.classList.remove('open');
-        menuBtn.setAttribute('aria-expanded', 'false');
-        mobileNav.setAttribute('aria-hidden', 'true');
-        document.body.classList.remove('menu-open');
-      }
-    }
-  });
+document.addEventListener('focusin', event => {
+  event.target.closest('.reveal')?.classList.add('visible');
 });
+document.querySelectorAll('main,main section[id]').forEach(el => el.tabIndex = -1);
+
+const media = document.querySelectorAll('.cover-media img, .case-figure img');
+if (media.length && typeof HTMLDialogElement !== 'undefined') {
+  const viewer = document.createElement('dialog');
+  viewer.className = 'media-view';
+  const close = document.createElement('button');
+  close.textContent = pageIsEnglish ? 'Close' : 'Fechar';
+  const full = document.createElement('img');
+  viewer.append(close, full);
+  document.body.append(viewer);
+  close.onclick = () => viewer.close();
+  viewer.onclick = event => { if (event.target === viewer) viewer.close(); };
+  media.forEach(image => {
+    const trigger = document.createElement('button');
+    trigger.className = 'zoom-media';
+    trigger.setAttribute('aria-label', (pageIsEnglish ? 'Enlarge image: ' : 'Ampliar imagem: ') + image.alt);
+    image.replaceWith(trigger);
+    trigger.append(image);
+    trigger.onclick = () => {
+      full.src = image.src;
+      full.alt = image.alt;
+      viewer.setAttribute('aria-label', image.alt);
+      viewer.showModal();
+      viewer.scrollTo(0, 0);
+    };
+  });
+}

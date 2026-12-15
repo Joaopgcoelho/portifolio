@@ -50,3 +50,55 @@ test('XML sitemap only publishes existing pages', () => {
     assert.ok(fs.existsSync(target), `Missing sitemap target: ${url}`);
   }
 });
+
+test('every route shares the same global experience shell', () => {
+  for (const file of htmlFiles) {
+    const html = fs.readFileSync(path.join(publicRoot, file), 'utf8');
+    assert.match(html, /<header class="header">/, `${file}: missing global header`);
+    assert.match(html, /class="mobile-nav"/, `${file}: missing mobile navigation`);
+    assert.match(html, /<main\b/, `${file}: missing main landmark`);
+    assert.match(html, /<footer class="site-footer container">/, `${file}: missing global footer`);
+    assert.match(html, /<link rel="stylesheet" href="\/styles\.css"/, `${file}: missing shared stylesheet`);
+    assert.match(html, /<script src="\/script\.js"><\/script>/, `${file}: missing shared interactions`);
+  }
+});
+
+test('all case studies participate in one continuous portfolio journey', () => {
+  const caseFiles = [
+    'lift-case.html',
+    'lumi.html',
+    'case.html',
+    'lab-virtual.html',
+    'lxd-creator.html',
+    'cubicare.html',
+  ];
+  const script = fs.readFileSync(path.join(publicRoot, 'script.js'), 'utf8');
+
+  for (const file of caseFiles) {
+    for (const localizedFile of [file, path.join('en', file)]) {
+      const html = fs.readFileSync(path.join(publicRoot, localizedFile), 'utf8');
+      assert.match(html, /class="[^"]*case-page/, `${localizedFile}: missing case page shell`);
+      assert.match(html, /class="[^"]*case-body container/, `${localizedFile}: missing shared reading body`);
+      assert.match(html, /class="back-link/, `${localizedFile}: missing return navigation`);
+    }
+
+    const slug = file.replace(/\.html$/, '');
+    assert.ok(script.includes(`slug: '${slug}'`), `${file}: missing from project sequence`);
+  }
+
+  assert.match(script, /case-pagination/);
+  assert.match(script, /aria-current', 'location'/);
+});
+
+test('localized navigation, headings and case anchors are consistent', () => {
+  for (const file of htmlFiles) {
+    const html = fs.readFileSync(path.join(publicRoot, file), 'utf8');
+    const other = file.startsWith('en/') ? file.slice(3) : 'en/' + file;
+    assert.ok(html.includes('href="/' + other + '" class="lang-toggle"'), file);
+    assert.equal((html.match(/<h1\b/g) || []).length, 1, file);
+    const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(match => match[1]);
+    assert.equal(new Set(ids).size, ids.length, file);
+    assert.equal((html.match(/class="case-section /g) || []).length, ids.filter(id => id.startsWith('case-section-')).length, file);
+    if (file.endsWith('index.html')) assert.equal((html.match(/class="project-summary"/g) || []).length, 6);
+  }
+});

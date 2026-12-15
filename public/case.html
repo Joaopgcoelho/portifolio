@@ -9,7 +9,7 @@
   <link rel="alternate" hreflang="pt-BR" href="https://portfolio-joao-paulo.joaopg-coelho.chatgpt.site/case.html" />
   <link rel="alternate" hreflang="en" href="https://portfolio-joao-paulo.joaopg-coelho.chatgpt.site/en/case.html" />
   <link rel="stylesheet" href="/styles.css" />
-  <script>document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'))</script>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark')}catch{}</script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -19,7 +19,7 @@
   <header class="header">
     <div class="container nav-wrap">
       <a href="/index.html" class="logo">
-        <img src="/logo.svg" alt="JP" class="logo-img" width="28" height="28" />
+        <img src="/logo.svg" alt="" class="logo-img" width="28" height="28" />
         <span class="logo-text">JP Gonçalves</span>
       </a>
       <nav>
@@ -41,32 +41,24 @@
     </div>
   </header>
 
-  <div class="mobile-nav">
-    <a href="/index.html">Início</a>
-    <a href="/index.html#projects">Projetos</a>
+  <div class="mobile-nav" role="navigation" aria-label="Menu" aria-hidden="true" inert>
+        <a href="/index.html">Início</a>
+        <a href="/index.html#projects">Projetos</a>
         <a href="/index.html#expertise">Especialidades</a>
         <a href="/about.html">Sobre</a>
         <a href="/index.html#services">Serviços</a>
         <a href="/index.html#contact">Contato</a>
-  </div>
+      </div>
 
   <main class="case-page">
 
     <!-- COVER -->
     <section class="case-cover container">
-      <a href="/index.html#projects" class="back-link anim-fade" data-delay="1">← Voltar aos projetos</a>
+      <a href="/index.html#projects" class="back-link anim-fade" data-delay="1">Voltar aos projetos</a>
       <h1 class="case-cover-title anim-fade" data-delay="2">Nova Home da SAVA — Sala Virtual do Aluno</h1>
-    </section>
 
-    <div class="case-hero-image anim-fade" data-delay="2">
-      <div class="case-hero-placeholder case-hero-sava" role="img" aria-label="Nova Home da SAVA aplicada ao portal do aluno Estácio">
-        <div class="case-hero-overlay">
-          <h2>Uma home para orientar a jornada acadêmica</h2>
-          <p>Progresso, provas e próximos passos reunidos em uma experiência consistente entre marcas.</p>
-        </div>
-      </div>
-    </div>
-
+          <p class="case-intro">Progresso, provas e próximos passos reunidos em uma experiência consistente entre marcas.</p></section>
+    <div class="case-hero-image cover-media"><img class="case-img" src="/1773259282877.jpeg" alt="Portal do aluno da Estácio no computador" fetchpriority="high"><img class="case-img" src="/1773259282926.jpeg" alt="Portal do aluno em telas de celular" fetchpriority="high"></div>
     <section class="case-cover-metrics container">
       <div class="case-metrics anim-fade" data-delay="4">
         <div class="metric">
@@ -78,7 +70,7 @@
           <span class="metric-label">Design System estreado</span>
         </div>
         <div class="metric">
-          <span class="metric-value">Multi-marca</span>
+          <span class="metric-value">Multimarca</span>
           <span class="metric-label">IBMEC, Estácio e +</span>
         </div>
         <div class="metric">
@@ -96,20 +88,20 @@
         <div class="case-fact"><dt>Colaboração</dt><dd>Produto, dados e engenharia</dd></div>
         <div class="case-fact"><dt>Status</dt><dd>Experiência em produção</dd></div>
       </dl>
-      <p class="case-proof">O CSAT foi acompanhado após a entrega. Os demais indicadores descrevem o alcance operacional e a adoção multi-marca da solução.</p>
+      <p class="case-proof">O CSAT foi acompanhado após a entrega. Os demais indicadores descrevem o alcance operacional e a adoção multimarca da solução.</p>
     </section>
 
     <!-- CASE BODY -->
     <article class="case-body container">
 
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-1">
         <div class="case-section-label">Contexto</div>
         <h2>O problema e o cenário</h2>
         <p>A Sala Virtual do Aluno (SAVA) é o principal ponto de contato digital dos estudantes da YDUQS. A home anterior não refletia as necessidades reais dos alunos: informações dispersas, navegação confusa e falta de visibilidade sobre progresso acadêmico.</p>
         <p>O time de produto identificou a oportunidade de transformar a interface em uma ferramenta de autogestão, devolvendo tempo e foco ao aluno.</p>
       </section>
 
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-2">
         <div class="case-section-label">Diagnóstico</div>
         <h2>O que encontramos</h2>
         <ul class="case-list">
@@ -121,7 +113,7 @@
         </ul>
       </section>
 
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-3">
         <div class="case-section-label">Estratégia</div>
         <h2>Decisões e raciocínio</h2>
         <p>Optamos por uma abordagem centrada em dados reais de comportamento e uso. Reorganizamos a arquitetura de informação com base em métricas de navegação e feedback qualitativo dos alunos.</p>
@@ -130,7 +122,7 @@
         </div>
       </section>
 
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-4">
         <div class="case-section-label">Execução</div>
         <h2>Design e implementação</h2>
         <p>Trabalhamos em ciclos iterativos com validação contínua. As principais entregas incluíram:</p>
@@ -141,33 +133,33 @@
         </ul>
         <div class="case-images">
           <figure class="case-figure">
-            <img src="/1773259282877.jpeg" alt="SAVA Mobile — versão responsiva do portal com disciplinas e provas" class="case-img" loading="lazy" decoding="async" />
-            <figcaption>Uso responsivo: disciplinas, provas e prioridades preservam hierarquia em contextos menores.</figcaption>
+            <img src="/1773259282877.jpeg" alt="Portal do aluno da Estácio no computador" class="case-img" loading="lazy" decoding="async" />
+            <figcaption>A página inicial reúne disciplinas, provas e progresso do aluno.</figcaption>
           </figure>
           <figure class="case-figure">
-            <img src="/1773259282817.jpeg" alt="SAVA Desktop — home redesenhada com disciplinas, provas e progresso" class="case-img" loading="lazy" decoding="async" />
-            <figcaption>Visão do ecossistema: a mesma arquitetura recebe diferentes identidades sem duplicar a solução.</figcaption>
+            <img src="/1773259282817.jpeg" alt="Visão geral dos portais da YDUQS" class="case-img" loading="lazy" decoding="async" />
+            <figcaption>O mesmo conjunto de componentes recebe a identidade de cada marca.</figcaption>
           </figure>
         </div>
       </section>
 
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-5">
         <div class="case-section-label">Sistema</div>
         <h2>Lift 2.0 — Design System</h2>
         <p>A nova home foi viabilizada pela estreia do Lift 2.0, o design system da YDUQS, que trouxe a escalabilidade e dinâmica necessária para replicar a qualidade em todas as marcas do grupo.</p>
         <div class="case-images">
           <figure class="case-figure wide">
-            <img src="/1773259282926.jpeg" alt="Multi-marca Desktop — SAVA aplicada em IDOMED, Ibmec, Wyden e Estácio com theming do Lift 2.0" class="case-img" loading="lazy" decoding="async" />
-            <figcaption>Aplicação desktop do Lift 2.0: componentes compartilhados e temas específicos por marca.</figcaption>
+            <img src="/1773259282926.jpeg" alt="Portal do aluno em telas de celular" class="case-img" loading="lazy" decoding="async" />
+            <figcaption>No celular, as ações principais ficam ao alcance do aluno.</figcaption>
           </figure>
           <figure class="case-figure wide">
-            <img src="/1773259284051.jpeg" alt="Multi-marca Mobile — versões mobile da SAVA em Ibmec, Wyden e IDOMED" class="case-img" loading="lazy" decoding="async" />
-            <figcaption>Consistência também no mobile, com adaptação de marca sem alterar o modelo de interação.</figcaption>
+            <img src="/1773259284051.jpeg" alt="Variações da interface para diferentes marcas" class="case-img" loading="lazy" decoding="async" />
+            <figcaption>As cores e a tipografia mudam entre marcas, mantendo a estrutura de navegação.</figcaption>
           </figure>
         </div>
       </section>
 
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-6">
         <div class="case-section-label">Impacto</div>
         <h2>Resultados mensuráveis</h2>
         <div class="case-metrics-inline">
@@ -176,7 +168,7 @@
             <span class="metric-label">CSAT — marca inédita na plataforma</span>
           </div>
           <div class="metric-card">
-            <span class="metric-value">Multi-marca</span>
+            <span class="metric-value">Multimarca</span>
             <span class="metric-label">Escalado para IBMEC, Estácio e +</span>
           </div>
           <div class="metric-card">
@@ -186,7 +178,7 @@
         </div>
       </section>
 
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-7">
         <div class="case-section-label">Transformação</div>
         <h2>O que mudou para o aluno</h2>
         <div class="case-metrics-inline" style="grid-template-columns:1fr 1fr;">
@@ -201,12 +193,12 @@
         </div>
       </section>
 
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-8">
         <div class="case-section-label">Aprendizados</div>
         <h2>Reflexões</h2>
         <ul class="case-list">
           <li>Dados de comportamento real são mais valiosos que suposições de stakeholders</li>
-          <li>Design System como acelerador de qualidade multi-marca</li>
+          <li>Design System como acelerador de qualidade multimarca</li>
           <li>Simplificar a navegação tem impacto direto em satisfação</li>
           <li>Colaboração cross-funcional é o que transforma design em resultado</li>
         </ul>
@@ -216,7 +208,7 @@
 
     <section class="case-next container reveal">
       <p class="case-next-label">Próximo projeto</p>
-      <a href="/lab-virtual.html" class="case-next-link">Laboratório Virtual — Ensino prático em escala <span>→</span></a>
+      <a href="/lab-virtual.html" class="case-next-link">Laboratório Virtual — Ensino prático em escala</a>
     </section>
 
   </main>

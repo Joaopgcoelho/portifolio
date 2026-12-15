@@ -9,7 +9,7 @@
   <link rel="alternate" hreflang="pt-BR" href="https://portfolio-joao-paulo.joaopg-coelho.chatgpt.site/lxd-creator.html" />
   <link rel="alternate" hreflang="en" href="https://portfolio-joao-paulo.joaopg-coelho.chatgpt.site/en/lxd-creator.html" />
   <link rel="stylesheet" href="/styles.css" />
-  <script>document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'))</script>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark')}catch{}</script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -19,7 +19,7 @@
   <header class="header">
     <div class="container nav-wrap">
       <a href="/index.html" class="logo">
-        <img src="/logo.svg" alt="JP" class="logo-img" width="28" height="28" />
+        <img src="/logo.svg" alt="" class="logo-img" width="28" height="28" />
         <span class="logo-text">JP Gonçalves</span>
       </a>
       <nav>
@@ -41,28 +41,23 @@
     </div>
   </header>
 
-  <div class="mobile-nav">
-    <a href="/index.html">Início</a>
-    <a href="/index.html#projects">Projetos</a>
+  <div class="mobile-nav" role="navigation" aria-label="Menu" aria-hidden="true" inert>
+        <a href="/index.html">Início</a>
+        <a href="/index.html#projects">Projetos</a>
         <a href="/index.html#expertise">Especialidades</a>
         <a href="/about.html">Sobre</a>
         <a href="/index.html#services">Serviços</a>
         <a href="/index.html#contact">Contato</a>
-  </div>
+      </div>
 
   <main class="case-page lxd-case">
 
     <!-- ====================== HERO ====================== -->
     <section class="case-cover container">
-      <a href="/index.html#projects" class="back-link anim-fade" data-delay="1">← Voltar aos projetos</a>
+      <a href="/index.html#projects" class="back-link anim-fade" data-delay="1">Voltar aos projetos</a>
       <h1 class="case-cover-title anim-fade" data-delay="2">LXD Creator — Redesenhando a produção de conteúdo educacional</h1>
-    </section>
-
-    <div class="case-hero-image anim-fade" data-delay="2">
-      <div class="case-hero-placeholder case-hero-lxd">
-      </div>
-    </div>
-
+    <p class="case-intro">Unificamos três ferramentas em um editor visual para que as equipes pudessem criar, revisar e publicar conteúdo acadêmico.</p></section>
+    <div class="case-hero-image cover-media"><img class="case-img" src="/lxd-creator-mock.png" alt="Editor de conteúdo LXD Creator" fetchpriority="high"></div>
     <section class="case-cover-metrics container">
       <div class="case-metrics anim-fade" data-delay="4">
         <div class="metric">
@@ -103,7 +98,7 @@
     <article class="case-body container">
 
       <!-- CONTEXTO -->
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-1">
         <div class="case-section-label">Contexto</div>
         <h2>Produção de conteúdo acadêmico em escala</h2>
         <div class="lift-prose">
@@ -114,7 +109,7 @@
       </section>
 
       <!-- DESAFIO -->
-      <section class="case-section lift-section-featured reveal">
+      <section class="case-section lift-section-featured reveal" id="case-section-2">
         <div class="case-section-label">Desafio</div>
         <h2>Criar conteúdo não deveria exigir 3 ferramentas</h2>
         <div class="lift-prose">
@@ -141,7 +136,7 @@
       </section>
 
       <!-- PROBLEMA COM IMPACTO -->
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-3">
         <div class="case-section-label">Problema</div>
         <h2>Cada falha no fluxo tinha um custo real</h2>
         <ul class="case-list lift-problem-list">
@@ -154,8 +149,8 @@
       </section>
 
       <!-- DECISÕES CHAVE -->
-      <section class="case-section lift-section-featured reveal">
-        <div class="case-section-label">Decisões chave</div>
+      <section class="case-section lift-section-featured reveal" id="case-section-4">
+        <div class="case-section-label">Decisões-chave</div>
         <h2>Quatro apostas que definiram o produto</h2>
         <div class="lift-decisions">
           <div class="lift-decision">
@@ -194,7 +189,7 @@
       </section>
 
       <!-- TRADE-OFFS -->
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-5">
         <div class="case-section-label">Trade-offs</div>
         <h2>O que aceitamos para simplificar</h2>
         <div class="lift-prose">
@@ -220,7 +215,7 @@
       </section>
 
       <!-- DISCOVERY -->
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-6">
         <div class="case-section-label">Discovery</div>
         <h2>Entendendo o problema antes de desenhar</h2>
         <div class="lxd-discovery-grid">
@@ -257,7 +252,7 @@
       </section>
 
       <!-- BENCHMARK IMAGE -->
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-7">
         <div class="case-images">
           <div class="case-img-real wide">
             <img src="/lxd-benchmark.png" alt="Benchmark comparativo — LXD Creator" loading="lazy" />
@@ -266,7 +261,7 @@
       </section>
 
       <!-- DEFINIÇÃO -->
-      <section class="case-section lift-section-featured reveal">
+      <section class="case-section lift-section-featured reveal" id="case-section-8">
         <div class="case-section-label">Definição</div>
         <h2>Pilares do produto</h2>
         <div class="lift-prose">
@@ -293,7 +288,7 @@
       </section>
 
       <!-- ARQUITETURA DE EXPERIÊNCIA -->
-      <section class="case-section lift-section-wide reveal">
+      <section class="case-section lift-section-wide reveal" id="case-section-9">
         <div class="case-section-label">Arquitetura de experiência</div>
         <h2>Wireflow — Wireframe + User Flow</h2>
         <p class="lift-arch-intro">Antes de desenhar telas, mapeamos a jornada completa em um wireflow que combina wireframes de baixa fidelidade com o fluxo de navegação. Isso permitiu identificar fricções antes de investir em UI.</p>
@@ -308,7 +303,7 @@
       </section>
 
       <!-- EXECUÇÃO -->
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-10">
         <div class="case-section-label">Execução</div>
         <h2>Funcionalidades que transformaram o fluxo</h2>
         <div class="lift-exec-grid lxd-exec-grid-3x2">
@@ -340,7 +335,7 @@
       </section>
 
       <!-- DESIGN SYSTEM -->
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-11">
         <div class="case-section-label">Design System</div>
         <h2>Integração com o Factory DS</h2>
         <div class="lift-prose">
@@ -364,7 +359,7 @@
       </section>
 
       <!-- SISTEMA (DIFERENCIAL) -->
-      <section class="case-section lift-section-wide reveal">
+      <section class="case-section lift-section-wide reveal" id="case-section-12">
         <div class="case-section-label">Sistema</div>
         <h2>Do editor à publicação — um fluxo contínuo</h2>
         <p class="lift-arch-intro">O diferencial do LXD Creator é eliminar as transições entre ferramentas. O conteúdo nasce, é editado, revisado e publicado no mesmo ambiente.</p>
@@ -397,7 +392,7 @@
       </section>
 
       <!-- IMPACTO PRODUTO -->
-      <section class="case-section lift-section-featured reveal">
+      <section class="case-section lift-section-featured reveal" id="case-section-13">
         <div class="case-section-label">Impacto</div>
         <h2>Resultados no produto</h2>
         <div class="lift-impact-grid">
@@ -440,7 +435,7 @@
       </section>
 
       <!-- IMPACTO NO TIME -->
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-14">
         <div class="case-section-label">Impacto no time</div>
         <h2>O que mudou na operação</h2>
         <div class="lift-org-grid">
@@ -464,7 +459,7 @@
       </section>
 
       <!-- APRENDIZADOS -->
-      <section class="case-section reveal">
+      <section class="case-section reveal" id="case-section-15">
         <div class="case-section-label">Aprendizados</div>
         <h2>O que esse projeto me ensinou</h2>
         <ul class="case-list">
@@ -482,13 +477,13 @@
     <section class="lift-cta container reveal">
       <h2>Criando ferramentas que escalam produção e qualidade.</h2>
       <p>Se você precisa transformar fluxos operacionais complexos em experiências simples e produtivas, vamos conversar.</p>
-      <a href="/index.html#contact" class="btn-hero-primary">Entrar em contato <span>→</span></a>
+      <a href="/index.html#contact" class="btn-hero-primary">Entrar em contato</a>
     </section>
 
     <!-- ====================== NEXT ====================== -->
     <section class="case-next container reveal">
       <p class="case-next-label">Próximo projeto</p>
-      <a href="/cubicare.html" class="case-next-link">CubiCare — Produto próprio mobile-first <span>→</span></a>
+      <a href="/cubicare.html" class="case-next-link">CubiCare — Produto próprio mobile-first</a>
     </section>
 
   </main>

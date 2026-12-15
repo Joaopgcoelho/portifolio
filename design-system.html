@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Design Systems | JP Gonçalves</title>
-  <meta name="description" content="Como João Paulo Gonçalves estrutura Design Systems escaláveis, multi-marca e conectados à engenharia." />
+  <meta name="description" content="Como João Paulo Gonçalves estrutura Design Systems escaláveis, multimarca e conectados à engenharia." />
   <link rel="stylesheet" href="/portifolio/styles.css" />
-  <script>document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||(window.matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'))</script>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark')}catch{}</script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -16,7 +16,7 @@
   <header class="header">
     <div class="container nav-wrap">
       <a href="/portifolio/index.html" class="logo">
-        <img src="/portifolio/logo.svg" alt="JP" class="logo-img" width="28" height="28" />
+        <img src="/portifolio/logo.svg" alt="" class="logo-img" width="28" height="28" />
         <span class="logo-text">JP Gonçalves</span>
       </a>
       <nav>
@@ -28,6 +28,7 @@
         <a href="/portifolio/index.html#contact">Contato</a>
       </nav>
       <div class="nav-actions">
+        <a href="/portifolio/en/design-system.html" class="lang-toggle" aria-label="English version">EN</a>
         <button class="theme-toggle" aria-label="Alternar tema" title="Alternar tema">
           <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
           <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
@@ -37,14 +38,14 @@
     </div>
   </header>
 
-  <div class="mobile-nav">
-    <a href="/portifolio/index.html">Início</a>
-    <a href="/portifolio/index.html#projects">Projetos</a>
-    <a href="/portifolio/index.html#expertise">Especialidades</a>
-    <a href="/portifolio/about.html">Sobre</a>
-    <a href="/portifolio/index.html#services">Serviços</a>
-    <a href="/portifolio/index.html#contact">Contato</a>
-  </div>
+  <div class="mobile-nav" role="navigation" aria-label="Menu" aria-hidden="true" inert>
+        <a href="/portifolio/index.html">Início</a>
+        <a href="/portifolio/index.html#projects">Projetos</a>
+        <a href="/portifolio/index.html#expertise">Especialidades</a>
+        <a href="/portifolio/about.html">Sobre</a>
+        <a href="/portifolio/index.html#services">Serviços</a>
+        <a href="/portifolio/index.html#contact">Contato</a>
+      </div>
 
   <main class="page-ds">
 
@@ -83,7 +84,7 @@
           <div class="ds-card">
             <div class="ds-card-icon">◎</div>
             <h4>Design Tokens</h4>
-            <p>Cores, espaçamentos, tipografia e elevação definidos como variáveis compartilhadas entre Figma e código, com suporte a multi-marca.</p>
+            <p>Cores, espaçamentos, tipografia e elevação definidos como variáveis compartilhadas entre Figma e código, com suporte a multimarca.</p>
           </div>
           <div class="ds-card">
             <div class="ds-card-icon">⬡</div>
@@ -111,7 +112,7 @@
           <div class="ba-card">
             <div class="ba-label">Lift 2.0</div>
             <div class="ba-placeholder ba-after">
-              <span>Sistema unificado com tokens multi-marca, componentes escaláveis e governança estruturada</span>
+              <span>Sistema unificado com tokens multimarca, componentes escaláveis e governança estruturada</span>
             </div>
           </div>
         </div>
@@ -126,7 +127,7 @@
             <span class="metric-label">CSAT na SAVA com Lift 2.0</span>
           </div>
           <div class="metric-card">
-            <span class="metric-value">Multi-marca</span>
+            <span class="metric-value">Multimarca</span>
             <span class="metric-label">Escalado para todas as marcas YDUQS</span>
           </div>
           <div class="metric-card">
@@ -147,7 +148,7 @@
         </ul>
       </section>
 
-    </article>
+    <a class="btn-outline" href="/portifolio/lift-case.html">Ver o case Lift 2.0</a></article>
 
   </main>
 
