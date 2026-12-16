@@ -58,8 +58,8 @@ const projects={
     "I separated brand identity from token purpose and left room for intermediate values in each scale."
   ],
   [
-    "A nova home da SAVA usa o Lift 2.0. Hoje, o desafio é manter mais de mil tokens compreensíveis para quem usa o sistema.",
-    "The new SAVA home page uses Lift 2.0. Our ongoing challenge is helping teams navigate more than 1,000 tokens."
+    "90% das equipes adotaram o Lift 2.0. Nos testes práticos com o time de Tecnologia, a velocidade de entrega de interfaces triplicou.",
+    "90% of teams adopted Lift 2.0. In hands-on tests with the engineering team, UI delivery speed tripled."
   ]
 ],
  lumi:[
