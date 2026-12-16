@@ -224,8 +224,8 @@ if (feature) {
 const brandThemes = {
   lift: {
     name: 'Lift',
-    primary: '#047857',
-    secondary: '#3B82F6',
+    primary: '#0B0B0C',
+    secondary: '#39393D',
     warning: '#F59E0B',
     error: '#EF4444',
   },
@@ -316,7 +316,7 @@ document.querySelectorAll('[data-token-simulator]').forEach((simulator) => {
     const hint = document.createElement('span');
     hint.id = 'hint-' + token;
     hint.className = 'hex-hint';
-    hint.textContent = pageIsEnglish ? 'Use six digits, e.g. #047857' : 'Use seis dígitos, como #047857';
+    hint.textContent = pageIsEnglish ? 'Use six digits, e.g. #0B0B0C' : 'Use seis dígitos, como #0B0B0C';
     row.after(hint);
     textInput.setAttribute('aria-describedby', hint.id);
     textInput.addEventListener('focus', () => textInput.select());

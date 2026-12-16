@@ -1,7 +1,7 @@
 body .hero-content{display:grid;grid-template-columns:1.18fr 1fr;align-items:center;gap:clamp(32px,5vw,76px);padding-block:clamp(114px,11vw,160px) 76px}
 .hero-content .hero-col-left{max-width:none;min-width:0}
 .hero-content .hero-headline{font-size:clamp(38px,4.35vw,62px);line-height:1.06;letter-spacing:-.052em;text-wrap:balance}
-.component-art{--sample:#047857;--ink:white;position:relative;min-width:0;background:var(--bg-raised);border-radius:22px;border:1px solid var(--line);padding:clamp(16px,2vw,28px);box-shadow:0 24px 72px #0001;font-size:.88rem}
+.component-art{--sample:#0B0B0C;--ink:white;position:relative;min-width:0;background:var(--bg-raised);border-radius:22px;border:1px solid var(--line);padding:clamp(16px,2vw,28px);box-shadow:0 24px 72px #0001;font-size:.88rem}
 .art-title,.art-token,.art-brands,.studio-options{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .art-title span:first-child{font-size:1.1rem;font-weight:650}
 .art-title span+span,.art-token{font:13px monospace;color:var(--text-2)}

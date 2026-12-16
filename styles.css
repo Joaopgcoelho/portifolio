@@ -306,7 +306,7 @@ h1{font-size:clamp(32px,4.2vw,48px);line-height:1.1;font-weight:560;letter-spaci
 .ds-mock-swatches span{width:32px;height:24px;border-radius:var(--r6);display:block}
 
 /* New stacked card visual */
-.ds-mock-stack{--sim-primary:#047857;--sim-secondary:#3B82F6;--sim-warning:#F59E0B;--sim-error:#EF4444;display:flex;flex-direction:column;gap:var(--s16)}
+.ds-mock-stack{--sim-primary:#0B0B0C;--sim-secondary:#39393D;--sim-warning:#F59E0B;--sim-error:#EF4444;display:flex;flex-direction:column;gap:var(--s16)}
 .ds-mock-controls{display:flex;align-items:center;justify-content:space-between;gap:var(--s16);padding:0 2px}
 .ds-mock-controls-copy{display:flex;flex-direction:column;gap:2px;min-width:max-content}
 .ds-mock-controls-copy span{font-size:10px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
@@ -2813,3 +2813,6 @@ body{--line:color-mix(in srgb,var(--text) 17%,transparent);--green:var(--accent)
 .gallery .pick img, .gallery #feature img, .cover-media img, .media-view img.cover-preview {
   filter: url("#portfolio-emerald");
 }
+
+.ds-mock-stack .ds-mock-badge{color:var(--text)}
+.ds-mock-stack .ds-brand-option.is-active,.ds-mock-stack .ds-mock-token-dot{outline:1px solid color-mix(in srgb,var(--text) 42%,transparent)}

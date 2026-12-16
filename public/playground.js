@@ -48,7 +48,7 @@
     asymmetric:'20px 4px', pill:'999px'
   };
   const looks = {
-    lift: {family:'Inter', radius:'medium', weight:600, size:16, angle:110, end:'#034239', tracking:'0', caps:false},
+    lift: {family:'Inter', radius:'medium', weight:600, size:16, angle:110, tracking:'0', caps:false},
     ibmec: {family:'Georgia', radius:'subtle', weight:700, size:19, angle:175, end:'#061127', tracking:'.015em', caps:false},
     estacio: {family:'Arial', radius:'pill', weight:800, size:14, angle:100, end:'#4822A6', tracking:'.085em', caps:true},
     idomed: {family:'Trebuchet MS', radius:'asymmetric', weight:700, size:17, angle:135, end:'#007664', tracking:'-.025em', caps:false}
@@ -99,12 +99,14 @@
     const black='#000000', white='#FFFFFF';
     const light=mode.value==='light', hc=mode.value==='hc';
     const surface=light?'#F1F5F4':hc?black:'#131A23';
-    const ink=light?white:black;
-    const tint=color=>hc?'#FFFF00':light?color:mix(color,white,.45);
+    const lift=selected==='lift';
+    const neutral=lift&&primary==='#0B0B0C'&&!hc;
+    const ink=light||neutral?white:black;
+    const tint=color=>hc?'#FFFF00':light||neutral?color:mix(color,white,.45);
     const applyState=color=>state.value==='disabled'?mix(color,surface,.78):mix(color,light?black:white,({default:0,hover:.12,pressed:.24})[state.value]);
     const action=tint(primary);
     const value=applyState(action);
-    const end=mix(primary,look.end,.88);
+    const end=lift?sim.querySelector('[data-token="secondary"] input[type="color"]').value.toUpperCase():mix(primary,look.end,.88);
     const last=applyState(tint(end));
     const gradient=(a,b)=>a===b?a:'linear-gradient('+look.angle+'deg, '+a+', '+b+')';
     const background=gradient(value,last);
@@ -115,6 +117,7 @@
     const ratio=Math.min(...ratios(value,last,ink));
     const preview=studio.querySelector('.specimen');
     preview.style.background=surface;
+    preview.firstElementChild.style.outline=neutral&&!light?'1px solid #88888C':'none';
     const typeStyle={
       borderRadius:'var(--button-border-radius)',fontFamily:'var(--button-font-family)',
       fontWeight:look.weight,fontSize:look.size+'px',letterSpacing:look.tracking,
@@ -125,7 +128,7 @@
     Object.assign(preview.firstElementChild.style,typeStyle,{background,color:ink});
     specs.textContent='brand.fontFamily · '+look.family+'\nbrand.borderRadius · '+radii[look.radius];
     studio.querySelector('output').textContent=t('Contraste mínimo estimado','Estimated minimum contrast')+' · '+ratio.toFixed(2)+':1 · '+(state.value==='disabled'?t('Estado inativo, sem requisito AA','Inactive state, AA exempt'):ratio>=4.5?'AA ✓':t('Abaixo de 4,5:1','Below 4.5:1'));
-    studio.querySelector('pre').textContent=`brand.primary  ${primary}
+    studio.querySelector('pre').textContent=`brand.primary  ${primary}${lift?'\nbrand.secondary  '+end:''}
 ↳ action.primary  ${action}
   ↳ button.${state.value}  ${value}
 

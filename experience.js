@@ -129,11 +129,11 @@ function buildDemo(d){
  const heading=v=>el('h3','',v),row=()=>el('div','jp-actions'),note=el('p','jp-status');note.setAttribute('aria-live','polite');
  const action=(label,fn)=>{const b=button(label,()=>{event('demo');fn()});b.classList.add('jp-primary');return b};
  if(id==='lift-case'){
-  const brands={Lift:'#047857',Ibmec:'#003B5C','Estácio':'#0057A8',IDOMED:'#0B5E55'};
+  const brands={Lift:'#0B0B0C',Ibmec:'#003B5C','Estácio':'#0057A8',IDOMED:'#0B5E55'};
   const group=row(),control=row(),sample=button(t('Continuar','Continue'),()=>note.textContent=t('Ação concluída','Action completed')),badge=el('span','jp-chip','brand.primary');
   let color=brands.Lift,state=0;
   const states=t(['Padrão','Hover','Pressionado','Desabilitado'],['Default','Hover','Pressed','Disabled']);
-  function paint(){body.style.setProperty('--brand',color);sample.style.background=state===3?'#6b7280':color;sample.style.filter='brightness('+[1,.86,.72,1][state]+')';sample.disabled=state===3;sample.style.color='#fff';badge.textContent='brand.primary · '+color;note.textContent=states[state];all('button',group).forEach(b=>b.setAttribute('aria-pressed',String(brands[b.textContent]===color)));all('button',control).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===state)))}
+  function paint(){body.style.setProperty('--brand',color);sample.style.background=state===3?'#6b7280':color===brands.Lift?'linear-gradient(110deg, '+color+', #39393D)':color;sample.style.filter='brightness('+[1,.86,.72,1][state]+')';sample.disabled=state===3;sample.style.color='#fff';badge.textContent='brand.primary · '+color;note.textContent=states[state];all('button',group).forEach(b=>b.setAttribute('aria-pressed',String(brands[b.textContent]===color)));all('button',control).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===state)))}
   Object.entries(brands).forEach(([n,c])=>group.append(button(n,()=>{color=c;paint()})));states.forEach((v,i)=>control.append(button(v,()=>{state=i;paint()})));
   body.append(heading(t('Tema e estados','Theme and states')),group,badge,control,sample,note);paint()
  }else if(id==='case'){
