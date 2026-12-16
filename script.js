@@ -195,31 +195,6 @@ if (menuBtn && mobileNav) {
 }
 
 // Every project remains a direct link on touch screens and without JavaScript.
-const feature = document.querySelector('[data-project-preview]');
-if (feature) {
-  const picks = [...document.querySelectorAll('.pick')];
-  function previewProject(pick) {
-    if (feature.href === pick.href) return;
-    picks.forEach(item => item.classList.toggle('chosen', item === pick));
-    feature.href = pick.href;
-    feature.querySelector('img').src = pick.querySelector('img').src;
-    feature.querySelector('h3').textContent = pick.dataset.title;
-    feature.querySelector('p').textContent = pick.querySelector('.project-summary').textContent;
-    feature.querySelector('span').textContent =
-      (pageIsEnglish ? 'View project ' : 'Ver projeto ') + pick.querySelector('b').textContent;
-  }
-  picks.forEach(pick => {
-    pick.addEventListener('pointerenter', event => {
-      if (event.pointerType !== 'touch' && document.activeElement !== feature) previewProject(pick);
-    });
-    pick.addEventListener('focus', () => previewProject(pick));
-  });
-  feature.addEventListener('blur', () => {
-    const hovered = picks.find(item => item.matches(':hover'));
-    if (hovered) previewProject(hovered);
-  });
-}
-
 // ---- Multi-brand token simulator ----
 const brandThemes = {
   lift: {
@@ -396,14 +371,17 @@ if (caseArticle && caseSections.length >= 3) {
 // ---- Unified portfolio journey ----
 const caseCatalog = [
   { slug: 'lift-case', title: 'Lift 2.0', category: pageIsEnglish ? 'Design Systems · Governance' : 'Design Systems · Governança' },
-  { slug: 'lumi', title: 'Lumi', category: pageIsEnglish ? 'Strategy · Gamification' : 'Estratégia · Gamificação' },
   { slug: 'case', title: pageIsEnglish ? 'New SAVA Home' : 'Nova Home da SAVA', category: 'Product Design · EdTech' },
-  { slug: 'lab-virtual', title: pageIsEnglish ? 'Virtual Lab' : 'Laboratório Virtual', category: pageIsEnglish ? 'Product Design · Impact' : 'Product Design · Impacto' },
   { slug: 'lxd-creator', title: 'LXD Creator', category: pageIsEnglish ? 'Internal product · CMS' : 'Produto interno · CMS' },
+  { slug: 'lab-virtual', title: pageIsEnglish ? 'Virtual Lab' : 'Laboratório Virtual', category: pageIsEnglish ? 'Product Design · Impact' : 'Product Design · Impacto' },
+  { slug: 'lumi', title: 'Lumi', category: pageIsEnglish ? 'Strategy · Gamification' : 'Estratégia · Gamificação' },
   { slug: 'cubicare', title: 'CubiCare', category: pageIsEnglish ? 'Own product · Mobile' : 'Produto próprio · Mobile' },
 ];
 
 const casePage = document.querySelector('.case-page');
+const focusOrders = {"design-systems":['lift-case', 'case', 'lxd-creator', 'lumi', 'lab-virtual', 'cubicare'],"product-design":['case', 'cubicare', 'lumi', 'lab-virtual', 'lxd-creator', 'lift-case'],"design-ops":['lift-case', 'lxd-creator', 'case', 'lab-virtual', 'lumi', 'cubicare'],"freelance":['lxd-creator', 'cubicare', 'lift-case', 'case', 'lab-virtual', 'lumi']};
+const activeOrder=focusOrders[new URLSearchParams(location.search).get('focus')];
+if(Array.isArray(activeOrder))caseCatalog.sort((a,b)=>activeOrder.indexOf(a.slug)-activeOrder.indexOf(b.slug));
 const currentSlug = window.location.pathname.split('/').filter(Boolean).pop()?.replace(/\.html$/, '') ?? '';
 const currentCaseIndex = caseCatalog.findIndex((item) => item.slug === currentSlug);
 
@@ -463,7 +441,7 @@ if (casePage && currentCaseIndex >= 0) {
   });
 }
 
-if (feature && ['#about', '#notes'].includes(location.hash)) {
+if (document.querySelector('.hero') && ['#about', '#notes'].includes(location.hash)) {
   location.replace(location.hash === '#about' ? (pageIsEnglish ? '/portifolio/en/about.html' : '/portifolio/about.html') : '#expertise');
 }
 const language = document.querySelector('.lang-toggle');
@@ -486,7 +464,7 @@ if (document.querySelector('.hero')) {
   function updateActive() {
     const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 3;
     const section = sections.findLast(el => el.getBoundingClientRect().top <= Math.max(130,innerHeight * .3))?.id;
-    const active = bottom ? 'contact' : section === 'expertise' ? 'impact' : section;
+    const active = bottom ? 'contact' : section;
     links.forEach(link => {
       const selected =
         pagePath(link.pathname) === currentPath && link.hash === (active ? '#' + active : '');
@@ -551,4 +529,3 @@ if (media.length && typeof HTMLDialogElement !== 'undefined') {
     };
   });
 }
-

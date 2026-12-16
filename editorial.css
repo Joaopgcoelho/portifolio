@@ -60,3 +60,86 @@ body .hero-content{display:grid;grid-template-columns:1.18fr 1fr;align-items:cen
 .shape-tokens select{width:100%;min-height:42px;background:var(--bg-raised);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:500 15px/1.4 Inter,sans-serif;cursor:pointer}
 .shape-tokens button{grid-column:1/-1;justify-self:start;color:var(--accent);font-size:.875rem;cursor:pointer;background:none;border:none;min-height:36px}
 .shape-tokens button:hover{text-decoration:underline}
+
+/* Reading hierarchy and shared interaction states */
+:root{--muted:#9caab5}
+:root[data-theme=light]{--muted:#53606a}
+body :is(a,button,summary,textarea,input,select):focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+main :is(a,button,summary,select,input,textarea){scroll-margin-block:155px 36px}
+#decision,#demo,.case-cover-metrics{scroll-margin-top:164px}
+.hero-headline>span:not(.punct){color:var(--accent);display:inline-block}
+.hero-content .hero-headline{font-size:clamp(41px,4.9vw,68px);line-height:1.025;letter-spacing:-.058em}
+body .hero-content{padding-block:132px 60px}
+.hero .hero-sub{line-height:1.62;max-width:46ch}
+.hero-content .btn-hero-primary::after,.work-copy em::after,.jp-bio a:last-child::after{
+ content:"";display:inline-block;height:.5em;width:.5em;border:solid currentColor;border-width:1.7px 1.7px 0 0;transform:rotate(45deg);margin:0 3px 1px 8px
+}
+.hero-content .btn-hero-primary::after{transform:rotate(135deg);margin-bottom:4px}
+.component-art{box-shadow:0 20px 54px #0000000a}
+.art-title i{display:inline-block;width:13px;height:13px;transform:rotate(45deg);border:2px solid currentColor;margin:0 12px 0 3px;border-radius:3px}
+.art-stage{height:clamp(154px,14vw,198px)}
+.art-stage strong{outline-offset:7px}
+.component-art .art-specs{margin:6px 0 0;line-height:1.8}
+.brand-invite{font-size:.86rem;margin-top:16px;color:var(--text-2)}
+.art-brands{margin:9px 0 12px}
+.art-brands button[aria-pressed=true]{background:var(--accent-dim);font-weight:650}
+.art-brands button,.ds-brand-option,.shape-tokens button,.jp-btn,.jp-link,.art-brands+a{min-height:44px}
+.art-brands+a{display:inline-flex;align-items:center}
+.work-copy{display:flex;flex-direction:column;align-items:start;gap:8px;flex:1;width:100%}
+.work-copy small{order:-1;font-size:.81rem;font-weight:600;letter-spacing:.04em;color:var(--accent)}
+.work-grid .pick em{display:inline-flex;align-items:center;min-height:44px}
+.work-grid .pick img{border-radius:16px;box-shadow:0 1px 0 var(--line)}
+.work-grid .pick:first-child{border-block:1px solid var(--line);padding-block:30px}
+.work-grid .pick:first-child b{font-size:clamp(28px,2.7vw,38px);text-wrap:balance}
+.work-grid .pick:first-child .work-copy{gap:14px}
+.work-grid .pick:first-child em{margin-top:0}
+.work-grid .pick .work-copy .project-summary{margin:0;line-height:1.55}
+@media(min-width:901px){
+ .work-grid .pick:first-child{display:grid;grid-template-columns:1.6fr 1fr;gap:4%;align-items:center}
+ .work-grid .pick:first-child img{margin:0}
+}
+.jp-toolbar{gap:8px}
+.jp-toolbar .jp-btn{display:inline-flex;align-items:center;justify-content:center;padding:9px 14px;line-height:1.3}
+.jp-toolbar .jp-btn:first-of-type{background:var(--text);color:var(--bg);border-color:var(--text)}
+.jp-toolbar .jp-btn:last-child{background:none;border-color:transparent;text-decoration:underline;text-underline-offset:4px}
+.jp-reason{max-width:960px;margin-inline:auto}
+.jp-reason dl>div{display:grid;grid-template-columns:25% 1fr;gap:16px}
+.jp-reason dt{color:var(--text);font-size:.94rem}
+.governance,.flow-pair{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:26px 0;counter-reset:review}
+.case-section .governance{padding:0;list-style:none}
+.case-section .governance li,.flow-example{background:var(--bg-raised);padding:24px;border-radius:16px;margin:0;min-width:0}
+.case-section .governance li::before{content:counter(review,decimal-leading-zero);counter-increment:review;position:static;display:block;background:none;width:auto;height:auto;color:var(--accent);font:600 14px/1.3 monospace}
+.case-section .governance h3,.flow-example h4{font-size:1.2rem;line-height:1.25;margin:14px 0 8px}
+.case-section .governance p{margin:0}
+.flow-example:last-child{background:var(--accent-dim)}
+.flow-example small{font-weight:600;color:var(--text-2)}
+.flow-example ul{padding-inline-start:1.1em;line-height:1.85}
+.case-section .case-section-label,.case-proof,.jp-hint{opacity:1}
+.case-proof,.jp-hint{font-size:.94rem;color:var(--text-2);line-height:1.6}
+.jp-dialog{overscroll-behavior:contain}
+.jp-dialog .jp-stage{overflow-wrap:anywhere}
+.case-contents>div{scrollbar-width:thin}
+#services .services-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+#services .service-card:last-child{grid-column:1/-1}
+#services .service-card h3{font-weight:600;letter-spacing:-.02em}
+@media(max-width:800px){
+ body .hero-content{padding-block:100px 38px;gap:30px}
+ .hero-content .hero-headline{font-size:clamp(33px,9vw,50px)}
+ .hero-content .hero-sub{font-size:1rem}
+ .work-grid .pick:first-child{padding-block:20px}
+ .work-grid .pick:first-child .work-copy{gap:8px}
+ .jp-reason dl>div,.governance,.flow-pair,#services .services-grid{grid-template-columns:1fr;gap:10px}
+ .jp-reason dl>div{gap:0}
+ .jp-toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .jp-toolbar>span,.jp-toolbar .jp-btn:last-child{grid-column:1/-1}
+ .jp-toolbar .jp-btn{padding:9px 5px;font-size:.86rem}
+ .jp-contact,.contact-tools,.case-contact{min-width:0;flex-wrap:wrap}
+ .jp-contact a,.work-copy,.case-section,.jp-reason,.jp-bio,.case-cover{overflow-wrap:anywhere}
+ .case-section img,.jp-dialog img{max-width:100%}
+ .case-section .governance li{padding:18px}
+ .jp-dialog .jp-actions{flex-wrap:wrap}
+ .studio-options label,.studio-options select{min-width:0;max-width:100%}
+}
+@media(max-width:390px){.art-brands{display:grid;grid-template-columns:1fr 1fr}.art-stage{height:148px}.art-title{font-size:.8rem}.art-title span:first-child{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation:none!important;transition:none!important}.anim-fade,.reveal{opacity:1!important;transform:none!important}}
+@media(forced-colors:active){.jp-btn,.art-brands button,.work-grid .pick,.specimen span,.art-stage strong{border:1px solid ButtonText}button[aria-pressed=true]{outline:3px solid Highlight}}

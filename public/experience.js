@@ -76,7 +76,7 @@ const projects={
  ['O uso próprio orientou os ajustes de registro e consulta. Os aprendizados são qualitativos.','Personal use informed changes to logging and inventory. Findings are qualitative.']]
 };
 const fields=['challenge','role','decision','result'],labels=t(['Desafio','Minha contribuição','Decisão de design','Resultado e evidência'],['Challenge','My contribution','Design decision','Outcome and evidence']);
-let summary,show,feedback,custom={},profile={},activeSlide=0;
+let summary,show,feedback,custom={},profile={};
 function paragraph(i){return custom[fields[i]]||projects[id][i][Number(en)]}
 function dialog(label){
  const d=el('dialog','jp-dialog');d.setAttribute('aria-label',label);document.body.append(d);
@@ -85,7 +85,7 @@ function dialog(label){
 }
 function present(){
  event('present');const d=dialog(t('Apresentação','Presentation')),stage=el('div','jp-stage'),foot=el('div','jp-actions');
- const prev=button(t('Anterior','Previous'),()=>step(-1)),next=button(t('Próximo','Next'),()=>step(1)),count=el('span','');
+ stage.setAttribute('aria-live','polite');const prev=button(t('Anterior','Previous'),()=>step(-1)),next=button(t('Próximo','Next'),()=>step(1)),count=el('span','');
  let i=0;
  function step(delta){i=Math.max(0,Math.min(5,i+delta));prev.disabled=i===0;next.disabled=i===5;count.textContent=(i+1)+' / 6';
  stage.innerHTML='<small>'+names[id]+'</small><h2>'+escapeText(i===0?$('.deck').textContent:i===5?t('O que aprendi','What I learned'):labels[i-1])+'</h2>';
@@ -101,10 +101,24 @@ if(isCase&&projects[id]){
  const bar=el('div','jp-actions jp-toolbar','<span>'+mins+t(' min de leitura',' min read')+'</span>');
  const quick=el('details','jp-summary','<summary>'+t('Resumo executivo','Executive summary')+'</summary>');
  summary=el('dl','jp-grid');quick.append(summary);updateSummary();
- const result=all('.case-section').find(e=>/^(impacto|impact)$/i.test($('.case-section-label',e)?.textContent.trim()))||$('.case-section:last-of-type');
- bar.append(button(t('Resultado','Outcome'),()=>{quick.open=true;summary.lastElementChild.scrollIntoView({block:'center'})}),button(t('Explorar demo','Try demo'),()=>{$('#demo').open=true;$('#demo').scrollIntoView()}),button(t('Apresentar','Present'),present),button(t('Copiar link','Copy link'),()=>{event('share');copy(location.href.split('#')[0])}));
+ const result=(id==='cubicare'&&en?$('#case-section-7'):null)||all('.case-section').find(e=>/^(impacto|impact|entregáveis|deliverables)$/i.test($('.case-section-label',e)?.textContent.trim()))||$('.case-section:last-of-type');
+ const jump=(label,target)=>{
+   const a=el('a','jp-btn',label);
+   a.href='#'+target.id;
+   target.tabIndex=-1;
+   return a;
+ };
+ bar.append(jump(id==='lumi'?t('Entregas','Deliverables'):t('Resultados','Outcomes'),result),
+   jump(t('Decisões','Decisions'),$('#decision')),
+   button(t('Testar demo','Try demo'),()=>{
+     const demo=$('#demo');demo.open=true;
+     $('summary',demo).focus({preventScroll:true});
+     demo.scrollIntoView({block:'start'});
+   }),
+   button(t('Apresentar','Present'),present),
+   button(t('Copiar link','Copy link'),()=>{event('share');copy(location.href.split('#')[0])}));
  intro.append(bar,quick);
- const deep=el('a','jp-link',t('Ver detalhes no case','Read the evidence'));deep.href='#'+result.id;quick.append(deep);
+ const deep=el('a','jp-link',t('Ver no estudo de caso','Read the case study'));deep.href='#'+result.id;quick.append(deep);
  const top=button(t('Voltar ao topo','Back to top'),()=>{window.scrollTo(0,0);$('.back-link')?.focus({preventScroll:true})});$('.case-contact').append(top);
  const demo=el('details','jp-demo container','<summary>'+t('Explorar a solução','Explore the solution')+' · '+names[id]+'</summary>');
  demo.id='demo';$('.case-cover-metrics').before(demo);
@@ -159,11 +173,14 @@ function buildDemo(d){
  if(['case','lift-case','lxd-creator'].includes(id)){
   const before=t({'case':['Menu de serviços','Disciplinas','Calendário','Avaliações'],'lift-case':['Bibliotecas isoladas','Botão A','Botão B','Botão C'],'lxd-creator':['Três ferramentas','Redação','Planilha','CMS']},{'case':['Service menu','Courses','Calendar','Assessments'],'lift-case':['Separate libraries','Button A','Button B','Button C'],'lxd-creator':['Three tools','Draft','Spreadsheet','CMS']})[id];
   const after=t({'case':['Sua próxima aula','Retomar aula 4','Prova na sexta','Ver progresso'],'lift-case':['Biblioteca compartilhada','Token de marca','Componente','Tema aplicado'],'lxd-creator':['Editor unificado','Editar','Revisar','Publicar']},{'case':['Your next lesson','Continue lesson 4','Exam on Friday','View progress'],'lift-case':['Shared library','Brand token','Component','Applied theme'],'lxd-creator':['One editor','Edit','Review','Publish']})[id];
-  const compare=el('div','jp-compare','<h3>'+t('Antes e depois','Before and after')+'</h3><p>'+t('Arraste para comparar as estruturas ilustrativas.','Drag to compare the illustrative layouts.')+'</p>');
-  const panels=el('div','jp-panels');
-  [after,before].forEach((v,i)=>panels.append(el('div','jp-panel','<strong>'+v[0]+'</strong>'+v.slice(1).map(x=>'<span>'+x+'</span>').join(''))));
-  const slider=el('input','');slider.type='range';slider.value='50';slider.setAttribute('aria-label',t('Percentual da versão anterior','Percentage of previous version'));slider.oninput=()=>{panels.style.setProperty('--split',slider.value+'%');slider.setAttribute('aria-valuetext',slider.value+'% '+t('antes','before'))};slider.oninput();
-  const ends=el('div','jp-ends','<span>'+t('Antes','Before')+'</span><span>'+t('Depois','After')+'</span>');compare.append(panels,slider,ends);d.append(compare)
+  const compare=el('div','jp-compare','<h3>'+t('Antes e depois','Before and after')+'</h3>');
+  const grid=el('div','flow-pair');
+  [before,after].forEach((v,i)=>{
+    const title=i?t('Depois','After'):t('Antes','Before');
+    grid.append(el('div','flow-example','<small>'+title+'</small><h4>'+v[0]+'</h4><ul>'+v.slice(1).map(x=>'<li>'+x+'</li>').join('')+'</ul>'))
+  });
+  compare.append(grid);d.append(compare)
+
  }
 }
 const defaultMail='Joaopg.coelho@gmail.com';

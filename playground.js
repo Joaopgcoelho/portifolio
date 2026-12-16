@@ -21,7 +21,7 @@
     </div>
     <div class="specimen"><span>${t('Continuar','Continue')} →</span></div>
     <output aria-live="polite"></output>
-    <details open><summary>Figma → CSS</summary><pre></pre></details>
+    <details><summary>Figma → CSS</summary><pre></pre></details>
     <button type="button">${t('Restaurar Lift','Reset to Lift')}</button>`;
   sim.append(studio);
   const mode=studio.querySelector('[name=mode]'), state=studio.querySelector('[name=state]');
@@ -126,6 +126,7 @@
     const topInk=Math.min(...ratios(primary,end,white))>=Math.min(...ratios(primary,end,black))?white:black;
     Object.assign(art.querySelector('.art-stage strong').style,typeStyle,{background:gradient(primary,end),color:topInk});
     Object.assign(preview.firstElementChild.style,typeStyle,{background,color:ink});
+    art.querySelector('.art-title span:last-child').textContent=brands.find(b=>b.dataset.brand===selected).textContent+' / '+t('Botão','Button');
     specs.textContent='brand.fontFamily · '+look.family+'\nbrand.borderRadius · '+radii[look.radius];
     studio.querySelector('output').textContent=t('Contraste mínimo estimado','Estimated minimum contrast')+' · '+ratio.toFixed(2)+':1 · '+(state.value==='disabled'?t('Estado inativo, sem requisito AA','Inactive state, AA exempt'):ratio>=4.5?'AA ✓':t('Abaixo de 4,5:1','Below 4.5:1'));
     studio.querySelector('pre').textContent=`brand.primary  ${primary}${lift?'\nbrand.secondary  '+end:''}

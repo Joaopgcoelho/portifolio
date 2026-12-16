@@ -121,3 +121,23 @@ test('gallery images match the six case covers in both languages', () => {
     assert.doesNotMatch(home, /id="(?:notes|about)"/);
   }
 });
+
+test('project cards and both main reading sequences stay aligned', () => {
+  const script = fs.readFileSync(path.join(publicRoot, 'script.js'), 'utf8');
+  const order = [...script.matchAll(/\{ slug: '([^']+)'/g)].map(m=>m[1]);
+  for(const locale of ['', 'en/']){
+    const html = fs.readFileSync(path.join(publicRoot, locale, 'index.html'),'utf8');
+    const targets = [...html.matchAll(/class="pick"[^>]*href="([^"]+)"/g)].map(m=>path.basename(m[1],'.html'));
+    assert.deepEqual(targets,order);
+    assert.equal((html.match(/class="work-copy"/g)||[]).length,6);
+    for(const slug of order){
+      const page=fs.readFileSync(path.join(publicRoot, locale,slug+'.html'),'utf8');
+      assert.match(page,/id="decision"/);
+      if(slug==='lift-case'){
+        assert.match(page,/id="case-section-governance"/);
+        assert.doesNotMatch(page,/(?:↓ |-)70%/);
+      }
+      if(slug==='lab-virtual') assert.doesNotMatch(page,/economizados por ano|saved per year/);
+    }
+  }
+});
