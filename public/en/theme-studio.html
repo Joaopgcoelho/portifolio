@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Theme Studio | João Paulo Gonçalves</title>
+  <meta name="description" content="An interactive exploration of token architecture and theme review across brands.">
+  <meta name="theme-color" content="#0A0D12" />
+  <link rel="canonical" href="https://portfolio-joao-paulo.joaopg-coelho.chatgpt.site/en/theme-studio.html" />
+  <link rel="alternate" hreflang="pt-BR" href="https://portfolio-joao-paulo.joaopg-coelho.chatgpt.site/theme-studio.html" />
+  <link rel="alternate" hreflang="en" href="https://portfolio-joao-paulo.joaopg-coelho.chatgpt.site/en/theme-studio.html" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark')}catch{}</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/experience.css">
+  <link rel="stylesheet" href="/editorial.css?v=ee56df8d83">
+  <meta property="og:title" content="Theme Studio | João Paulo Gonçalves">
+  <meta property="og:description" content="An interactive exploration of token architecture and theme review across brands.">
+  <meta property="og:url" content="https://portfolio-joao-paulo.joaopg-coelho.chatgpt.site/en/theme-studio.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="João Paulo Gonçalves">
+  <meta property="og:image" content="https://portfolio-joao-paulo.joaopg-coelho.chatgpt.site/lift-case.webp">
+  <meta property="og:image:alt" content="Theme Studio | João Paulo Gonçalves">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/studio.css?v=6d6bc24297">
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <header class="header">
+    <div class="container nav-wrap">
+      <a href="/en/index.html" class="logo"><img src="/logo.svg" alt="" class="logo-img" width="28" height="28" /><span class="logo-text">JP Gonçalves</span></a>
+      <nav><a href="/en/index.html#projects">Work</a><a href="/en/index.html#impact">Playground</a><a href="/en/about.html">About</a><a href="/en/index.html#services">Services</a><a href="/en/index.html#contact">Contact</a></nav>
+      <div class="nav-actions">
+        <a href="/theme-studio.html" class="lang-toggle" aria-label="Versão em português">PT</a>
+        <button class="theme-toggle" aria-label="Toggle theme" title="Toggle theme"><svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg><svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg></button>
+        <button class="mobile-menu-btn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+  <div class="mobile-nav" role="navigation" aria-label="Menu" aria-hidden="true" inert><a href="/en/index.html#projects">Work</a><a href="/en/index.html#impact">Playground</a><a href="/en/about.html">About</a><a href="/en/index.html#services">Services</a><a href="/en/index.html#contact">Contact</a></div>
+  <main id="main-content" class="brief container"><p class="brief-kicker">EXPLORATORY PROJECT · DESIGN SYSTEMS</p><h1>Theme Studio</h1><p class="brief-lead">How can a team check the impact of a brand change before publishing it to a shared library?</p><div class="brief-links"><a class="btn-hero-primary" href="/en/index.html?compare=ibmec#impact">Compare Lift and Ibmec</a><a class="jp-link" href="#example">See example</a></div><h2>One change across four layers</h2><p>Consider a brand asking for subtler corners. A button can inherit the new radius without duplicating the component. Choose a radius to trace the value.</p><section id="example" class="token-proof"><label>Brand radius<select id="radius-proof"><option value="2">2 px</option><option selected value="10">10 px</option><option value="24">24 px</option></select></label><ol aria-live="polite"><li><small>Base</small><code>radius.10</code><strong>10 px</strong></li><li><small>Brand</small><code>brand.borderRadius</code><strong>10 px</strong></li><li><small>Usage</small><code>usage.action.radius</code><strong>10 px</strong></li><li><small>Component</small><code>button.radius</code><strong>10 px</strong></li></ol><div class="proof-widgets"><span>Continue →</span><span>Back</span></div></section><h2>Checks before release</h2><ol class="explain"><li><h3>Value source</h3><p>Trace references across layers. A value applied directly to the component can break inheritance.</p></li><li><h3>Visual impact</h3><p>Compare brands side by side and check typography, spacing and states in light, dark and high contrast themes.</p></li><li><h3>Engineering contract</h3><p>Compare the resolved value with its CSS variable and the reference used in Figma.</p></li></ol><h2>Where AI can help</h2><p>One hypothesis is that AI could flag inconsistent references and draft documentation. The Jão D’barro agent concept supports design and code contract reviews. The team retains responsibility for approving components.</p><p class="jp-hint">This browser demo uses illustrative values. It is disconnected from Figma and production libraries. The AI hypothesis has no published results.</p><a class="jp-link" href="/en/lift-case.html">Explore the Lift case →</a></main>
+  <footer class="site-footer container"><p>© 2026 João Paulo Gonçalves. Built with intention, systems and coffee.</p></footer>
+  <script src="/script.js?v=17cdc31e36"></script>
+  <script src="/experience.js?v=76c4706197"></script>
+<script src="/studio.js?v=77d2ec842c"></script>
+</body>
+</html>

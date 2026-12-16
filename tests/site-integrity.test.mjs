@@ -141,3 +141,27 @@ test('project cards and both main reading sequences stay aligned', () => {
     }
   }
 });
+
+test('all portfolio pages expose a shareable preview and an existing image', () => {
+  for(const file of htmlFiles){
+    const s=fs.readFileSync(path.join(publicRoot,file),'utf8');
+    for(const tag of ['title','description','url','image','image:alt']){
+      const tags=[...s.matchAll(new RegExp('<meta property="og:'+tag+'" content="([^"]+)"','g'))];
+      assert.equal(tags.length,1,file+' '+tag);
+      if(tag==='image')assert.ok(fs.existsSync(path.join(publicRoot,new URL(tags[0][1]).pathname)),file);
+    }
+    assert.match(s,/rel="icon"/);
+  }
+});
+test('recruiter pages offer localized PDFs and the exploration links to comparison',()=>{
+ for(const en of [false,true]){
+   const folder=path.join(publicRoot,en?'en':'');
+   const page=fs.readFileSync(path.join(folder,'perfil.html'),'utf8');
+   for(const role of ['design-systems','design-ops','product-design']){
+     const filename='cv-'+role+'-'+(en?'en':'pt')+'.pdf';
+     assert.ok(page.includes(filename));
+     assert.equal(fs.readFileSync(path.join(publicRoot,filename)).subarray(0,4).toString(),'%PDF');
+   }
+   assert.match(fs.readFileSync(path.join(folder,'theme-studio.html'),'utf8'),/index.html\?compare=ibmec#impact/);
+ }
+});

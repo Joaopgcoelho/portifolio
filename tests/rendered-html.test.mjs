@@ -3,7 +3,7 @@ import fs from "node:fs";
 import test from "node:test";
 
 const cleanPortfolioPages = [
-  ...["design-systems","product-design","design-ops","freelance"].flatMap(p=>["/"+p,"/en/"+p]),
+  ...["design-systems","product-design","design-ops","freelance","theme-studio","perfil"].flatMap(p=>["/"+p,"/en/"+p]),
   "/",
   "/about",
   "/design-system",
@@ -27,6 +27,7 @@ const cleanPortfolioPages = [
 ];
 
 const htmlPortfolioPages = [
+  ...["theme-studio","perfil"].flatMap(p=>["/"+p+".html","/en/"+p+".html"]),
   "/index.html",
   "/about.html",
   "/design-system.html",
