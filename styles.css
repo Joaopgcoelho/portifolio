@@ -59,7 +59,7 @@ button{font-family:inherit}
 .logo-text{font-size:14px;font-weight:600;letter-spacing:-0.01em;color:var(--text)}
 
 /* Light mode: logo needs dark bg since the J arrow is white */
-[data-theme="light"] .logo-img{background:#111;border-radius:var(--r6);padding:2px}
+[data-theme="light"] .logo-img{content:url("./logo-light.svg");background:transparent;border-radius:0;padding:0}
 
 nav{display:flex;align-items:center;gap:var(--s24)}
 nav a{color:var(--muted);font-size:14px;font-weight:440;padding:var(--s4) 0;border-radius:0;transition:color var(--tb) var(--ease);position:relative}
