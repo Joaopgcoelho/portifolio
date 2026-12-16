@@ -54,8 +54,11 @@ for (const match of stylesheet.matchAll(/url\(["']?(\/[^"')]+)["']?\)/g)) {
 
 const index = fs.readFileSync(path.join(repositoryRoot, "index.html"), "utf8");
 assert.match(index, /João Paulo Gonçalves/);
-assert.match(index, /data-project-preview/);
+assert.match(index, /work-grid/);
+assert.equal((index.match(/class="pick"/g) || []).length, 6);
+assert.match(index, /playground.js/);
 assert.doesNotMatch(index, /Portfólio profissional de João Paulo Gonçalves, Design Specialist/);
 assert.deepEqual(failures, []);
 
 console.log(`GitHub Pages validado: ${htmlFiles.length} páginas e todos os recursos internos resolvidos.`);
+

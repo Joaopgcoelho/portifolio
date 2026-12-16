@@ -486,7 +486,7 @@ if (document.querySelector('.hero')) {
   function updateActive() {
     const bottom = scrollY + innerHeight >= document.documentElement.scrollHeight - 3;
     const section = sections.findLast(el => el.getBoundingClientRect().top <= Math.max(130,innerHeight * .3))?.id;
-    const active = bottom ? 'contact' : section === 'impact' ? 'expertise' : section;
+    const active = bottom ? 'contact' : section === 'expertise' ? 'impact' : section;
     links.forEach(link => {
       const selected =
         pagePath(link.pathname) === currentPath && link.hash === (active ? '#' + active : '');
@@ -551,3 +551,4 @@ if (media.length && typeof HTMLDialogElement !== 'undefined') {
     };
   });
 }
+

@@ -12,6 +12,7 @@
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark')}catch{}</script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/experience.css">
+  <link rel="stylesheet" href="/editorial.css">
 </head>
 <body>
 
@@ -24,9 +25,9 @@
         <span class="logo-text">JP Gonçalves</span>
       </a>
       <nav>
-        <a href="/index.html">Início</a>
+        
         <a href="/index.html#projects">Projetos</a>
-        <a href="/index.html#expertise">Como trabalho</a>
+        <a href="/index.html#impact">Playground</a>
         <a href="/about.html">Sobre</a>
         <a href="/index.html#services">Serviços</a>
         <a href="/index.html#contact">Contato</a>
@@ -43,9 +44,9 @@
   </header>
 
   <div class="mobile-nav" role="navigation" aria-label="Menu" aria-hidden="true" inert>
-        <a href="/index.html">Início</a>
+        
         <a href="/index.html#projects">Projetos</a>
-        <a href="/index.html#expertise">Como trabalho</a>
+        <a href="/index.html#impact">Playground</a>
         <a href="/about.html">Sobre</a>
         <a href="/index.html#services">Serviços</a>
         <a href="/index.html#contact">Contato</a>
@@ -111,7 +112,7 @@
           <p>O CMS utilizado era o Strapi — poderoso como backend, mas com uma interface de edição pensada para desenvolvedores, não para criadores de conteúdo. Os LXDs dependiam de múltiplas ferramentas externas (Figma, planilhas, documentos) para montar, visualizar e validar o conteúdo antes de publicar.</p>
           <p>O resultado: um fluxo fragmentado, lento e propenso a erros — incompatível com a escala e a velocidade que o negócio exigia.</p>
         </div>
-      </section>
+      </section><aside class="jp-reason"><h2>Decisões de design</h2><dl><div><dt>Alternativa</dt><dd>Manter edição, revisão e publicação em ferramentas separadas</dd></div><div><dt>Escolha</dt><dd>Integrar as etapas em um editor com prévia</dd></div><div><dt>Consequência</dt><dd>Reduzir as trocas de contexto exige deixar claro o que ainda é rascunho e o que já foi publicado.</dd></div><div><dt>Como interpretar o resultado</dt><dd>O indicador de 2,5 vezes compara a produtividade da equipe com o fluxo anterior. A qualidade do conteúdo exige outra avaliação.</dd></div></dl></aside>
 
       <!-- DESAFIO -->
       <section class="case-section lift-section-featured reveal" id="case-section-2">

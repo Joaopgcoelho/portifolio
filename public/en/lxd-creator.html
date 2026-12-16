@@ -12,6 +12,7 @@
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark')}catch{}</script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/experience.css">
+  <link rel="stylesheet" href="/editorial.css">
 </head>
 <body>
 
@@ -24,9 +25,9 @@
         <span class="logo-text">JP Gonçalves</span>
       </a>
       <nav>
-        <a href="/en/index.html">Home</a>
+        
         <a href="/en/index.html#projects">Work</a>
-        <a href="/en/index.html#expertise">How I work</a>
+        <a href="/en/index.html#impact">Playground</a>
         <a href="/en/about.html">About</a>
         <a href="/en/index.html#services">Services</a>
         <a href="/en/index.html#contact">Contact</a>
@@ -43,9 +44,9 @@
   </header>
 
   <div class="mobile-nav" role="navigation" aria-label="Menu" aria-hidden="true" inert>
-        <a href="/en/index.html">Home</a>
+        
         <a href="/en/index.html#projects">Work</a>
-        <a href="/en/index.html#expertise">How I work</a>
+        <a href="/en/index.html#impact">Playground</a>
         <a href="/en/about.html">About</a>
         <a href="/en/index.html#services">Services</a>
         <a href="/en/index.html#contact">Contact</a>
@@ -111,7 +112,7 @@
           <p>The CMS in use was Strapi — powerful as a backend, but with an editing interface designed for developers, not content creators. LXDs relied on multiple external tools (Figma, spreadsheets, documents) to assemble, preview, and validate content before publishing.</p>
           <p>The result: a fragmented, slow, and error-prone workflow — incompatible with the scale and speed the business demanded.</p>
         </div>
-      </section>
+      </section><aside class="jp-reason"><h2>Design decisions</h2><dl><div><dt>Alternative</dt><dd>Keep editing, review and publishing in separate tools</dd></div><div><dt>Choice</dt><dd>Integrate all three steps in an editor with a preview</dd></div><div><dt>Trade-off</dt><dd>Fewer context switches require a clear distinction between drafts and published material.</dd></div><div><dt>Reading the outcome</dt><dd>The 2.5× figure compares team productivity with the prior workflow. Content quality needs separate assessment.</dd></div></dl></aside>
 
       <!-- CHALLENGE -->
       <section class="case-section lift-section-featured reveal" id="case-section-2">

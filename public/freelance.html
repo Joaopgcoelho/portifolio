@@ -20,6 +20,7 @@
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark')}catch{}</script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/experience.css">
+  <link rel="stylesheet" href="/editorial.css">
 </head>
 <body data-focus="freelance">
 
@@ -34,9 +35,9 @@
         <span class="logo-text">JP Gonçalves</span>
       </a>
       <nav>
-        <a href="/index.html" class="nav-active" aria-current="page">Início</a>
+        
         <a href="#projects">Projetos</a>
-        <a href="#expertise">Como trabalho</a>
+        <a href="#impact">Playground</a>
         <a href="/about.html">Sobre</a>
         <a href="#services">Serviços</a>
         <a href="#contact">Contato</a>
@@ -55,9 +56,9 @@
   </header>
 
   <div class="mobile-nav" role="navigation" aria-label="Menu" aria-hidden="true" inert>
-        <a href="/index.html" class="nav-active" aria-current="page">Início</a>
+        
         <a href="#projects">Projetos</a>
-        <a href="#expertise">Como trabalho</a>
+        <a href="#impact">Playground</a>
         <a href="/about.html">Sobre</a>
         <a href="#services">Serviços</a>
         <a href="#contact">Contato</a>
@@ -72,15 +73,16 @@
           <h1 class="hero-headline anim-fade" data-delay="2">Projetos e consultoria<span class="punct">.</span></h1>
           <p class="hero-sub anim-fade" data-delay="3">Precisa organizar o Figma ou evoluir um produto? Posso revisar seu fluxo, estruturar componentes e documentar decisões com seu time.</p>
           <div class="hero-actions anim-fade" data-delay="4">
-            <a href="#projects" class="btn-hero-primary">Ver projetos</a>
+            <a href="#projects" class="btn-hero-primary">Ver meu trabalho ↗</a>
             <a href="/about.html" class="btn-outline">Minha trajetória</a>
           </div>
         </div>
-      </div>
-      <div class="hero-image-panel anim-fade" data-delay="2">
-        <img src="/photo-natural-v2.png" alt="João Paulo Gonçalves — Design Systems Specialist" class="hero-image" loading="eager" fetchpriority="high" width="1024" height="859" />
-        <div class="hero-image-fade"></div>
-      </div>
+      <div class="component-art" aria-label="Lift 2.0">
+    <div class="art-title"><span>◇ &nbsp; Lift 2.0</span><span>Button / Primary</span></div>
+    <div class="art-stage"><span class="dimension">48 px</span><strong>Continuar &nbsp; →</strong></div>
+    <div class="art-token"><i></i>brand.primary <code>#047857</code></div>
+    <div class="art-brands"><button type="button" data-preset="lift" aria-pressed="true">Lift</button><button type="button" data-preset="ibmec" aria-pressed="false">Ibmec</button><button type="button" data-preset="estacio" aria-pressed="false">Estácio</button><button type="button" data-preset="idomed" aria-pressed="false">IDOMED</button></div>
+    <a href="#impact">Abrir Playground ↓</a></div></div>
     </section>
 
     <section class="home-proof container anim-fade" data-delay="5">
@@ -100,65 +102,27 @@
       </a>
     </section>
 
-    <section id="projects" class="container gallery">
-      <h2>Projetos selecionados</h2>
-      <div class="jp-focus" role="group" aria-label="Foco do portfólio"><a data-mode="general" href="/index.html#projects">Todos</a><a data-mode="design-systems" href="/design-systems.html#projects">Design Systems</a><a data-mode="product-design" href="/product-design.html#projects">Product Design</a><a data-mode="design-ops" href="/design-ops.html#projects">Design Ops</a><a data-mode="freelance" aria-current="page" href="/freelance.html#projects">Projetos e consultoria</a></div>
-      <div class="showroom">
-        <div class="picks">
-          <a class="pick chosen" data-title="De três ferramentas a um editor visual" href="/lxd-creator.html">
+    <section id="projects" class="container gallery"><h2>Projetos selecionados</h2><div class="work-grid"><a class="pick" data-title="De três ferramentas a um editor visual" href="/lxd-creator.html">
             <img src="/lxd-creator.webp" width="1672" height="941" alt="" loading="lazy">
             <b>LXD Creator</b><small>Ferramenta interna</small><span class="project-summary">Com o novo fluxo de produção de conteúdo acadêmico, a produtividade da equipe aumentou 2,5 vezes.</span>
-          </a>
-          <a class="pick" data-title="Uma rotina mais simples para as refeições infantis" href="/cubicare.html">
+          <em>Ver projeto ↗</em></a><a class="pick" data-title="Uma rotina mais simples para as refeições infantis" href="/cubicare.html">
             <img src="/cubicare.webp" width="1672" height="941" alt="" loading="lazy">
             <b>CubiCare</b><small>Produto próprio</small><span class="project-summary">Um aplicativo para planejar o preparo das refeições e acompanhar as porções disponíveis.</span>
-          </a>
-          <a class="pick" data-title="Um sistema de design para oito marcas" href="/lift-case.html">
+          <em>Ver projeto ↗</em></a><a class="pick" data-title="Um sistema de design para oito marcas" href="/lift-case.html">
             <img src="/lift-case.webp" width="1672" height="941" alt="" loading="lazy">
             <b>Lift 2.0</b><small>Design System</small><span class="project-summary">90% de adoção entre os times. Uma biblioteca para manter componentes e temas em sincronia.</span>
-          </a>
-          <a class="pick" data-title="A rotina acadêmica em uma única página" href="/case.html">
+          <em>Ver projeto ↗</em></a><a class="pick" data-title="A rotina acadêmica em uma única página" href="/case.html">
             <img src="/case.webp" width="1672" height="941" alt="" loading="lazy">
             <b>SAVA</b><small>Produto digital</small><span class="project-summary">90% de satisfação com a nova página inicial da Sala Virtual do Aluno.</span>
-          </a>
-          <a class="pick" data-title="Ensino prático de enfermagem a distância" href="/lab-virtual.html">
+          <em>Ver projeto ↗</em></a><a class="pick" data-title="Ensino prático de enfermagem a distância" href="/lab-virtual.html">
             <img src="/lab-virtual.webp" width="1672" height="941" alt="" loading="lazy">
             <b>Laboratório Virtual</b><small>Simulação</small><span class="project-summary">Mais de R$ 2 milhões em economia anual projetada com simulações que os alunos podem acessar pelo celular.</span>
-          </a>
-          <a class="pick" data-title="Como tornar o progresso visível para o aluno?" href="/lumi.html">
+          <em>Ver projeto ↗</em></a><a class="pick" data-title="Como tornar o progresso visível para o aluno?" href="/lumi.html">
             <img src="/lumi-capa.webp" width="1672" height="941" alt="" loading="lazy">
             <b>Lumi</b><small>Gamificação</small><span class="project-summary">Conceito em prototipação. Missões e conquistas mostram o próximo passo na jornada acadêmica.</span>
-          </a>
-        </div>
-        <a id="feature" data-project-preview href="/lxd-creator.html"><img src="/lxd-creator.webp" width="1672" height="941" alt=""><h3>De três ferramentas a um editor visual</h3><p>Com o novo fluxo de produção de conteúdo acadêmico, a produtividade da equipe aumentou 2,5 vezes.</p><span>Ver projeto LXD Creator</span></a>
-      </div>
-    </section>
-
-    <section id="expertise" class="home-approach container reveal">
-      <div class="section-id"><h2>Como trabalho</h2></div>
-      <div class="approach-grid">
-        <div class="approach-card">
-          <h3>Design Systems</h3>
-          <p>Arquitetura escalável de tokens, componentes e padrões. Governança e documentação para times distribuídos.</p>
-        </div>
-        <div class="approach-card">
-          <h3>Product & Experience Strategy</h3>
-          <p>Estruturação de jornadas, priorização e decisões que conectam necessidades reais a impacto de negócio.</p>
-        </div>
-        <div class="approach-card">
-          <h3>Design Operations</h3>
-          <p>Bibliotecas, documentação, handoff e processos que reduzem fricção entre design e engenharia.</p>
-        </div>
-        <div class="approach-card">
-          <h3>IA aplicada ao processo</h3>
-          <p>Workflows assistidos por IA para acelerar pesquisa, documentação, prototipação e operações de design.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="impact" class="home-ds container reveal">
+          <em>Ver projeto ↗</em></a></div></section><section id="impact" class="home-ds container reveal">
       <div class="home-ds-content">
-        <h2>Um componente, quatro marcas</h2>
+        <h2>Design Playground</h2><p class="demo-label">Simulação ilustrativa do Lift</p>
         <p class="home-ds-detail">Escolha uma marca ou edite uma cor para ver como os tokens mudam os componentes da prévia.</p><a class="inline-action" href="/design-system.html">Como estruturei o Lift</a></div><div class="home-ds-visual">
         <div class="ds-mock-stack" data-token-simulator>
           <div class="ds-mock-controls">
@@ -214,9 +178,27 @@
           </div>
         </div>
       </div>
-    </section>
-
-    <section id="services" class="home-services container reveal">
+    </section><section id="expertise" class="home-approach container reveal">
+      <div class="section-id"><h2>Como trabalho</h2></div>
+      <div class="approach-grid">
+        <div class="approach-card">
+          <h3>Design Systems</h3>
+          <p>Arquitetura escalável de tokens, componentes e padrões. Governança e documentação para times distribuídos.</p>
+        </div>
+        <div class="approach-card">
+          <h3>Product & Experience Strategy</h3>
+          <p>Estruturação de jornadas, priorização e decisões que conectam necessidades reais a impacto de negócio.</p>
+        </div>
+        <div class="approach-card">
+          <h3>Design Operations</h3>
+          <p>Bibliotecas, documentação, handoff e processos que reduzem fricção entre design e engenharia.</p>
+        </div>
+        <div class="approach-card">
+          <h3>IA aplicada ao processo</h3>
+          <p>Workflows assistidos por IA para acelerar pesquisa, documentação, prototipação e operações de design.</p>
+        </div>
+      </div>
+    </section><section class="jp-bio container" id="profile"><img src="/photo-natural-v2.png" width="1024" height="859" loading="lazy" alt="João Paulo Gonçalves"><div><h2>Sobre mim</h2><p>Quando dois times resolvem o mesmo problema de formas diferentes, minha primeira pergunta é o que cada um precisava fazer. É daí que parto para desenhar um padrão que faça sentido para os dois.</p><a href="/about.html">Minha trajetória →</a><a href="https://www.linkedin.com/in/jpgoncalvesc/details/recommendations/">Recomendações no LinkedIn ↗</a></div></section><section id="services" class="home-services container reveal">
       <div class="section-id"><h2>Serviços</h2></div>
       <p class="services-intro">Apoio equipes que precisam organizar bibliotecas, revisar componentes e documentar decisões.</p>
       <div class="services-grid">
@@ -266,5 +248,6 @@
 
   <script src="/script.js"></script>
   <script src="/experience.js"></script>
+<script src="/playground.js"></script>
 </body>
 </html>

@@ -20,6 +20,7 @@
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark')}catch{}</script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/portifolio/experience.css">
+  <link rel="stylesheet" href="/portifolio/editorial.css">
 </head>
 <body data-focus="design-ops">
 
@@ -34,9 +35,9 @@
         <span class="logo-text">JP Gonçalves</span>
       </a>
       <nav>
-        <a href="/portifolio/en/index.html" class="nav-active" aria-current="page">Home</a>
+        
         <a href="#projects">Work</a>
-        <a href="#expertise">How I work</a>
+        <a href="#impact">Playground</a>
         <a href="/portifolio/en/about.html">About</a>
         <a href="#services">Services</a>
         <a href="#contact">Contact</a>
@@ -55,9 +56,9 @@
   </header>
 
   <div class="mobile-nav" role="navigation" aria-label="Menu" aria-hidden="true" inert>
-        <a href="/portifolio/en/index.html" class="nav-active" aria-current="page">Home</a>
+        
         <a href="#projects">Work</a>
-        <a href="#expertise">How I work</a>
+        <a href="#impact">Playground</a>
         <a href="/portifolio/en/about.html">About</a>
         <a href="#services">Services</a>
         <a href="#contact">Contact</a>
@@ -76,11 +77,12 @@
             <a href="/portifolio/en/about.html" class="btn-outline">My background</a>
           </div>
         </div>
-      </div>
-      <div class="hero-image-panel anim-fade" data-delay="2">
-        <img src="/portifolio/photo-natural-v2.png" alt="João Paulo Gonçalves — Design Systems Specialist" class="hero-image" loading="eager" fetchpriority="high" width="1024" height="859" />
-        <div class="hero-image-fade"></div>
-      </div>
+      <div class="component-art" aria-label="Lift 2.0">
+    <div class="art-title"><span>◇ &nbsp; Lift 2.0</span><span>Button / Primary</span></div>
+    <div class="art-stage"><span class="dimension">48 px</span><strong>Continue &nbsp; →</strong></div>
+    <div class="art-token"><i></i>brand.primary <code>#047857</code></div>
+    <div class="art-brands"><button type="button" data-preset="lift" aria-pressed="true">Lift</button><button type="button" data-preset="ibmec" aria-pressed="false">Ibmec</button><button type="button" data-preset="estacio" aria-pressed="false">Estácio</button><button type="button" data-preset="idomed" aria-pressed="false">IDOMED</button></div>
+    <a href="#impact">Open Playground ↓</a></div></div>
     </section>
 
     <section class="home-proof container anim-fade" data-delay="5">
@@ -100,65 +102,27 @@
       </a>
     </section>
 
-    <section id="projects" class="container gallery">
-      <h2>Selected work</h2>
-      <div class="jp-focus" role="group" aria-label="Portfolio focus"><a data-mode="general" href="/portifolio/en/index.html#projects">All work</a><a data-mode="design-systems" href="/portifolio/en/design-systems.html#projects">Design Systems</a><a data-mode="product-design" href="/portifolio/en/product-design.html#projects">Product Design</a><a data-mode="design-ops" aria-current="page" href="/portifolio/en/design-ops.html#projects">Design Ops</a><a data-mode="freelance" href="/portifolio/en/freelance.html#projects">Freelance design</a></div>
-      <div class="showroom">
-        <div class="picks">
-          <a class="pick chosen" data-title="One design system for eight brands" href="/portifolio/en/lift-case.html">
+    <section id="projects" class="container gallery"><h2>Selected work</h2><a class="try-lift" href="#impact">Try Lift themes ↓</a><div class="work-grid"><a class="pick" data-title="One design system for eight brands" href="/portifolio/en/lift-case.html">
             <img src="/portifolio/lift-case.webp" width="1672" height="941" alt="" loading="lazy">
-            <b>Lift 2.0</b><small>Design system</small><span class="project-summary">90% adoption across teams. A shared library keeps components and themes in sync.</span>
-          </a>
-          <a class="pick" data-title="From three tools to one visual editor" href="/portifolio/en/lxd-creator.html">
+            <b>Lift 2.0 · One system for eight brands</b><small>Design system</small><span class="project-summary">90% adoption across teams. A shared library keeps components and themes in sync.</span>
+          <em>View case ↗</em></a><a class="pick" data-title="From three tools to one visual editor" href="/portifolio/en/lxd-creator.html">
             <img src="/portifolio/lxd-creator.webp" width="1672" height="941" alt="" loading="lazy">
             <b>LXD Creator</b><small>Internal tool</small><span class="project-summary">The new workflow made the academic content team 2.5 times as productive.</span>
-          </a>
-          <a class="pick" data-title="The student routine on one page" href="/portifolio/en/case.html">
+          <em>View case ↗</em></a><a class="pick" data-title="The student routine on one page" href="/portifolio/en/case.html">
             <img src="/portifolio/case.webp" width="1672" height="941" alt="" loading="lazy">
             <b>SAVA</b><small>Digital product</small><span class="project-summary">90% satisfaction with the new home page for the student portal.</span>
-          </a>
-          <a class="pick" data-title="Hands-on nursing education at a distance" href="/portifolio/en/lab-virtual.html">
+          <em>View case ↗</em></a><a class="pick" data-title="Hands-on nursing education at a distance" href="/portifolio/en/lab-virtual.html">
             <img src="/portifolio/lab-virtual.webp" width="1672" height="941" alt="" loading="lazy">
             <b>Virtual Lab</b><small>Simulation</small><span class="project-summary">Over R$2 million in projected annual savings with simulations students can access on their phones.</span>
-          </a>
-          <a class="pick" data-title="How can students see their progress?" href="/portifolio/en/lumi.html">
+          <em>View case ↗</em></a><a class="pick" data-title="How can students see their progress?" href="/portifolio/en/lumi.html">
             <img src="/portifolio/lumi-capa.webp" width="1672" height="941" alt="" loading="lazy">
             <b>Lumi</b><small>Gamification</small><span class="project-summary">Concept in prototyping. Missions and achievements help students see what to do next.</span>
-          </a>
-          <a class="pick" data-title="A simpler mealtime routine for children" href="/portifolio/en/cubicare.html">
+          <em>View case ↗</em></a><a class="pick" data-title="A simpler mealtime routine for children" href="/portifolio/en/cubicare.html">
             <img src="/portifolio/cubicare.webp" width="1672" height="941" alt="" loading="lazy">
             <b>CubiCare</b><small>Personal project</small><span class="project-summary">An app to plan meal prep and keep track of available portions.</span>
-          </a>
-        </div>
-        <a id="feature" data-project-preview href="/portifolio/en/lift-case.html"><img src="/portifolio/lift-case.webp" width="1672" height="941" alt=""><h3>One design system for eight brands</h3><p>90% adoption across teams. A shared library keeps components and themes in sync.</p><span>View project Lift 2.0</span></a>
-      </div>
-    </section>
-
-    <section id="expertise" class="home-approach container reveal">
-      <div class="section-id"><h2>How I work</h2></div>
-      <div class="approach-grid">
-        <div class="approach-card">
-          <h3>Design Systems</h3>
-          <p>Scalable architecture of tokens, components and patterns. Governance and documentation for distributed teams.</p>
-        </div>
-        <div class="approach-card">
-          <h3>Product & Experience Strategy</h3>
-          <p>Journey architecture, prioritization and decisions connecting real user needs to business impact.</p>
-        </div>
-        <div class="approach-card">
-          <h3>Design Operations</h3>
-          <p>Libraries, documentation, handoff and processes that reduce friction between design and engineering.</p>
-        </div>
-        <div class="approach-card">
-          <h3>AI-assisted workflows</h3>
-          <p>AI-enabled research, documentation, prototyping and design operations built for speed and quality.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="impact" class="home-ds container reveal">
+          <em>View case ↗</em></a></div></section><section id="impact" class="home-ds container reveal">
       <div class="home-ds-content">
-        <h2>One component, four brands</h2>
+        <h2>Design Playground</h2><p class="demo-label">Illustrative Lift simulation</p>
         <p class="home-ds-detail">Choose a brand or edit a color to see the tokens update the preview.</p><a class="inline-action" href="/portifolio/en/design-system.html">How I structured Lift</a></div><div class="home-ds-visual">
         <div class="ds-mock-stack" data-token-simulator>
           <div class="ds-mock-controls">
@@ -214,9 +178,27 @@
           </div>
         </div>
       </div>
-    </section>
-
-    <section id="services" class="home-services container reveal">
+    </section><section id="expertise" class="home-approach container reveal">
+      <div class="section-id"><h2>How I work</h2></div>
+      <div class="approach-grid">
+        <div class="approach-card">
+          <h3>Design Systems</h3>
+          <p>Scalable architecture of tokens, components and patterns. Governance and documentation for distributed teams.</p>
+        </div>
+        <div class="approach-card">
+          <h3>Product & Experience Strategy</h3>
+          <p>Journey architecture, prioritization and decisions connecting real user needs to business impact.</p>
+        </div>
+        <div class="approach-card">
+          <h3>Design Operations</h3>
+          <p>Libraries, documentation, handoff and processes that reduce friction between design and engineering.</p>
+        </div>
+        <div class="approach-card">
+          <h3>AI-assisted workflows</h3>
+          <p>AI-enabled research, documentation, prototyping and design operations built for speed and quality.</p>
+        </div>
+      </div>
+    </section><section class="jp-bio container" id="profile"><img src="/portifolio/photo-natural-v2.png" width="1024" height="859" loading="lazy" alt="João Paulo Gonçalves"><div><h2>About me</h2><p>When two teams solve the same problem differently, I start by asking what each team needed to do. That’s where I look for a pattern that works for both.</p><a href="/portifolio/en/about.html">My background →</a><a href="https://www.linkedin.com/in/jpgoncalvesc/details/recommendations/">LinkedIn recommendations ↗</a></div></section><section id="services" class="home-services container reveal">
       <div class="section-id"><h2>Services</h2></div>
       <p class="services-intro">I help teams organize libraries, review components and document design decisions.</p>
       <div class="services-grid">
@@ -266,5 +248,6 @@
 
   <script src="/portifolio/script.js"></script>
   <script src="/portifolio/experience.js"></script>
+<script src="/portifolio/playground.js"></script>
 </body>
 </html>
