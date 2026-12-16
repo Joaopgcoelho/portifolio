@@ -38,21 +38,64 @@
       return sum+[.2126,.7152,.0722][i]*(x<=.04045?x/12.92:((x+.055)/1.055)**2.4);
     },0);
   }
-  // Illustrative brand treatments. Custom colors keep the last selected shape and type.
+  const families = {
+    Inter:'Inter, sans-serif', Georgia:'Georgia, serif', Arial:'Arial, sans-serif',
+    'Trebuchet MS':'"Trebuchet MS", sans-serif', 'System UI':'system-ui, sans-serif',
+    'Courier New':'"Courier New", monospace'
+  };
+  const radii = {
+    square:'0px', subtle:'2px', small:'4px', medium:'10px', large:'16px',
+    asymmetric:'20px 4px', pill:'999px'
+  };
   const looks = {
-    lift: {radius:'10px', font:'600 16px/1 Inter, sans-serif', type:'Inter', angle:110, end:'#034239', tracking:'0', caps:false},
-    ibmec: {radius:'2px', font:'700 19px/1 Georgia, serif', type:'Georgia', angle:175, end:'#061127', tracking:'.015em', caps:false},
-    estacio: {radius:'999px', font:'800 14px/1 Arial, sans-serif', type:'Arial', angle:100, end:'#4822A6', tracking:'.085em', caps:true},
-    idomed: {radius:'20px 4px', font:'700 17px/1 "Trebuchet MS", sans-serif', type:'Trebuchet MS', angle:135, end:'#007664', tracking:'-.025em', caps:false}
+    lift: {family:'Inter', radius:'medium', weight:600, size:16, angle:110, end:'#034239', tracking:'0', caps:false},
+    ibmec: {family:'Georgia', radius:'subtle', weight:700, size:19, angle:175, end:'#061127', tracking:'.015em', caps:false},
+    estacio: {family:'Arial', radius:'pill', weight:800, size:14, angle:100, end:'#4822A6', tracking:'.085em', caps:true},
+    idomed: {family:'Trebuchet MS', radius:'asymmetric', weight:700, size:17, angle:135, end:'#007664', tracking:'-.025em', caps:false}
   };
   let selected='lift';
+  const changes=new Map();
+  const editor=document.createElement('div');
+  editor.className='shape-tokens';
+  editor.innerHTML=`
+    <label data-token="brand.fontFamily">brand.fontFamily
+      <select name="family">${Object.keys(families).map(f=>`<option>${f}</option>`).join('')}</select>
+    </label>
+    <label data-token="brand.borderRadius">brand.borderRadius
+      <select name="radius">${Object.entries(radii).map(([k,v])=>`<option value="${k}">${k==='pill'?t('Total','Pill')+' · ':''}${v}</option>`).join('')}</select>
+    </label>
+    <button type="button">${t('Restaurar fonte e cantos','Reset font and corners')}</button>`;
+  sim.querySelector('.ds-mock-tokens').after(editor);
+  const family=editor.querySelector('[name=family]'), radius=editor.querySelector('[name=radius]');
+  editor.addEventListener('change',()=>{
+    changes.set(selected,{family:family.value,radius:radius.value});
+    draw();
+  });
+  editor.querySelector('button').onclick=()=>{changes.delete(selected);draw()};
   const specs=document.createElement('div');
   specs.className='art-specs';
   specs.setAttribute('aria-live','polite');
   art.querySelector('.art-token').after(specs);
   function draw(){
     const primary=sim.querySelector('[data-token="primary"] input[type="color"]').value.toUpperCase();
-    const look=looks[selected];
+    const look={...looks[selected],...changes.get(selected)};
+    family.value=look.family;
+    radius.value=look.radius;
+    const baseFamily='--base-font-'+look.family.toLowerCase().replaceAll(' ','-');
+    const baseRadius='--base-radius-'+look.radius;
+    const tokens={
+      [baseFamily]:families[look.family],
+      [baseRadius]:radii[look.radius],
+      '--brand-font-family':'var('+baseFamily+')',
+      '--brand-border-radius':'var('+baseRadius+')',
+      '--usage-action-font-family':'var(--brand-font-family)',
+      '--usage-action-border-radius':'var(--brand-border-radius)',
+      '--button-font-family':'var(--usage-action-font-family)',
+      '--button-border-radius':'var(--usage-action-border-radius)'
+    };
+    for(const target of [sim,art]){
+      for(const [name,value] of Object.entries(tokens)) target.style.setProperty(name,value);
+    }
     const black='#000000', white='#FFFFFF';
     const light=mode.value==='light', hc=mode.value==='hc';
     const surface=light?'#F1F5F4':hc?black:'#131A23';
@@ -73,23 +116,30 @@
     const preview=studio.querySelector('.specimen');
     preview.style.background=surface;
     const typeStyle={
-      borderRadius:look.radius,font:look.font,letterSpacing:look.tracking,
+      borderRadius:'var(--button-border-radius)',fontFamily:'var(--button-font-family)',
+      fontWeight:look.weight,fontSize:look.size+'px',letterSpacing:look.tracking,
       textTransform:look.caps?'uppercase':'none'
     };
     const topInk=Math.min(...ratios(primary,end,white))>=Math.min(...ratios(primary,end,black))?white:black;
     Object.assign(art.querySelector('.art-stage strong').style,typeStyle,{background:gradient(primary,end),color:topInk});
     Object.assign(preview.firstElementChild.style,typeStyle,{background,color:ink});
-    specs.textContent=look.type+'  ·  '+t('Raio','Radius')+' '+(look.radius==='999px'?t('total','pill'):look.radius)+'  ·  '+look.angle+'°';
+    specs.textContent='brand.fontFamily · '+look.family+'\nbrand.borderRadius · '+radii[look.radius];
     studio.querySelector('output').textContent=t('Contraste mínimo estimado','Estimated minimum contrast')+' · '+ratio.toFixed(2)+':1 · '+(state.value==='disabled'?t('Estado inativo, sem requisito AA','Inactive state, AA exempt'):ratio>=4.5?'AA ✓':t('Abaixo de 4,5:1','Below 4.5:1'));
     studio.querySelector('pre').textContent=`brand.primary  ${primary}
 ↳ action.primary  ${action}
   ↳ button.${state.value}  ${value}
 
+:root {
+${Object.entries(tokens).map(([name,v])=>'  '+name+': '+v+';').join('\n')}
+}
+
 .button {
   background: ${background};
   color: ${ink};
-  border-radius: ${look.radius};
-  font: ${look.font};
+  border-radius: var(--button-border-radius);
+  font-family: var(--button-font-family);
+  font-size: ${look.size}px;
+  font-weight: ${look.weight};
   letter-spacing: ${look.tracking};
   text-transform: ${typeStyle.textTransform};
 }`;
@@ -101,6 +151,6 @@
   brands.forEach(b=>b.addEventListener('click',()=>{selected=b.dataset.brand;draw()}));
   sim.addEventListener('input',draw);
   studio.addEventListener('change',draw);
-  studio.querySelector('button').onclick=()=>{mode.selectedIndex=state.selectedIndex=0;brands[0].click()};
+  studio.querySelector('button').onclick=()=>{changes.clear();mode.selectedIndex=state.selectedIndex=0;brands[0].click()};
   draw();
 })();

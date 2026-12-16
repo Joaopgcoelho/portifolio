@@ -54,3 +54,9 @@ body .hero-content{display:grid;grid-template-columns:1.18fr 1fr;align-items:cen
 .art-specs{margin-top:12px;font-size:.8rem;color:var(--text-2);line-height:1.5}
 .art-stage strong,.specimen span{min-width:min(172px,90%);padding-inline:14px;white-space:nowrap}
 @media(prefers-reduced-motion:no-preference){.art-stage strong,.specimen span{transition:border-radius .22s ease,letter-spacing .22s ease}}
+.component-art .art-specs{white-space:pre-line;line-height:1.75;font:13px/1.75 monospace}
+.shape-tokens{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:14px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.shape-tokens label{display:grid;gap:8px;min-width:0;font:13px/1.4 monospace;color:var(--text-2)}
+.shape-tokens select{width:100%;min-height:42px;background:var(--bg-raised);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:500 15px/1.4 Inter,sans-serif;cursor:pointer}
+.shape-tokens button{grid-column:1/-1;justify-self:start;color:var(--accent);font-size:.875rem;cursor:pointer;background:none;border:none;min-height:36px}
+.shape-tokens button:hover{text-decoration:underline}
