@@ -24,6 +24,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/portifolio/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/portifolio/studio.css?v=6d6bc24297">
+  <link rel="stylesheet" href="/portifolio/lift-visuals.css">
 </head>
 <body>
 
@@ -36,7 +37,7 @@
         <span class="logo-text">JP Gonçalves</span>
       </a>
       <nav>
-        
+
         <a href="/portifolio/index.html#projects">Projetos</a>
         <a href="/portifolio/index.html#impact">Playground</a>
         <a href="/portifolio/about.html">Sobre</a>
@@ -55,7 +56,7 @@
   </header>
 
   <div class="mobile-nav" role="navigation" aria-label="Menu" aria-hidden="true" inert>
-        
+
         <a href="/portifolio/index.html#projects">Projetos</a>
         <a href="/portifolio/index.html#impact">Playground</a>
         <a href="/portifolio/about.html">Sobre</a>
@@ -105,6 +106,7 @@
         <h2>O limite do Lift 1.0 aparecia na hora de mudar</h2>
         <p>Na YDUQS, marcas como Estácio e Ibmec compartilham componentes, mas têm identidades próprias. No Lift 1.0, tínhamos poucos tokens para representar usos diferentes. Ao ajustar um valor para uma necessidade específica, mudávamos também partes da interface que deveriam continuar iguais.</p>
         <p>A documentação pouco dizia sobre quando escolher cada token. Mesmo quem conhecia a paleta precisava descobrir quais outros componentes seriam afetados por uma mudança.</p>
+        <figure class="lv" ><figcaption><span>01</span>O que muda ao escurecer o botão?</figcaption><div class="lv-grid"><div class="lv-panel lv-map"><small>Lift 1.0 · Uso compartilhado</small><span class="lv-origin">Azul compartilhado</span><svg class="lv-branch" viewBox="0 0 100 42" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0V18H25V42 M50 18H75V42" stroke="currentColor" fill="none" vector-effect="non-scaling-stroke"/></svg><div class="lv-pair"><code>#0549A1</code><code>#0549A1</code></div><div class="lv-screen"><span class="lv-button" style="--ink:#0549A1">Continuar</span><span class="lv-link" style="--link:#0549A1">Ver detalhes</span></div></div><div class="lv-panel lv-map"><small>Lift 2.0 · Por contexto</small><div class="lv-pair"><code>Fundo</code><code>Texto</code></div><svg class="lv-branch" viewBox="0 0 100 42" preserveAspectRatio="none" aria-hidden="true"><path d="M25 42V0 M75 42V0" stroke="currentColor" fill="none" vector-effect="non-scaling-stroke"/></svg><div class="lv-pair"><code>#0549A1</code><code>#076AEA</code></div><div class="lv-screen"><span class="lv-button" style="--ink:#0549A1">Continuar</span><span class="lv-link" style="--link:#076AEA">Ver detalhes</span></div></div></div><aside>Exemplo ilustrativo. Ambos começam em #076AEA. Com um token compartilhado, o link escurece junto. Com usos separados, o link mantém a cor.</aside></figure>
       </section>
 
       <section class="case-section reveal" id="case-section-2">
@@ -126,6 +128,8 @@
         <h2>As decisões que tomei ao desenhar a arquitetura</h2>
         <p>Refiz a arquitetura do zero três ou quatro vezes. A cada versão, precisei explicar aos times por que tinha escolhido uma estrutura e testar se ela funcionava nos produtos que já usavam o Lift.</p>
         <div class="lift-decisions" id="decision"><div class="lift-decision"><div class="lift-decision-num">01</div><div><h3>Agrupar por função</h3><p>Defini a lógica semântica e os grupos de tokens. Para decidir se dois usos deveriam compartilhar um token, eu perguntava se os dois precisariam mudar juntos no futuro.</p></div></div><div class="lift-decision"><div class="lift-decision-num">02</div><div><h3>Dar espaço para a escala crescer</h3><p>Planejei intervalos entre os níveis da escala. Assim, se uma marca precisasse de um tom entre dois valores existentes, haveria espaço para incluí-lo sem renumerar toda a sequência.</p></div></div><div class="lift-decision"><div class="lift-decision-num">03</div><div><h3>Testar as combinações</h3><p>Combinei tokens em componentes e comparei o resultado com as interfaces de cada marca. Quando a proposta exigia mudar algo que o produto precisava preservar, eu revia o agrupamento.</p></div></div></div>
+        <figure class="lv" ><figcaption><span>02</span>Estácio · Escala primária</figcaption><div class="lv-scale"><div><i style="--tone:#E0ECFC"></i>100</div><div><i style="--tone:#B1D0F8"></i>200</div><div><i style="--tone:#83B5F5"></i>300</div><div><i style="--tone:#5498F1"></i>400</div><div data-key><i style="--tone:#076AEA"></i>500</div><div><i style="--tone:#065DCD"></i>600</div><div><i style="--tone:#0549A1"></i>700</div><div><i style="--tone:#043575"></i>800</div><div><i style="--tone:#022149"></i>900</div><div><i style="--tone:#010D1D"></i>1000</div></div><aside>Os dez tons vêm da escala Brand/Color/Primary. O nível 100 aponta para saphire/50 na Base. O nível 500, em destaque, é a cor padrão do botão primário.</aside></figure>
+        <aside class="process-note"><strong>Exemplo de escala</strong><p>Se dois níveis forem 100 e 200, é possível inserir 150 sem alterar as referências existentes. Os números são ilustrativos.</p></aside>
       </section>
 
       <section class="case-section reveal" id="case-section-5">
@@ -139,8 +143,8 @@
         <div class="case-section-label">Arquitetura</div>
         <h2>Da paleta ao botão em quatro camadas</h2>
         <p>Organizei os tokens em cascata. Uma alteração se propaga para tudo que depende do token editado. A escolha da camada determina até onde a mudança chega.</p>
-        <div class="lift-arch-visual"><div class="lift-arch-block lift-arch-core"><span class="lift-arch-tag">01 — Base</span><h4>Valores</h4><p>Reúne os valores disponíveis, como os tons de uma paleta.</p></div><div class="lift-arch-connector" aria-hidden="true">↓</div><div class="lift-arch-block lift-arch-brand"><span class="lift-arch-tag">02 — Brand</span><h4>Identidade</h4><p>Cada marca escolhe na Base os tons da sua escala.</p></div><div class="lift-arch-connector" aria-hidden="true">↓</div><div class="lift-arch-block lift-arch-semantic"><span class="lift-arch-tag">03 — Usage</span><h4>Contexto</h4><p>Associa uma função, como o fundo de uma ação, a um token de Brand.</p></div><div class="lift-arch-connector" aria-hidden="true">↓</div><div class="lift-arch-block lift-arch-component"><span class="lift-arch-tag">04 — Component</span><h4>Aplicação</h4><p>O fundo do botão recebe a cor definida em Usage para aquela função.</p></div></div><a class="jp-link" href="/portifolio/theme-studio.html">Explorar a cascata no Theme Studio →</a>
-        <aside class="process-note"><strong>Exemplo de escala</strong><p>Se dois níveis forem 100 e 200, é possível inserir 150 sem alterar as referências existentes. Os números são ilustrativos.</p></aside>
+        <figure class="lv" data-cascade style="--ink:#076AEA"><figcaption><span>03</span>Siga a cor até o botão</figcaption><div class="lv-toggle" role="group" aria-label="Estado do botão"><button type="button" data-state="Default" data-level="500" data-color="#076AEA" aria-pressed="true">Padrão</button><button type="button" data-state="Hover" data-level="600" data-color="#065DCD" aria-pressed="false">Hover</button><button type="button" data-state="Pressed" data-level="700" data-color="#0549A1" aria-pressed="false">Pressionado</button></div><div class="lv-flow" aria-live="polite" aria-atomic="true"><div class="lv-path"><div class="lv-step"><i></i><small>01 · Base</small><code data-base>saphire/500</code></div><div class="lv-step"><i></i><small>02 · Brand</small><code data-brand-path>Brand/Color/Primary/500</code></div><div class="lv-step"><i></i><small>03 · Usage</small><code data-usage>Dynamic/Primary/Surface/Default</code></div><div class="lv-step"><i></i><small>04 · Componente</small><code >Lf Button · Primary · MD</code></div></div><div class="lv-preview"><code>Estácio · Light</code><span class="lv-button">Continuar</span><strong data-hex>#076AEA</strong><code data-variant>Primary · MD · Default</code></div></div><aside>Selecione um estado para seguir as referências. O Lf Button usa o token de Usage diretamente no fundo. A última etapa mostra a aplicação no componente.</aside></figure><a class="jp-link" href="/portifolio/theme-studio.html">Explorar a cascata no Theme Studio →</a>
+
       </section>
 
       <section class="case-section reveal" id="case-section-7">
@@ -149,6 +153,7 @@
         <p>Nas sessões práticas, mostrei como a estrutura tinha sido planejada e orientei as equipes na aplicação dos tokens. Enquanto testávamos combinações, eu observava se os grupos faziam sentido para quem precisava escolher um token no dia a dia.</p>
         <a class="jp-link" href="/portifolio/index.html#impact">Comparar componentes em quatro marcas →</a>
         <aside class="process-note"><strong>O que eu observava</strong><p>Quem escolheu o token conseguia explicar o motivo e prever o que mudaria ao trocar de tema?</p></aside>
+        <figure class="lv" ><figcaption><span>04</span>Um componente, três estados</figcaption><div class="lv-grid"><div class="lv-panel"><small>Padrão</small><div class="lv-screen"><span class="lv-button" style="--ink:#076AEA">Continuar</span></div><code>Primary/500 · #076AEA</code></div><div class="lv-panel"><small>Hover</small><div class="lv-screen"><span class="lv-button" style="--ink:#065DCD">Continuar</span></div><code>Primary/600 · #065DCD</code></div><div class="lv-panel"><small>Pressionado</small><div class="lv-screen"><span class="lv-button" style="--ink:#0549A1">Continuar</span></div><code>Primary/700 · #0549A1</code></div></div><aside>Recriação do Lf Button web da Estácio no tema claro. A altura de 48 px, o raio de 8 px e o texto branco em Inter Medium de 14 px permanecem iguais nos três estados.</aside></figure>
       </section>
 
       <section class="case-section reveal" id="case-section-governance">
@@ -162,6 +167,7 @@
         <div class="case-section-label">Impacto</div>
         <h2>Adoção e velocidade de entrega</h2>
         <p>90% das equipes adotaram o Lift 2.0. Nos testes práticos com o time de Tecnologia, a velocidade de entrega de interfaces triplicou.</p>
+        <figure class="lv" ><figcaption><span>05</span>Resultados do Lift</figcaption><div class="lv-grid"><div class="lv-panel"><small>Adoção pelas equipes</small><strong>90%</strong><div class="lv-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="lv-panel"><small>Velocidade de entrega de UI</small><div class="lv-track"><span>Referência · 1×</span><b></b><span>Lift 2.0 · 3×</span><b></b></div></div></div><aside>Cada segmento representa 10 pontos percentuais de adoção. As barras comparam a velocidade de entrega nos testes com Tecnologia.</aside></figure>
         <h3>O Lift 2.0 na nova página inicial da SAVA</h3>
         <p>Na Sala Virtual do Aluno, aplicamos o Lift 2.0 à interface que reúne disciplinas, avaliações e prazos. A pesquisa após a entrega registrou 90% de satisfação com a nova página. Esse indicador avalia a experiência completa da SAVA e não permite isolar o efeito da arquitetura de tokens.</p>
         <a class="jp-link" href="/portifolio/case.html">Ver o redesign da SAVA →</a>
@@ -197,5 +203,6 @@
   <script src="/portifolio/script.js?v=17cdc31e36"></script>
   <script src="/portifolio/experience.js?v=4265937071"></script>
 <script src="/portifolio/studio.js?v=77d2ec842c"></script>
+  <script src="/portifolio/lift-visuals.js"></script>
 </body>
 </html>
