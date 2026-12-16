@@ -1,19 +1,36 @@
 .jp-bio img, .about-portrait, .brief-portrait {
   display: block;
   width: 100%;
-  height: auto;
-  object-fit: cover;
-  object-position: center 6%;
   border-radius: 16px;
 }
-.jp-bio img { aspect-ratio: 1; max-width: 390px; }
+.jp-bio img {
+  max-width: 390px;
+  height: auto;
+  aspect-ratio: 4/5;
+  object-fit: cover;
+  object-position: center 5%;
+}
 .about-intro-grid { grid-template-columns: minmax(180px, 32%) minmax(0,1fr); }
-.about-portrait { aspect-ratio: 3/4; }
 .brief-intro { display: grid; grid-template-columns: minmax(180px, 25%) minmax(0,1fr); align-items: center; gap: 5%; }
-.brief-portrait { aspect-ratio: 4/5; }
+.about-portrait, .brief-portrait {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1;
+}
+/* Enquadra o rosto preservando a margem à direita do telefone. */
+.about-portrait img, .brief-portrait img {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 108%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 5%;
+}
 @media (max-width: 800px) {
   .about-intro-grid, .brief-intro { grid-template-columns: minmax(0,1fr); gap: 24px; }
   .jp-bio img { max-width: 320px; }
-  .about-portrait { width: min(100%, 264px); aspect-ratio: 4/5; }
-  .brief-portrait { width: 116px; aspect-ratio: 1; }
+  .about-portrait { max-width: 264px; }
+  .brief-portrait { width: 116px; }
 }
