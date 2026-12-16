@@ -2808,3 +2808,8 @@ body{--line:color-mix(in srgb,var(--text) 17%,transparent);--green:var(--accent)
  .ds-brand-switcher{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:20px}
  .ds-brand-option{min-height:44px}
 }
+
+/* Selective portfolio color treatment, including the expanded cover. */
+.gallery .pick img, .gallery #feature img, .cover-media img, .media-view img.cover-preview {
+  filter: url("#portfolio-emerald");
+}

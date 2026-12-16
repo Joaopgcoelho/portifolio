@@ -6,6 +6,39 @@
 const themeToggle = document.querySelector('.theme-toggle');
 const root = document.documentElement;
 const pageIsEnglish = document.documentElement.lang === 'en';
+// The portfolio palette is applied only to violet areas of project artwork.
+// Keep the original image source and use the same treatment at every size.
+if (document.querySelector('.gallery, .cover-media')) {
+  const definitions = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  definitions.setAttribute('width', '0');
+  definitions.setAttribute('height', '0');
+  definitions.setAttribute('aria-hidden', 'true');
+  definitions.style.position = 'absolute';
+  definitions.innerHTML = `<defs>
+    <filter id="portfolio-emerald" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" result="cool" values="
+        0 0 0 0 0
+        0 0 0 0 0
+        0 0 0 0 0
+        0 -19 19 0 0"/>
+      <feColorMatrix in="SourceGraphic" result="violet" values="
+        0 0 0 0 0
+        0 0 0 0 0
+        0 0 0 0 0
+        18 -22 4 0 .56"/>
+      <feComposite in="cool" in2="violet" operator="in" result="tintArea"/>
+      <feColorMatrix in="SourceGraphic" result="emerald" values="
+        0 1.35 -.35 0 0
+        .18 .25 .57 0 0
+        .03 .64 .33 0 0
+        0 0 0 1 0"/>
+      <feComposite in="emerald" in2="tintArea" operator="in" result="tint"/>
+      <feComposite in="tint" in2="SourceGraphic" operator="over"/>
+    </filter>
+  </defs>`;
+  document.body.prepend(definitions);
+}
+
 
 document.querySelector('.header nav')?.setAttribute(
   'aria-label',
@@ -509,6 +542,7 @@ if (media.length && typeof HTMLDialogElement !== 'undefined') {
     image.replaceWith(trigger);
     trigger.append(image);
     trigger.onclick = () => {
+      full.classList.toggle('cover-preview', Boolean(image.closest('.cover-media')));
       full.src = image.src;
       full.alt = image.alt;
       viewer.setAttribute('aria-label', image.alt);
