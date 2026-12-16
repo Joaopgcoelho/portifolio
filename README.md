@@ -4,7 +4,11 @@ Portfólio profissional de João Paulo Gonçalves, Design Specialist com foco em
 
 ## Acessar o portfólio
 
-[Ver o site publicado](https://portfolio-joao-paulo.joaopg-coelho.chatgpt.site)
+[Ver o site publicado](https://joaopgcoelho.github.io/portifolio/)
+
+[Perfil em dois minutos](https://joaopgcoelho.github.io/portifolio/perfil.html) · [Playground](https://joaopgcoelho.github.io/portifolio/#impact) · [Theme Studio](https://joaopgcoelho.github.io/portifolio/theme-studio.html) · [English](https://joaopgcoelho.github.io/portifolio/en/)
+
+[LinkedIn](https://www.linkedin.com/in/jpgoncalvesc/) · [Contato](mailto:Joaopg.coelho@gmail.com)
 
 O documento principal do portfólio está em [`public/index.html`](public/index.html). As páginas internas, versões em inglês, imagens, estilos e scripts também ficam em [`public/`](public/).
 
@@ -15,7 +19,8 @@ O documento principal do portfólio está em [`public/index.html`](public/index.
 - Laboratório Virtual — Eficiência operacional no ensino
 - LXD Creator — Ferramenta de autoria visual
 - Nova Home da SAVA — Experiência do aluno
-- CubiCare — Produto digital para saúde
+- CubiCare — Planejamento de refeições infantis
+- Theme Studio — Exploração de temas e tokens multimarcas
 
 ## Estrutura do projeto
 
