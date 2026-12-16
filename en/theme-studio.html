@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Theme Studio | João Paulo Gonçalves</title>
   <meta name="description" content="An interactive exploration of token architecture and theme review across brands.">
-  <meta name="theme-color" content="#0A0D12" />
+  <meta name="theme-color" content="#FFFFFF" />
   <link rel="canonical" href="https://joaopgcoelho.github.io/portifolio/en/theme-studio.html" />
   <link rel="alternate" hreflang="pt-BR" href="https://joaopgcoelho.github.io/portifolio/theme-studio.html" />
   <link rel="alternate" hreflang="en" href="https://joaopgcoelho.github.io/portifolio/en/theme-studio.html" />
   <link rel="stylesheet" href="/portifolio/styles.css" />
-  <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark')}catch{}</script>
+  <script>try{if(localStorage.getItem('jp-theme-choice')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/portifolio/experience.css">
   <link rel="stylesheet" href="/portifolio/editorial.css?v=ee56df8d83">
@@ -42,7 +42,7 @@
   <div class="mobile-nav" role="navigation" aria-label="Menu" aria-hidden="true" inert><a href="/portifolio/en/index.html#projects">Work</a><a href="/portifolio/en/index.html#impact">Playground</a><a href="/portifolio/en/about.html">About</a><a href="/portifolio/en/index.html#services">Services</a><a href="/portifolio/en/index.html#contact">Contact</a></div>
   <main id="main-content" class="brief container"><p class="brief-kicker">EXPLORATORY PROJECT · DESIGN SYSTEMS</p><h1>Theme Studio</h1><p class="brief-lead">How can a team check the impact of a brand change before publishing it to a shared library?</p><div class="brief-links"><a class="btn-hero-primary" href="/portifolio/en/index.html?compare=ibmec#impact">Compare Lift and Ibmec</a><a class="jp-link" href="#example">See example</a></div><h2>One change across four layers</h2><p>Consider a brand asking for subtler corners. A button can inherit the new radius without duplicating the component. Choose a radius to trace the value.</p><section id="example" class="token-proof"><label>Brand radius<select id="radius-proof"><option value="2">2 px</option><option selected value="10">10 px</option><option value="24">24 px</option></select></label><ol aria-live="polite"><li><small>Base</small><code>radius.10</code><strong>10 px</strong></li><li><small>Brand</small><code>brand.borderRadius</code><strong>10 px</strong></li><li><small>Usage</small><code>usage.action.radius</code><strong>10 px</strong></li><li><small>Component</small><code>button.radius</code><strong>10 px</strong></li></ol><div class="proof-widgets"><span>Continue →</span><span>Back</span></div></section><h2>Checks before release</h2><ol class="explain"><li><h3>Value source</h3><p>Trace references across layers. A value applied directly to the component can break inheritance.</p></li><li><h3>Visual impact</h3><p>Compare brands side by side and check typography, spacing and states in light, dark and high contrast themes.</p></li><li><h3>Engineering contract</h3><p>Compare the resolved value with its CSS variable and the reference used in Figma.</p></li></ol><h2>Where AI can help</h2><p>One hypothesis is that AI could flag inconsistent references and draft documentation. The Jão D’barro agent concept supports design and code contract reviews. The team retains responsibility for approving components.</p><p class="jp-hint">This browser demo uses illustrative values. It is disconnected from Figma and production libraries. The AI hypothesis has no published results.</p><a class="jp-link" href="/portifolio/en/lift-case.html">Explore the Lift case →</a></main>
   <footer class="site-footer container"><p>© 2026 João Paulo Gonçalves. Built with intention, systems and coffee.</p></footer>
-  <script src="/portifolio/script.js?v=17cdc31e36"></script>
+  <script src="/portifolio/script.js?v=c8316d6601"></script>
   <script src="/portifolio/experience.js?v=76c4706197"></script>
 <script src="/portifolio/studio.js?v=77d2ec842c"></script>
 </body>

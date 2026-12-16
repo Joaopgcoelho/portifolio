@@ -96,15 +96,8 @@ document.querySelectorAll('.site-footer').forEach((footer) => {
   footer.appendChild(links);
 });
 
-function getStoredTheme() {
-  let stored; try { stored = localStorage.getItem('theme'); } catch {}
-  if (stored) return stored;
-  return window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-}
-
 function applyTheme(theme) {
   root.setAttribute('data-theme', theme);
-  try { localStorage.setItem('theme', theme); } catch {}
   const isDark = theme === 'dark';
   if (themeToggle) {
     const pageIsEnglish = document.documentElement.lang === 'en';
@@ -117,12 +110,14 @@ function applyTheme(theme) {
 }
 
 // Apply stored theme on load (before paint)
-applyTheme(getStoredTheme());
+applyTheme(root.dataset.theme === 'dark' ? 'dark' : 'light');
 
 if (themeToggle) {
   themeToggle.addEventListener('click', () => {
-    const current = root.getAttribute('data-theme') || 'dark';
-    applyTheme(current === 'dark' ? 'light' : 'dark');
+    const current = root.getAttribute('data-theme') || 'light';
+    const choice = current === 'dark' ? 'light' : 'dark';
+    applyTheme(choice);
+    try { localStorage.setItem('jp-theme-choice', choice); } catch {}
   });
 }
 

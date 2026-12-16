@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Theme Studio | João Paulo Gonçalves</title>
   <meta name="description" content="Simulação interativa da arquitetura de tokens e da revisão de temas multimarcas.">
-  <meta name="theme-color" content="#0A0D12" />
+  <meta name="theme-color" content="#FFFFFF" />
   <link rel="canonical" href="https://portfolio-joao-paulo.joaopg-coelho.chatgpt.site/theme-studio.html" />
   <link rel="alternate" hreflang="pt-BR" href="https://portfolio-joao-paulo.joaopg-coelho.chatgpt.site/theme-studio.html" />
   <link rel="alternate" hreflang="en" href="https://portfolio-joao-paulo.joaopg-coelho.chatgpt.site/en/theme-studio.html" />
   <link rel="stylesheet" href="/styles.css" />
-  <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark')}catch{}</script>
+  <script>try{if(localStorage.getItem('jp-theme-choice')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/experience.css">
   <link rel="stylesheet" href="/editorial.css?v=ee56df8d83">
@@ -42,7 +42,7 @@
   <div class="mobile-nav" role="navigation" aria-label="Menu" aria-hidden="true" inert><a href="/index.html#projects">Projetos</a><a href="/index.html#impact">Playground</a><a href="/about.html">Sobre</a><a href="/index.html#services">Serviços</a><a href="/index.html#contact">Contato</a></div>
   <main id="main-content" class="brief container"><p class="brief-kicker">PROJETO EXPLORATÓRIO · DESIGN SYSTEMS</p><h1>Theme Studio</h1><p class="brief-lead">Como prever o efeito de uma mudança de marca antes de publicá-la em uma biblioteca compartilhada?</p><div class="brief-links"><a class="btn-hero-primary" href="/index.html?compare=ibmec#impact">Comparar Lift e Ibmec</a><a class="jp-link" href="#example">Ver exemplo</a></div><h2>Uma mudança, quatro camadas</h2><p>Imagine que uma marca peça cantos mais discretos. O botão pode herdar o novo raio sem que o time precise duplicar o componente. Escolha um raio para acompanhar o caminho do valor.</p><section id="example" class="token-proof"><label>Raio da marca<select id="radius-proof"><option value="2">2 px</option><option selected value="10">10 px</option><option value="24">24 px</option></select></label><ol aria-live="polite"><li><small>Base</small><code>radius.10</code><strong>10 px</strong></li><li><small>Brand</small><code>brand.borderRadius</code><strong>10 px</strong></li><li><small>Usage</small><code>usage.action.radius</code><strong>10 px</strong></li><li><small>Component</small><code>button.radius</code><strong>10 px</strong></li></ol><div class="proof-widgets"><span>Continuar →</span><span>Voltar</span></div></section><h2>O que verificar antes de publicar</h2><ol class="explain"><li><h3>Origem do valor</h3><p>Rastrear as referências entre camadas. Um valor aplicado diretamente ao componente pode interromper a herança.</p></li><li><h3>Impacto visual</h3><p>Comparar marcas na mesma tela e conferir texto, espaçamento e estados de interação nos temas claro, escuro e de alto contraste.</p></li><li><h3>Contrato com engenharia</h3><p>Confrontar o valor resolvido na interface com a variável CSS e a referência usada no Figma.</p></li></ol><h2>Onde a IA pode ajudar</h2><p>Uma hipótese é usar IA para sinalizar referências incoerentes e preparar uma primeira versão da documentação. A proposta do agente Jão D’barro é apoiar a revisão dos contratos de design e código. A decisão de promover um componente continua com a equipe.</p><p class="jp-hint">A demonstração usa valores ilustrativos e roda no navegador. Não está conectada à biblioteca de produção ou ao Figma. A hipótese de IA ainda não tem resultados publicados.</p><a class="jp-link" href="/lift-case.html">Voltar ao projeto Lift →</a></main>
   <footer class="site-footer container"><p>© 2026 João Paulo Gonçalves. Feito com intenção, sistema e café.</p></footer>
-  <script src="/script.js?v=17cdc31e36"></script>
+  <script src="/script.js?v=c8316d6601"></script>
   <script src="/experience.js?v=76c4706197"></script>
 <script src="/studio.js?v=77d2ec842c"></script>
 </body>

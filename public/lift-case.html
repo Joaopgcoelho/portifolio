@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -9,7 +9,7 @@
   <link rel="alternate" hreflang="pt-BR" href="https://portfolio-joao-paulo.joaopg-coelho.chatgpt.site/lift-case.html" />
   <link rel="alternate" hreflang="en" href="https://portfolio-joao-paulo.joaopg-coelho.chatgpt.site/en/lift-case.html" />
   <link rel="stylesheet" href="/styles.css" />
-  <script>try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark')}catch{}</script>
+  <script>try{if(localStorage.getItem('jp-theme-choice')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/experience.css">
   <link rel="stylesheet" href="/editorial.css?v=ee56df8d83">
@@ -24,7 +24,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/studio.css?v=6d6bc24297">
-  <link rel="stylesheet" href="/lift-visuals.css">
+  <link rel="stylesheet" href="/lift-visuals.css?v=79f763f902">
 </head>
 <body>
 
@@ -143,7 +143,7 @@
         <div class="case-section-label">Arquitetura</div>
         <h2>Da paleta ao botão em quatro camadas</h2>
         <p>Organizei os tokens em cascata. Uma alteração se propaga para tudo que depende do token editado. A escolha da camada determina até onde a mudança chega.</p>
-        <figure class="lv" data-cascade style="--ink:#076AEA"><figcaption><span>03</span>Siga a cor até o botão</figcaption><div class="lv-toggle" role="group" aria-label="Estado do botão"><button type="button" data-state="Default" data-level="500" data-color="#076AEA" aria-pressed="true">Padrão</button><button type="button" data-state="Hover" data-level="600" data-color="#065DCD" aria-pressed="false">Hover</button><button type="button" data-state="Pressed" data-level="700" data-color="#0549A1" aria-pressed="false">Pressionado</button></div><div class="lv-flow" aria-live="polite" aria-atomic="true"><div class="lv-path"><div class="lv-step"><i></i><small>01 · Base</small><code data-base>saphire/500</code></div><div class="lv-step"><i></i><small>02 · Brand</small><code data-brand-path>Brand/Color/Primary/500</code></div><div class="lv-step"><i></i><small>03 · Usage</small><code data-usage>Dynamic/Primary/Surface/Default</code></div><div class="lv-step"><i></i><small>04 · Componente</small><code >Lf Button · Primary · MD</code></div></div><div class="lv-preview"><code>Estácio · Light</code><span class="lv-button">Continuar</span><strong data-hex>#076AEA</strong><code data-variant>Primary · MD · Default</code></div></div><aside>Selecione um estado para seguir as referências. O Lf Button usa o token de Usage diretamente no fundo. A última etapa mostra a aplicação no componente.</aside></figure><a class="jp-link" href="/theme-studio.html">Explorar a cascata no Theme Studio →</a>
+        <figure class="lv" data-cascade style="--ink:#076AEA"><figcaption><span>03</span>Siga a cor até o botão</figcaption><span class="lv-field">Modo do componente</span><div class="lv-toggle" role="group" aria-label="Modo do componente"><button type="button" data-mode="Light" aria-pressed="true">Claro</button><button type="button" data-mode="Dark" aria-pressed="false">Escuro</button><button type="button" data-mode="High Contrast" aria-pressed="false">Alto contraste</button></div><span class="lv-field">Estado</span><div class="lv-toggle" role="group" aria-label="Estado do botão"><button type="button" data-state="Default" aria-pressed="true">Padrão</button><button type="button" data-state="Hover" aria-pressed="false">Hover</button><button type="button" data-state="Pressed" aria-pressed="false">Pressionado</button></div><div class="lv-flow" aria-live="polite" aria-atomic="true"><div class="lv-path"><div class="lv-step"><i></i><small>01 · Base</small><code data-base>saphire/500</code></div><div class="lv-step"><i></i><small>02 · Brand</small><code data-brand-path>Brand/Color/Primary/500</code></div><div class="lv-step"><i></i><small>03 · Usage</small><code data-usage>Dynamic/Primary/Surface/Default</code></div><div class="lv-step"><i></i><small>04 · Componente</small><code >Lf Button · Primary · MD</code></div></div><div class="lv-preview"><code data-mode-name>Estácio · Light</code><span class="lv-button">Continuar</span><strong data-hex>#076AEA</strong><code data-variant>Primary · MD · Default</code></div></div><aside>Alterne o modo mantendo o mesmo estado. O botão continua usando o mesmo token de Usage, mas a referência de Brand muda. A simulação não altera o tema do portfólio.</aside></figure><a class="jp-link" href="/theme-studio.html">Explorar a cascata no Theme Studio →</a>
 
       </section>
 
@@ -153,7 +153,15 @@
         <p>Nas sessões práticas, mostrei como a estrutura tinha sido planejada e orientei as equipes na aplicação dos tokens. Enquanto testávamos combinações, eu observava se os grupos faziam sentido para quem precisava escolher um token no dia a dia.</p>
         <a class="jp-link" href="/index.html#impact">Comparar componentes em quatro marcas →</a>
         <aside class="process-note"><strong>O que eu observava</strong><p>Quem escolheu o token conseguia explicar o motivo e prever o que mudaria ao trocar de tema?</p></aside>
-        <figure class="lv" ><figcaption><span>04</span>Um componente, três estados</figcaption><div class="lv-grid"><div class="lv-panel"><small>Padrão</small><div class="lv-screen"><span class="lv-button" style="--ink:#076AEA">Continuar</span></div><code>Primary/500 · #076AEA</code></div><div class="lv-panel"><small>Hover</small><div class="lv-screen"><span class="lv-button" style="--ink:#065DCD">Continuar</span></div><code>Primary/600 · #065DCD</code></div><div class="lv-panel"><small>Pressionado</small><div class="lv-screen"><span class="lv-button" style="--ink:#0549A1">Continuar</span></div><code>Primary/700 · #0549A1</code></div></div><aside>Recriação do Lf Button web da Estácio no tema claro. A altura de 48 px, o raio de 8 px e o texto branco em Inter Medium de 14 px permanecem iguais nos três estados.</aside></figure>
+        <figure class="lv" ><figcaption><span>04</span>Tema claro · Três estados do botão</figcaption><div class="lv-grid"><div class="lv-panel"><small>Padrão</small><div class="lv-screen"><span class="lv-button" style="--ink:#076AEA">Continuar</span></div><code>Primary/500 · #076AEA</code></div><div class="lv-panel"><small>Hover</small><div class="lv-screen"><span class="lv-button" style="--ink:#065DCD">Continuar</span></div><code>Primary/600 · #065DCD</code></div><div class="lv-panel"><small>Pressionado</small><div class="lv-screen"><span class="lv-button" style="--ink:#0549A1">Continuar</span></div><code>Primary/700 · #0549A1</code></div></div><aside>Recriação do Lf Button web da Estácio no tema claro. A altura de 48 px, o raio de 8 px e o texto branco em Inter Medium de 14 px permanecem iguais nos três estados.</aside></figure>
+      </section>
+
+      <section class="case-section reveal" id="case-section-expansion">
+        <div class="case-section-label">Expansão</div>
+        <h2>Uma nova marca, a mesma estrutura</h2>
+        <p>Desenhei os temas com os mesmos grupos e nomes de tokens. Assim, ao levar um módulo para outra marca, posso preservar as referências dos componentes e concentrar os ajustes na identidade visual e nos modos. Isso reduz o trabalho de revisar cada tela individualmente.</p>
+        <div class="lv lv-mirror"><div class="lv-grid"><div class="lv-panel"><small>01 · Brand</small><strong>Mapear a identidade</strong><span>Associo as escalas da nova marca aos valores da Base.</span></div><div class="lv-panel"><small>02 · Usage</small><strong>Revisar cada modo</strong><span>Mantenho os nomes semânticos e escolho, para cada modo, os tons de fundo e texto.</span></div><div class="lv-panel"><small>03 · Módulos</small><strong>Validar o uso</strong><span>Testo os estados, o contraste e as combinações nos componentes e nas telas de cada módulo.</span></div></div></div>
+        <p>Por exemplo, se a página de curso e a área de matrícula usam o mesmo botão primário, ambas recebem a nova cor do tema. Se um módulo exigir outro comportamento, reviso o contexto de uso antes de alterar o token compartilhado.</p>
       </section>
 
       <section class="case-section reveal" id="case-section-governance">
@@ -200,9 +208,9 @@
     <p>© 2026 João Paulo Gonçalves. Todos os direitos reservados.</p>
   </footer>
 
-  <script src="/script.js?v=17cdc31e36"></script>
+  <script src="/script.js?v=c8316d6601"></script>
   <script src="/experience.js?v=4265937071"></script>
 <script src="/studio.js?v=77d2ec842c"></script>
-  <script src="/lift-visuals.js"></script>
+  <script src="/lift-visuals.js?v=6d865433c4"></script>
 </body>
 </html>
