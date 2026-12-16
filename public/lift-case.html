@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Case — Lift 2.0 Design System | JP Gonçalves</title>
-  <meta name="description" content="Case Lift 2.0: arquitetura, governança e evolução de um Design System multimarca com 90% de adoção." />
+  <meta name="description" content="Como redesenhei a arquitetura de tokens do Lift para oito marcas da YDUQS, dos limites da versão 1.0 à aplicação na SAVA." />
   <link rel="canonical" href="https://portfolio-joao-paulo.joaopg-coelho.chatgpt.site/lift-case.html" />
   <link rel="alternate" hreflang="pt-BR" href="https://portfolio-joao-paulo.joaopg-coelho.chatgpt.site/lift-case.html" />
   <link rel="alternate" hreflang="en" href="https://portfolio-joao-paulo.joaopg-coelho.chatgpt.site/en/lift-case.html" />
@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="/experience.css">
   <link rel="stylesheet" href="/editorial.css?v=ee56df8d83">
   <meta property="og:title" content="Case — Lift 2.0 Design System | JP Gonçalves">
-  <meta property="og:description" content="Case Lift 2.0: arquitetura, governança e evolução de um Design System multimarca com 90% de adoção.">
+  <meta property="og:description" content="Como redesenhei a arquitetura de tokens do Lift para oito marcas da YDUQS, dos limites da versão 1.0 à aplicação na SAVA.">
   <meta property="og:url" content="https://portfolio-joao-paulo.joaopg-coelho.chatgpt.site/lift-case.html">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="pt_BR">
@@ -70,28 +70,17 @@
       <a href="/index.html#projects" class="back-link anim-fade" data-delay="1">Voltar aos projetos</a>
       <h1 class="case-cover-title">Lift 2.0</h1>
       <p class="deck">Um sistema de design para oito marcas</p>
-      <p class="lead">90% de adoção entre os times. Uma biblioteca para manter componentes e temas em sincronia.</p>
+      <p class="lead">Como mudar a aparência de um componente sem alterar outros que usam o mesmo token?</p>
     </section>
     <div class="case-hero-image cover-media">
       <img class="case-img" width="1672" height="941" src="/lift-case.webp" alt="Visão geral ilustrativa do projeto Lift 2.0" fetchpriority="high">
     </div>
     <section class="case-cover-metrics container">
       <div class="case-metrics anim-fade" data-delay="4">
-        <div class="metric">
-          <span class="metric-value">8</span><span class="metric-label">Marcas atendidas</span>
-        </div>
-        <div class="metric">
-          <span class="metric-value">3x</span>
-          <span class="metric-label">Velocidade de entrega de UI</span>
-        </div>
-        <div class="metric">
-          <span class="metric-value">90%</span>
-          <span class="metric-label">Adoção do DS entre times</span>
-        </div>
-        <div class="metric">
-          <span class="metric-value">90%</span>
-          <span class="metric-label">CSAT na SAVA (primeiro produto)</span>
-        </div>
+        <div class="metric"><span class="metric-value">8</span><span class="metric-label">Marcas</span></div>
+        <div class="metric"><span class="metric-value">4</span><span class="metric-label">Camadas de tokens</span></div>
+        <div class="metric"><span class="metric-value">1.000+</span><span class="metric-label">Tokens no sistema</span></div>
+        <div class="metric"><span class="metric-value">3–4</span><span class="metric-label">Versões da arquitetura</span></div>
       </div>
 
       <div class="case-tags anim-fade" data-delay="5">
@@ -103,270 +92,85 @@
       </div>
       <dl class="case-facts anim-fade" data-delay="5">
         <div class="case-fact"><dt>Meu papel</dt><dd>Design Specialist</dd></div>
-        <div class="case-fact"><dt>Escopo</dt><dd>Estratégia, arquitetura e governança</dd></div>
+        <div class="case-fact"><dt>Escopo</dt><dd>Arquitetura de tokens e governança</dd></div>
         <div class="case-fact"><dt>Colaboração</dt><dd>Design, produto e engenharia</dd></div>
         <div class="case-fact"><dt>Status</dt><dd>Sistema em produção</dd></div>
       </dl>
-      <p class="case-proof">Os indicadores de adoção e velocidade dizem respeito ao trabalho dos times. A satisfação foi medida na SAVA, um dos produtos que usam o Lift.</p>
     </section>
 
     <!-- ====================== BODY ====================== -->
     <article class="case-body container">
-
-      <!-- CONTEXTO -->
       <section class="case-section reveal" id="case-section-1">
         <div class="case-section-label">Contexto</div>
-        <h2>Um grupo educacional em expansão digital acelerada</h2>
-        <div class="lift-prose">
-          <p>A YDUQS é um dos maiores grupos educacionais do Brasil. Sob seu guarda-chuva operam marcas com identidades e públicos distintos — IBMEC, Estácio, entre outras — cada uma com suas plataformas digitais, portais do aluno e ferramentas internas.</p>
-          <p>Com a aceleração digital pós-pandemia, o número de produtos cresceu rapidamente. Mas a infraestrutura de design não acompanhou: cada time criava seus próprios componentes, definia suas próprias cores, e tomava decisões visuais de forma isolada. O resultado era previsível — inconsistência, retrabalho e lentidão.</p>
-        </div>
-      </section><aside class="jp-reason" id="decision"><h2>Decisões de design</h2><dl><div><dt>Alternativa para comparação</dt><dd>Uma biblioteca por marca</dd></div><div><dt>Escolha</dt><dd>Componentes compartilhados com temas independentes</dd></div><div><dt>Consequência</dt><dd>Uma correção chega a todas as marcas. Isso exige revisar cada tema antes de publicar.</dd></div><div><dt>Como interpretar o resultado</dt><dd>A adoção se refere aos times. A velocidade compara a entrega de interfaces. O CSAT mede a experiência na SAVA, que também depende de outros fatores.</dd></div></dl></aside>
+        <h2>O limite do Lift 1.0 aparecia na hora de mudar</h2>
+        <p>Na YDUQS, marcas como Estácio e Ibmec compartilham componentes, mas têm identidades próprias. No Lift 1.0, tínhamos poucos tokens para representar usos diferentes. Ao ajustar um valor para uma necessidade específica, mudávamos também partes da interface que deveriam continuar iguais.</p>
+        <p>A documentação pouco dizia sobre quando escolher cada token. Mesmo quem conhecia a paleta precisava descobrir quais outros componentes seriam afetados por uma mudança.</p>
+      </section>
 
-      <!-- DESAFIO -->
-      <section class="case-section lift-section-featured reveal" id="case-section-2">
+      <section class="case-section reveal" id="case-section-2">
         <div class="case-section-label">Desafio</div>
-        <h2>O problema não era visual — era organizacional</h2>
-        <div class="lift-prose">
-          <p>O Lift 1.0 existia como um conjunto de UI Kits no Figma, mas não funcionava como um sistema de verdade. Não havia tokens compartilhados, não havia governança, e não havia alinhamento entre o que o design definia e o que o front-end implementava.</p>
-          <p>O desafio real ia além de componentes bonitos:</p>
-        </div>
-        <div class="lift-challenge-grid">
-          <div class="lift-challenge-card">
-            <h4>Múltiplas marcas, uma estrutura</h4>
-            <p>IBMEC e Estácio têm identidades visuais completamente diferentes, mas precisam compartilhar a mesma base de componentes para viabilizar escala.</p>
-          </div>
-          <div class="lift-challenge-card">
-            <h4>Desalinhamento entre times</h4>
-            <p>Designers tomavam decisões visuais sem referência comum. Desenvolvedores implementavam variações que divergiam do Figma. Ninguém sabia qual era a "versão correta".</p>
-          </div>
-          <div class="lift-challenge-card">
-            <h4>Limitações técnicas</h4>
-            <p>Os componentes existentes eram acoplados a contextos específicos — impossível reutilizar um botão do IBMEC na Estácio sem reescrever código.</p>
-          </div>
-          <div class="lift-challenge-card">
-            <h4>Padronizar sem engessar</h4>
-            <p>O sistema precisava garantir consistência sem tirar a autonomia dos times. Regras demais matam velocidade; regras de menos geram caos.</p>
-          </div>
-        </div>
+        <h2>O que precisava continuar igual?</h2>
+        <p>No início, foi difícil entender o que cada equipe precisava preservar. Parti das interfaces que já estavam em uso e conversei com os times sobre as particularidades de cada produto. Duas marcas podiam compartilhar a estrutura de um componente e ainda precisar de decisões visuais diferentes.</p>
+
       </section>
 
-      <!-- PROBLEMA COM IMPACTO -->
       <section class="case-section reveal" id="case-section-3">
-        <div class="case-section-label">Problema</div>
-        <h2>Cada falha tinha uma consequência real</h2>
-        <ul class="case-list lift-problem-list">
-          <li><strong>Tokens pouco estruturados</strong> geravam retrabalho constante — cada novo projeto reinventava cores e espaçamentos do zero.</li>
-          <li><strong>Baixa padronização entre marcas</strong> fazia com que a mesma feature tivesse aparências diferentes em produtos do mesmo grupo.</li>
-          <li><strong>Componentes acoplados</strong> impediam reutilização — um formulário criado para o IBMEC não servia para a Estácio.</li>
-          <li><strong>Ausência de governança</strong> significava que ninguém sabia quem mantinha o quê, gerando duplicação e decisões conflitantes.</li>
-          <li><strong>Gap entre design e código</strong> criava um ciclo de revisões infinitas — o Figma dizia uma coisa, o front-end entregava outra.</li>
-        </ul>
+        <div class="case-section-label">Referências</div>
+        <h2>Como outros sistemas descreviam a intenção de uso</h2>
+        <p>Estudamos o Material Design, o Carbon e outros sistemas para entender como organizavam os tokens semânticos. Usei essas referências para decidir quais escolhas pertenciam à marca e quais dependiam da função de um elemento na interface.</p>
+
       </section>
 
-      <!-- DECISÕES CHAVE -->
-      <section class="case-section lift-section-featured reveal" id="case-section-4">
-        <div class="case-section-label">Decisões-chave</div>
-        <h2>Três apostas que definiram o projeto</h2>
-        <div class="lift-decisions">
-          <div class="lift-decision">
-            <div class="lift-decision-num">01</div>
-            <div>
-              <h4>Separar tokens de brand e usage</h4>
-              <p><strong>O que:</strong> Criar camadas distintas para identidade visual (brand) e aplicação (semantic/usage).</p>
-              <p><strong>Por quê:</strong> Permitir que o mesmo componente sirva múltiplas marcas sem duplicação. A troca de tema se torna uma troca de variáveis, não de componentes.</p>
-            </div>
-          </div>
-          <div class="lift-decision">
-            <div class="lift-decision-num">02</div>
-            <div>
-              <h4>Criar camadas de abstração</h4>
-              <p><strong>O que:</strong> Arquitetura em 4 níveis — Base → Brand → Semantic → Component.</p>
-              <p><strong>Por quê:</strong> Desacoplar identidade de aplicação. Cada camada tem uma responsabilidade clara, reduzindo a complexidade de manutenção.</p>
-            </div>
-          </div>
-          <div class="lift-decision">
-            <div class="lift-decision-num">03</div>
-            <div>
-              <h4>Priorizar governança antes de expansão</h4>
-              <p><strong>O que:</strong> Estabelecer processos de contribuição, revisão e versionamento antes de escalar o número de componentes.</p>
-              <p><strong>Por quê:</strong> Um sistema sem governança escala problemas, não soluções. Precisávamos de regras claras antes de crescer.</p>
-            </div>
-          </div>
-        </div>
+      <section class="case-section reveal" id="case-section-4">
+        <div class="case-section-label">Minha contribuição</div>
+        <h2>As decisões que tomei ao desenhar a arquitetura</h2>
+        <p>Refiz a arquitetura do zero três ou quatro vezes. A cada versão, precisei explicar aos times por que tinha escolhido uma estrutura e testar se ela funcionava nos produtos que já usavam o Lift.</p>
+        <div class="lift-decisions" id="decision"><div class="lift-decision"><div class="lift-decision-num">01</div><div><h3>Agrupar por função</h3><p>Defini a lógica semântica e os grupos de tokens. Para decidir se dois usos deveriam compartilhar um token, eu perguntava se os dois precisariam mudar juntos no futuro.</p></div></div><div class="lift-decision"><div class="lift-decision-num">02</div><div><h3>Dar espaço para a escala crescer</h3><p>Planejei intervalos entre os níveis da escala. Assim, se uma marca precisasse de um tom entre dois valores existentes, haveria espaço para incluí-lo sem renumerar toda a sequência.</p></div></div><div class="lift-decision"><div class="lift-decision-num">03</div><div><h3>Testar as combinações</h3><p>Combinei tokens em componentes e comparei o resultado com as interfaces de cada marca. Quando a proposta exigia mudar algo que o produto precisava preservar, eu revia o agrupamento.</p></div></div></div>
       </section>
 
-      <!-- TRADE-OFFS -->
       <section class="case-section reveal" id="case-section-5">
-        <div class="case-section-label">Trade-offs</div>
-        <h2>O que aceitamos para chegar lá</h2>
-        <div class="lift-prose">
-          <p>Nenhuma decisão de design system é gratuita. Cada escolha envolve um custo — e reconhecer isso é parte da maturidade do processo.</p>
-        </div>
-        <div class="lift-tradeoffs">
-          <div class="lift-tradeoff">
-            <div class="lift-tradeoff-gave">Aumentamos a complexidade inicial da arquitetura de tokens</div>
-            <div class="lift-tradeoff-arrow">→</div>
-            <div class="lift-tradeoff-got">Para ganhar escalabilidade real a longo prazo</div>
-          </div>
-          <div class="lift-tradeoff">
-            <div class="lift-tradeoff-gave">Priorizamos consistência mesmo com impacto inicial na velocidade</div>
-            <div class="lift-tradeoff-arrow">→</div>
-            <div class="lift-tradeoff-got">Para eliminar retrabalho recorrente entre times</div>
-          </div>
-          <div class="lift-tradeoff">
-            <div class="lift-tradeoff-gave">Investimos tempo em governança antes de criar novos componentes</div>
-            <div class="lift-tradeoff-arrow">→</div>
-            <div class="lift-tradeoff-got">Para garantir que o crescimento fosse sustentável</div>
-          </div>
-        </div>
+        <div class="case-section-label">Exemplo ilustrativo</div>
+        <h2>Um botão e um link usam o mesmo azul</h2>
+        <p>Imagine que só o fundo do botão precise escurecer. Se o botão e o link apontarem diretamente para o mesmo azul, editar esse valor muda os dois.</p>
+        <p>Na nova estrutura, o fundo da ação e o texto do link têm tokens de uso distintos. Os dois podem começar com o mesmo azul. Para escurecer o botão, basta apontar o token do fundo para outro tom da marca. O link mantém a cor original.</p>
       </section>
 
-      <!-- ARQUITETURA -->
       <section class="case-section lift-section-wide reveal" id="case-section-6">
         <div class="case-section-label">Arquitetura</div>
-        <h2>Quatro camadas, uma responsabilidade cada</h2>
-        <p class="lift-arch-intro">A separação em camadas é o que permite trocar a identidade visual de uma marca inteira sem quebrar um único componente.</p>
-
-        <div class="lift-arch-visual">
-          <div class="lift-arch-block lift-arch-core">
-            <span class="lift-arch-tag">01 — Base</span>
-            <h4>Primitivos</h4>
-            <p>Valores absolutos: paleta de cores, escala tipográfica, grid de espaçamento. Base imutável do sistema.</p>
-          </div>
-          <div class="lift-arch-connector">↓</div>
-          <div class="lift-arch-block lift-arch-brand">
-            <span class="lift-arch-tag">02 — Brand</span>
-            <h4>Identidade</h4>
-            <p>Mapeamento de primitivos para cada marca. IBMEC usa um set, Estácio usa outro — mesma estrutura, valores diferentes.</p>
-          </div>
-          <div class="lift-arch-connector">↓</div>
-          <div class="lift-arch-block lift-arch-semantic">
-            <span class="lift-arch-tag">03 — Semantic</span>
-            <h4>Intenção</h4>
-            <p>Tokens de uso contextual: background-surface, text-primary, border-subtle. Mapeiam intenção, não valor.</p>
-          </div>
-          <div class="lift-arch-connector">↓</div>
-          <div class="lift-arch-block lift-arch-component">
-            <span class="lift-arch-tag">04 — Component</span>
-            <h4>Interface</h4>
-            <p>Componentes reutilizáveis que consomem tokens semânticos. Agnósticos de marca — um botão serve todos os produtos.</p>
-          </div>
-        </div>
-        <aside class="process-note"><strong>Nota de processo · Tokens</strong><p>No Lift, separo a paleta base das cores de marca. O botão usa a cor da ação e pode mudar de tema sem criar outra variante.</p></aside>
+        <h2>Da paleta ao botão em quatro camadas</h2>
+        <p>Organizei os tokens em cascata. Uma alteração se propaga para tudo que depende do token editado. A escolha da camada determina até onde a mudança chega.</p>
+        <div class="lift-arch-visual"><div class="lift-arch-block lift-arch-core"><span class="lift-arch-tag">01 — Base</span><h4>Valores</h4><p>Reúne os valores disponíveis, como os tons de uma paleta.</p></div><div class="lift-arch-connector" aria-hidden="true">↓</div><div class="lift-arch-block lift-arch-brand"><span class="lift-arch-tag">02 — Brand</span><h4>Identidade</h4><p>Cada marca escolhe na Base os tons da sua escala.</p></div><div class="lift-arch-connector" aria-hidden="true">↓</div><div class="lift-arch-block lift-arch-semantic"><span class="lift-arch-tag">03 — Usage</span><h4>Contexto</h4><p>Associa uma função, como o fundo de uma ação, a um token de Brand.</p></div><div class="lift-arch-connector" aria-hidden="true">↓</div><div class="lift-arch-block lift-arch-component"><span class="lift-arch-tag">04 — Component</span><h4>Aplicação</h4><p>O fundo do botão recebe a cor definida em Usage para aquela função.</p></div></div><a class="jp-link" href="/theme-studio.html">Explorar a cascata no Theme Studio →</a>
+        <aside class="process-note"><strong>Exemplo de escala</strong><p>Se dois níveis forem 100 e 200, é possível inserir 150 sem alterar as referências existentes. Os números são ilustrativos.</p></aside>
       </section>
 
-      <!-- EXECUÇÃO -->
       <section class="case-section reveal" id="case-section-7">
-        <div class="case-section-label">Execução</div>
-        <h2>O que foi construído</h2>
-        <div class="lift-exec-grid">
-          <div class="lift-exec-card">
-            <h4>Token Structure</h4>
-            <p>Hierarquia de tokens em 4 camadas com variáveis no Figma sincronizadas com CSS custom properties. Cada marca tem seu próprio set de brand tokens.</p>
-          </div>
-          <div class="lift-exec-card">
-            <h4>Component System</h4>
-            <p>Biblioteca de componentes com estados completos, variantes documentadas e API consistente. Construídos para consumir tokens semânticos, não valores fixos.</p>
-          </div>
-          <div class="lift-exec-card">
-            <h4>Multi-brand Engine</h4>
-            <p>Suporte nativo a múltiplas marcas via brand tokens. Trocar o tema de IBMEC para Estácio é trocar um arquivo de variáveis — zero alteração em componentes.</p>
-          </div>
-          <div class="lift-exec-card">
-            <h4>Living Documentation</h4>
-            <p>Documentação viva com guidelines de uso, padrões de contribuição, changelog versionado e exemplos interativos para designers e desenvolvedores.</p>
-          </div>
-        </div>
+        <div class="case-section-label">Validação</div>
+        <h2>Colocar a arquitetura nas mãos das equipes</h2>
+        <p>Nas sessões práticas, mostrei como a estrutura tinha sido planejada e orientei as equipes na aplicação dos tokens. Enquanto testávamos combinações, eu observava se os grupos faziam sentido para quem precisava escolher um token no dia a dia.</p>
+        <a class="jp-link" href="/index.html#impact">Comparar componentes em quatro marcas →</a>
+        <aside class="process-note"><strong>O que eu observava</strong><p>Quem escolheu o token conseguia explicar o motivo e prever o que mudaria ao trocar de tema?</p></aside>
       </section>
 
-      <!-- IMPACTO PRODUTO -->
-      <section class="case-section reveal" id="case-section-governance"><div class="case-section-label">Governança</div><h2>Quando uma solução local deve entrar no Lift?</h2><ol class="governance"><li><h3>Mapear a necessidade</h3><p>Em quais jornadas o padrão se repete? Se o uso for específico de um produto, a solução pode ficar no time local.</p></li><li><h3>Definir o contrato</h3><p>Comparo os estados, as propriedades e os tokens no Figma e no código. Uma diferença de cor entre marcas pode ser resolvida pelo tema.</p></li><li><h3>Validar a mudança</h3><p>Verifico contraste, foco e comportamento nas marcas afetadas. Uma mudança compartilhada precisa funcionar além do cenário de origem.</p></li><li><h3>Preparar a adoção</h3><p>Registro o que mudou, como migrar e quem mantém o componente. Isso ajuda os times a decidir quando atualizar.</p></li></ol><a class="jp-link" href="/theme-studio.html">Theme Studio →</a> <a class="jp-link" href="/index.html#impact">Testar o mesmo botão em quatro marcas</a></section><section class="case-section lift-section-featured reveal" id="case-section-8">
+      <section class="case-section reveal" id="case-section-governance">
+        <div class="case-section-label">Governança</div>
+        <h2>Como cuidar de mais de mil tokens?</h2>
+        <p>Separar os usos trouxe flexibilidade e aumentou o número de decisões que precisamos manter. Hoje, com mais de mil tokens distribuídos entre oito marcas, o desafio é deixar claro quando reutilizar um token e quando uma necessidade merece um uso próprio.</p>
+
+      </section>
+
+      <section class="case-section reveal" id="case-section-8">
         <div class="case-section-label">Impacto</div>
-        <h2>Resultados no produto</h2>
-        <div class="lift-impact-grid">
-          <div class="lift-impact-card">
-            <span class="lift-impact-value">3x</span>
-            <span class="lift-impact-label">Mais rápido para criar novas interfaces</span>
-          </div>
-          <div class="lift-impact-card">
-            <span class="lift-impact-value">8</span><span class="lift-impact-label">Marcas na mesma arquitetura de temas</span>
-          </div>
-          <div class="lift-impact-card">
-            <span class="lift-impact-value">90%</span>
-            <span class="lift-impact-label">Adoção do Lift entre os times</span>
-          </div>
-        </div>
+        <h2>O Lift 2.0 na nova página inicial da SAVA</h2>
+        <p>Na Sala Virtual do Aluno, aplicamos o Lift 2.0 à interface que reúne disciplinas, avaliações e prazos. A pesquisa após a entrega registrou 90% de satisfação com a nova página. Esse indicador avalia a experiência completa da SAVA e não permite isolar o efeito da arquitetura de tokens.</p>
+        <a class="jp-link" href="/case.html">Ver o redesign da SAVA →</a>
       </section>
 
-      <!-- IMPACTO ORGANIZACIONAL -->
-      <section class="case-section reveal" id="case-section-9">
-        <div class="case-section-label">Impacto no time</div>
-        <h2>O que mudou na forma de trabalhar</h2>
-        <div class="lift-org-grid">
-          <div class="lift-org-item">
-            <h4>Designers mais autônomos</h4>
-            <p>Com tokens e componentes bem definidos, designers passaram a tomar decisões com confiança — sem precisar validar cada escolha visual com liderança.</p>
-          </div>
-          <div class="lift-org-item">
-            <h4>Menos decisões manuais</h4>
-            <p>O sistema absorveu decisões repetitivas (cores, espaçamentos, estados). O time passou a focar em problemas de produto, não em detalhes de UI.</p>
-          </div>
-          <div class="lift-org-item">
-            <h4>Previsibilidade na entrega</h4>
-            <p>Com componentes prontos e documentados, a estimativa de esforço ficou mais precisa. Menos surpresas no handoff design → desenvolvimento.</p>
-          </div>
-          <div class="lift-org-item">
-            <h4>Alinhamento design ↔ código</h4>
-            <p>Variáveis do Figma mapeadas 1:1 com CSS custom properties. O que o designer vê é o que o desenvolvedor implementa — sem tradução manual.</p>
-          </div>
-        </div>
-        <aside class="process-note"><strong>Nota de processo · Governança</strong><p>Antes de aprovar uma contribuição, verifico onde o padrão se repete e quem vai manter o componente.</p></aside>
-      </section>
-
-      <!-- ANTES VS DEPOIS -->
-      <section class="case-section reveal" id="case-section-10">
-        <div class="case-section-label">Antes vs Depois</div>
-        <h2>A transformação</h2>
-        <div class="lift-compare">
-          <div class="lift-compare-col">
-            <div class="lift-compare-label lift-compare-before">Antes — Lift 1.0</div>
-            <ul class="lift-compare-list">
-              <li>UI Kits isolados por marca</li>
-              <li>Tokens não documentados</li>
-              <li>Componentes duplicados e acoplados</li>
-              <li>Governança informal</li>
-              <li>Gap constante entre design e código</li>
-              <li>Cada projeto reinventava padrões</li>
-            </ul>
-          </div>
-          <div class="lift-compare-col">
-            <div class="lift-compare-label lift-compare-after">Depois — Lift 2.0</div>
-            <ul class="lift-compare-list">
-              <li>Sistema unificado multimarca</li>
-              <li>Tokens em 4 camadas documentadas</li>
-              <li>Componentes agnósticos e reutilizáveis</li>
-              <li>Governança com processos claros</li>
-              <li>Variáveis Figma ↔ CSS sincronizadas</li>
-              <li>Novos produtos herdam o sistema</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- APRENDIZADOS -->
       <section class="case-section reveal" id="case-section-11">
         <div class="case-section-label">Aprendizados</div>
-        <h2>O que esse projeto me ensinou</h2>
-        <ul class="case-list">
-          <li><strong>Design System é um problema organizacional, não apenas visual.</strong> A parte mais difícil não é criar componentes — é mudar como times trabalham juntos.</li>
-          <li><strong>Governança é o que separa um kit de UI de um sistema de verdade.</strong> Sem processos claros de contribuição e revisão, o sistema se degrada com o tempo.</li>
-          <li><strong>Separação de camadas reduz complexidade a longo prazo.</strong> O investimento inicial em arquitetura se paga exponencialmente quando novas marcas entram no ecossistema.</li>
-          <li><strong>Documentação acessível acelera adoção mais do que treinamentos formais.</strong> Times adotam o que conseguem entender sozinhos.</li>
-          <li><strong>Design System é um produto — precisa de roadmap, métricas e iteração contínua.</strong> Não é um projeto com data de fim.</li>
-        </ul>
-      </section>
+        <h2>O teste começa com a escolha do token</h2>
+        <p>Se dois tokens produzem a mesma aparência, como escolher entre eles? Nas sessões práticas, aprendi que mostrar a paleta resolvia só uma parte da dúvida. Hoje, ao discutir um tema com uma equipe, começo pelo que deve mudar junto e pelo que precisa permanecer independente.</p>
 
+      </section>
     </article>
 
     <!-- ====================== CTA ====================== -->
@@ -389,7 +193,7 @@
   </footer>
 
   <script src="/script.js?v=17cdc31e36"></script>
-  <script src="/experience.js?v=76c4706197"></script>
+  <script src="/experience.js?v=35c723f9f7"></script>
 <script src="/studio.js?v=77d2ec842c"></script>
 </body>
 </html>

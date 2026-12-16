@@ -45,10 +45,23 @@ if(mode!=='general'){
 }
 const projects={
  'lift-case':[
- ['Unificar oito marcas sem replicar bibliotecas nem apagar suas identidades.','Unify eight brands without duplicating libraries or losing their identities.'],
- ['Liderei a evolução do Lift, da arquitetura de tokens à governança com produto e engenharia.','I led the evolution of Lift, from token architecture to governance with product and engineering.'],
- ['Separei cores de marca e intenção de uso. Assim, a mesma ação recebe outro tema sem exigir um novo componente.','I separated brand colors from semantic roles so the same action can use a new theme without a new component.'],
- ['90% de adoção entre os times e entregas de interface três vezes mais rápidas.','90% adoption across teams and three times faster UI delivery.']],
+  [
+    "Como mudar a aparência de um componente sem alterar outros que usam o mesmo token?",
+    "How do you change one component without affecting others that share the same token?"
+  ],
+  [
+    "Desenhei a arquitetura de tokens do Lift 2.0 para oito marcas e testei as combinações com os times de produto.",
+    "I designed the Lift 2.0 token architecture for eight brands and tested combinations with product teams."
+  ],
+  [
+    "Separei a identidade da marca da função de cada token e deixei espaço para valores intermediários nas escalas.",
+    "I separated brand identity from token purpose and left room for intermediate values in each scale."
+  ],
+  [
+    "A nova home da SAVA usa o Lift 2.0. Hoje, o desafio é manter mais de mil tokens compreensíveis para quem usa o sistema.",
+    "The new SAVA home page uses Lift 2.0. Our ongoing challenge is helping teams navigate more than 1,000 tokens."
+  ]
+],
  lumi:[
  ['Ajudar o aluno a entender o que já fez e o que vem a seguir.','Help students understand what they have done and what comes next.'],
  ['Estruturei a jornada, os protótipos e a linguagem do personagem.','I designed the journey, prototypes and character system.'],
@@ -171,8 +184,8 @@ function buildDemo(d){
   body.append(heading(t('Estoque de porções','Portion inventory')),grid,note);render()
  }
  if(['case','lift-case','lxd-creator'].includes(id)){
-  const before=t({'case':['Menu de serviços','Disciplinas','Calendário','Avaliações'],'lift-case':['Bibliotecas isoladas','Botão A','Botão B','Botão C'],'lxd-creator':['Três ferramentas','Redação','Planilha','CMS']},{'case':['Service menu','Courses','Calendar','Assessments'],'lift-case':['Separate libraries','Button A','Button B','Button C'],'lxd-creator':['Three tools','Draft','Spreadsheet','CMS']})[id];
-  const after=t({'case':['Sua próxima aula','Retomar aula 4','Prova na sexta','Ver progresso'],'lift-case':['Biblioteca compartilhada','Token de marca','Componente','Tema aplicado'],'lxd-creator':['Editor unificado','Editar','Revisar','Publicar']},{'case':['Your next lesson','Continue lesson 4','Exam on Friday','View progress'],'lift-case':['Shared library','Brand token','Component','Applied theme'],'lxd-creator':['One editor','Edit','Review','Publish']})[id];
+  const before=t({'case':['Menu de serviços','Disciplinas','Calendário','Avaliações'],'lift-case':['Mesmo valor, usos diferentes','Um token compartilhado','Botão e link vinculados','Ambos mudam'],'lxd-creator':['Três ferramentas','Redação','Planilha','CMS']},{'case':['Service menu','Courses','Calendar','Assessments'],'lift-case':['One value, different uses','One shared token','Button and link tied together','Both change'],'lxd-creator':['Three tools','Draft','Spreadsheet','CMS']})[id];
+  const after=t({'case':['Sua próxima aula','Retomar aula 4','Prova na sexta','Ver progresso'],'lift-case':['Usos independentes','Mesma cor de marca','Tokens de uso distintos','Só o botão muda'],'lxd-creator':['Editor unificado','Editar','Revisar','Publicar']},{'case':['Your next lesson','Continue lesson 4','Exam on Friday','View progress'],'lift-case':['Independent uses','Same brand color','Separate usage tokens','Only the button changes'],'lxd-creator':['One editor','Edit','Review','Publish']})[id];
   const compare=el('div','jp-compare','<h3>'+t('Antes e depois','Before and after')+'</h3>');
   const grid=el('div','flow-pair');
   [before,after].forEach((v,i)=>{
