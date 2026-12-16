@@ -59,7 +59,7 @@ test('every route shares the same global experience shell', () => {
     assert.match(html, /<main\b/, `${file}: missing main landmark`);
     assert.match(html, /<footer class="site-footer container">/, `${file}: missing global footer`);
     assert.match(html, /<link rel="stylesheet" href="\/styles\.css"/, `${file}: missing shared stylesheet`);
-    assert.match(html, /<script src="\/script\.js"><\/script>/, `${file}: missing shared interactions`);
+    assert.match(html, /<script src="\/script\.js\?v=[a-f0-9]{10}"><\/script>/, `${file}: missing shared interactions`);
   }
 });
 
