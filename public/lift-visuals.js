@@ -71,6 +71,8 @@
     figure.style.setProperty('--ink', color);
     figure.style.setProperty('--label', modes[mode].text);
     set('base', base);
+    set('origin', color);
+    set('consumer', (document.documentElement.lang === 'en' ? 'Fill' : 'Fundo') + ' ← Dynamic/Primary/Surface/' + state);
     set('brand-path', brand);
     set('usage', 'Dynamic/Primary/Surface/' + state);
     set('mode-name', 'Estácio · ' + mode);

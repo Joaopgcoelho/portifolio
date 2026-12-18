@@ -333,7 +333,32 @@ if (caseArticle && caseSections.length >= 3) {
     linksWrap.appendChild(link);
   });
 
-  caseArticle.insertAdjacentElement('beforebegin', nav);
+  const layout = document.createElement('div');
+  layout.className = 'reading-layout container';
+  caseArticle.before(layout);
+  layout.append(nav,caseArticle);
+  const compact = matchMedia('(max-width: 960px)');
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.textContent = nav.firstElementChild.textContent;
+  linksWrap.id = 'reading-links';
+  toggle.setAttribute('aria-controls',linksWrap.id);
+  nav.prepend(toggle);
+  function expand(open) {
+    toggle.setAttribute('aria-expanded',String(open));
+    linksWrap.hidden = !open;
+  }
+  expand(!compact.matches);
+  compact.addEventListener('change', () => expand(!compact.matches));
+  toggle.onclick = () => expand(linksWrap.hidden);
+  linksWrap.addEventListener('click', event => {
+    const link = event.target.closest('a');
+    if (!link || !compact.matches) return;
+    const target = document.getElementById(link.hash.slice(1));
+    expand(false);
+    target.tabIndex = -1;
+    target.focus({preventScroll:true});
+  });
 
   const sectionLinks = [...linksWrap.querySelectorAll('a')];
   const setCurrentSection = (section) => {
@@ -351,11 +376,11 @@ if (caseArticle && caseSections.length >= 3) {
     last = current;
     setCurrentSection(current);
     const link = linksWrap.querySelector('[aria-current]');
-    if (link) {
+    if (link && !compact.matches) {
       const rect = link.getBoundingClientRect();
       const area = linksWrap.getBoundingClientRect();
-      if (rect.left < area.left || rect.right > area.right) {
-        linksWrap.scrollLeft += rect.left - area.left - (area.width - rect.width) / 2;
+      if (rect.top < area.top || rect.bottom > area.bottom) {
+        linksWrap.scrollTop += rect.top - area.top - (area.height - rect.height) / 2;
       }
     }
   }
@@ -497,7 +522,7 @@ document.addEventListener('focusin', event => {
 });
 document.querySelectorAll('main,main section[id]').forEach(el => el.tabIndex = -1);
 
-const media = document.querySelectorAll('.cover-media img, .case-figure img');
+const media = document.querySelectorAll('.cover-media img, .case-figure img, .case-img-real img, .cubicare-outcome img');
 if (media.length && typeof HTMLDialogElement !== 'undefined') {
   const viewer = document.createElement('dialog');
   viewer.className = 'media-view';

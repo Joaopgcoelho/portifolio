@@ -25,6 +25,7 @@
   <link rel="icon" href="/portifolio/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/portifolio/studio.css?v=6d6bc24297">
   <link rel="stylesheet" href="/portifolio/lift-visuals.css?v=79f763f902">
+  <link rel="stylesheet" href="/portifolio/case-reading.css">
 </head>
 <body>
 
@@ -142,8 +143,8 @@
       <section class="case-section lift-section-wide reveal" id="case-section-6">
         <div class="case-section-label">Arquitetura</div>
         <h2>Da paleta ao botão em quatro camadas</h2>
-        <p>Organizei os tokens em cascata. Uma alteração se propaga para tudo que depende do token editado. A escolha da camada determina até onde a mudança chega.</p>
-        <figure class="lv" data-cascade style="--ink:#076AEA"><figcaption><span>03</span>Siga a cor até o botão</figcaption><span class="lv-field">Modo do componente</span><div class="lv-toggle" role="group" aria-label="Modo do componente"><button type="button" data-mode="Light" aria-pressed="true">Claro</button><button type="button" data-mode="Dark" aria-pressed="false">Escuro</button><button type="button" data-mode="High Contrast" aria-pressed="false">Alto contraste</button></div><span class="lv-field">Estado</span><div class="lv-toggle" role="group" aria-label="Estado do botão"><button type="button" data-state="Default" aria-pressed="true">Padrão</button><button type="button" data-state="Hover" aria-pressed="false">Hover</button><button type="button" data-state="Pressed" aria-pressed="false">Pressionado</button></div><div class="lv-flow" aria-live="polite" aria-atomic="true"><div class="lv-path"><div class="lv-step"><i></i><small>01 · Base</small><code data-base>saphire/500</code></div><div class="lv-step"><i></i><small>02 · Brand</small><code data-brand-path>Brand/Color/Primary/500</code></div><div class="lv-step"><i></i><small>03 · Usage</small><code data-usage>Dynamic/Primary/Surface/Default</code></div><div class="lv-step"><i></i><small>04 · Componente</small><code >Lf Button · Primary · MD</code></div></div><div class="lv-preview"><code data-mode-name>Estácio · Light</code><span class="lv-button">Continuar</span><strong data-hex>#076AEA</strong><code data-variant>Primary · MD · Default</code></div></div><aside>Alterne o modo mantendo o mesmo estado. O botão continua usando o mesmo token de Usage, mas a referência de Brand muda. A simulação não altera o tema do portfólio.</aside></figure><a class="jp-link" href="/portifolio/theme-studio.html">Explorar a cascata no Theme Studio →</a>
+        <p>A Base fornece o valor. Brand consome um token da Base para montar a paleta da marca. Usage consome um token de Brand para definir o fundo de uma ação. O Lf Button consome esse token de Usage para pintar o botão.</p>
+        <figure class="lv" data-cascade style="--ink:#076AEA"><figcaption><span>03</span>Siga a cor até o botão</figcaption><span class="lv-field">Modo do componente</span><div class="lv-toggle" role="group" aria-label="Modo do componente"><button type="button" data-mode="Light" aria-pressed="true">Claro</button><button type="button" data-mode="Dark" aria-pressed="false">Escuro</button><button type="button" data-mode="High Contrast" aria-pressed="false">Alto contraste</button></div><span class="lv-field">Estado</span><div class="lv-toggle" role="group" aria-label="Estado do botão"><button type="button" data-state="Default" aria-pressed="true">Padrão</button><button type="button" data-state="Hover" aria-pressed="false">Hover</button><button type="button" data-state="Pressed" aria-pressed="false">Pressionado</button></div><div class="lv-flow" aria-live="polite" aria-atomic="true"><div class="lv-path"><div class="lv-step"><i></i><small>01 · Base · Valor de origem</small><code data-base>saphire/500</code><code data-origin>#076AEA</code></div><div class="token-edge">↓ Base alimenta Brand</div><div class="lv-step"><i></i><small>02 · Brand</small><code data-brand-path>Brand/Color/Primary/500</code></div><div class="token-edge">↓ Brand alimenta Usage</div><div class="lv-step"><i></i><small>03 · Usage</small><code data-usage>Dynamic/Primary/Surface/Default</code></div><div class="token-edge">↓ Usage alimenta o componente</div><div class="lv-step"><i></i><small>04 · Componente</small><code>Lf Button · Primary · MD</code><code data-consumer>Fundo ← Dynamic/Primary/Surface/Default</code></div></div><div class="lv-preview"><code data-mode-name>Estácio · Light</code><span class="lv-button">Continuar</span><strong data-hex>#076AEA</strong><code data-variant>Primary · MD · Default</code></div></div><aside>Alterne o modo mantendo o mesmo estado. O botão continua usando o mesmo token de Usage, mas a referência de Brand muda. A simulação não altera o tema do portfólio.</aside></figure><a class="jp-link" href="/portifolio/theme-studio.html">Explorar a cascata no Theme Studio →</a>
 
       </section>
 
@@ -208,9 +209,9 @@
     <p>© 2026 João Paulo Gonçalves. Todos os direitos reservados.</p>
   </footer>
 
-  <script src="/portifolio/script.js?v=c8316d6601"></script>
+  <script src="/portifolio/script.js?v=c4d302abab"></script>
   <script src="/portifolio/experience.js?v=4265937071"></script>
-<script src="/portifolio/studio.js?v=77d2ec842c"></script>
-  <script src="/portifolio/lift-visuals.js?v=6d865433c4"></script>
+<script src="/portifolio/studio.js?v=cfc92e6fd6"></script>
+  <script src="/portifolio/lift-visuals.js?v=3e2d2ffcb9"></script>
 </body>
 </html>
