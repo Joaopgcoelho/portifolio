@@ -35,19 +35,17 @@
   }
   const cover=document.querySelector('.case-hero-image.cover-media');
   const project=location.pathname.split('/').filter(Boolean).pop()?.replace('.html','');
-  const zoom=cover?.querySelector('.zoom-media');
-  if(zoom && samples[project]){
+  const image=cover?.querySelector('img');
+  if(image && samples[project]){
     const art=study(project);
     const frame=document.createElement("div");
     frame.className="study-frame";
     frame.append(art.firstElementChild);
     art.append(frame);
-    const label=document.createElement('span');
-    label.className='case-original';
-    label.textContent=t('Ver arte original ↗','View original artwork ↗');
-    zoom.prepend(art);
-    zoom.append(label);
-    zoom.setAttribute('aria-label',label.textContent+' · '+samples[project][0]);
+    const source=document.createElement('div');
+    source.hidden=true;
+    source.append(image);
+    cover.replaceChildren(art,source);
     cover.classList.add('case-study-cover');
   }
 })();
